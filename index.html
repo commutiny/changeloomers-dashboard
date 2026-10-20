@@ -32,7 +32,6 @@
 
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -311,7 +310,7 @@
   .layout{
     max-width:1180px;
     margin:0 auto;
-    padding:0 32px 120px;
+    padding:40px 32px 120px;
   }
 
   main section{margin-bottom:76px;}
@@ -395,6 +394,28 @@
     font-family:'IBM Plex Mono', monospace;
     font-size:11px;
     color:var(--ink-soft);
+  }
+  .film-card-people-link{
+    display:block;
+    margin-top:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--teal-deep);
+    text-decoration:underline;
+    text-decoration-style:dotted;
+  }
+  .film-card-nolink .film-card-thumb{
+    background-color:rgba(61,54,47,0.07) !important;
+  }
+  .film-card-nolink .film-card-thumb::after{content:none;}
+  .film-card-badge{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--brown);
   }
   .film-card.is-hidden{display:none;}
   .film-show-more{
@@ -948,7 +969,7 @@
 
 <div class="layout">
   <main>
-    <p style="max-width:1180px; margin:0 auto; padding:0 32px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--brown); font-style:italic;">*Data is still being collated &mdash; figures in red indicate our estimated numbers.</p>
+    <p style="max-width:1180px; margin:0 auto 34px; padding:0 32px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--brown); font-style:italic;">*Data is still being collated &mdash; figures in red indicate our estimated numbers.</p>
 
     <section id="rosterTrend">
       <h2>Changeloomers through the years</h2>
@@ -967,7 +988,7 @@
 
     <section id="indiaMap">
       <h2>Changeloomers across the country</h2>
-      <p class="section-sub">Built from the "Location / Address" column in the "CL DATA CHESHTA" tab, plotted on a real India state-boundary map. Darker states have more Changeloomers. Click a state to see the organisations and anchors there.</p>
+      <p class="section-sub">Darker states have more Changeloomers. Click a state to see the organisations and anchors there.</p>
       <div class="chart-shell">
         <div style="position:relative;">
           <div id="indiaMapWrap" style="max-width:560px; margin:0 auto;"></div>
@@ -978,8 +999,6 @@
 
     <section id="films">
       <h2>Changeloomers films</h2>
-      <p class="section-sub">Built from the "Youtube Changelooms Film link" column in "CL DATA CHESHTA". Titles below show the video's real title plus the featured cohort's year. Click a film to see who's featured in it.</p>
-
       <h3 class="film-subhead">Production films <span class="film-subhead-note">— by Pravah, CYC, Dhriiti</span></h3>
       <div class="film-card-grid" id="filmGridProduction"></div>
 
@@ -996,7 +1015,7 @@
 
       <div class="internal-subsection" id="nomenclatures">
         <h3>Nomenclature shifting · entry &amp; exit (TBC)</h3>
-        <p class="section-sub">Each nomenclature is its own leadership track for Changeloomers — some ran in parallel, some merged, some closed and were succeeded. Click a card for the full story.</p>
+        <p class="section-sub" style="max-width:none;">Each nomenclature is its own leadership track for Changeloomers — some ran in parallel, some merged, some closed and were succeeded. Click a card for the full story.</p>
         <div class="nom-grid" id="nomGrid"></div>
       </div>
 
@@ -1004,7 +1023,7 @@
 
       <div class="internal-subsection" id="funders">
         <h3>Partners &amp; funders (TBC)</h3>
-        <p class="section-sub">Every organisation that has co-funded or hosted a Changeloomers cohort. Click a name for the years it was involved. Grouped here with Mentors, as both are still ongoing to collate.</p>
+        <p class="section-sub" style="max-width:none;">Every organisation that has co-funded or hosted a Changeloomers cohort. Click a name for the years it was involved. Grouped here with Mentors, as both are still ongoing to collate.</p>
         <div class="funder-grid" id="funderGrid"></div>
       </div>
 
@@ -1012,7 +1031,7 @@
 
       <div class="internal-subsection" id="mentors">
         <h3>Changeloomers mentors</h3>
-        <p class="section-sub">Built from the "Mentors" column in the "CL DATA CHESHTA" tab. Click a mentor to see who they've mentored — organisation, type, cohort and year.</p>
+        <p class="section-sub" style="max-width:none;">Click a mentor to see who they've mentored — organisation, type, cohort and year.</p>
         <div class="chart-shell">
           <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
             <div class="funder-grid" id="mentorGrid" style="flex:1 1 480px;"></div>
@@ -1180,6 +1199,11 @@ let MILESTONES = [
 // "Hubs" and "Hub_Implementation" tabs whenever that data is ready.
 let HUB_ORGS = [];          // {id, name, desc}
 let HUB_IMPLEMENTATIONS = []; // {hub, nomenclature, year}
+// the team's estimated true total (includes rows not yet fully entered in the sheet) —
+// used as the "of X" denominator in Data Hygiene so completeness % reflects the real
+// universe, not just whatever's currently loaded.
+const ESTIMATED_TOTAL = 716;
+
 let ROSTER = []; // {anchor, org, type, batch, location, state, cohort}
 let COHORTS = {}; // cohortName -> {year, funder, type, hub}
 let FILMS = []; // {anchor, label, url}
@@ -1857,11 +1881,11 @@ function renderDataHygiene(){
   if(!grid) return;
   grid.innerHTML = "";
 
-  const total = ROSTER.length;
-  if(!total){
+  if(!ROSTER.length){
     grid.innerHTML = `<div class="pending-pill">No roster rows loaded yet — check the "CL DATA CHESHTA" tab.</div>`;
     return;
   }
+  const total = ESTIMATED_TOTAL;
 
   // one entry per column we want tracked — label is what's shown, key matches the ROSTER field
   const fields = [
@@ -2386,7 +2410,7 @@ function renderRosterStats(){
   );
 
   el.innerHTML = `
-    <div class="cell"><div class="num" style="white-space:nowrap;">${total.toLocaleString()} <span style="color:#B4384A;">(716 estimated changeloomers)</span></div></div>
+    <div class="cell"><div class="num" style="white-space:nowrap;">${total.toLocaleString()}</div><div style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:#B4384A; margin-top:4px;">(${ESTIMATED_TOTAL} estimated changeloomers)</div></div>
     <div class="cell"><div class="num">${states.size}</div><div class="label">States</div></div>
     <div class="cell"><div class="num">${orgs.size}</div><div class="label">organisations</div></div>
   `;
@@ -2535,7 +2559,12 @@ function openStateModal(state, entries){
   const rows = entries.map(e=>{
     const typePart = e.type ? ` <span style="color:var(--brown); font-size:11px; font-family:'IBM Plex Mono', monospace;">${e.type}</span>` : "";
     const cityPart = e.location ? ` <span style="color:var(--ink-soft); font-size:11.5px;">(${e.location})</span>` : "";
-    return `<div class="roster-row"><span class="r-name">${e.anchor}</span><span class="r-org">${e.org || "N/A"}${typePart}${cityPart}</span></div>`;
+    const profile = getProfile(e.anchor);
+    const clickable = profile || e.pictureLink || e.photoUrl;
+    const nameHtml = clickable
+      ? `<span class="r-name" style="cursor:pointer; text-decoration:underline; text-decoration-style:dotted;" onclick="openProfileModal('${e.anchor.replace(/'/g,"\\'")}')">${e.anchor}</span>`
+      : `<span class="r-name">${e.anchor}</span>`;
+    return `<div class="roster-row">${nameHtml}<span class="r-org">${e.org || "N/A"}${typePart}${cityPart}</span></div>`;
   }).join("");
   openModal({
     eyebrow: "State",
@@ -2684,13 +2713,15 @@ function renderFilmGroup(grid, films, emptyMessage){
     if(override) film.label = override;
 
     const ytId = extractYouTubeId(film.url) || extractYouTubeId(film.label);
+    const hasLink = !!(ytId || film.url);
 
     const card = document.createElement("div");
-    card.className = "film-card" + (i >= INITIAL_FILM_CARDS ? " is-hidden" : "");
+    card.className = "film-card" + (i >= INITIAL_FILM_CARDS ? " is-hidden" : "") + (hasLink ? "" : " film-card-nolink");
 
     const thumb = document.createElement("div");
     thumb.className = "film-card-thumb";
     if(ytId) thumb.style.backgroundImage = `url(https://img.youtube.com/vi/${ytId}/hqdefault.jpg)`;
+    if(!hasLink) thumb.innerHTML = `<span class="film-card-badge">No link yet</span>`;
     card.appendChild(thumb);
 
     const body = document.createElement("div");
@@ -2698,12 +2729,19 @@ function renderFilmGroup(grid, films, emptyMessage){
     const metaBits = [];
     if(film.year) metaBits.push(film.year);
     metaBits.push(film.people.length ? `${film.people.length} featured` : "video byte");
-    body.innerHTML = `<span class="film-card-title">${film.label}</span><span class="film-card-meta">${metaBits.join(" · ")}</span>`;
+    body.innerHTML = `<span class="film-card-title">${film.label}</span><span class="film-card-meta">${metaBits.join(" · ")}</span>` +
+      (film.people.length ? `<span class="film-card-people-link" data-role="people">See who's featured →</span>` : "");
     card.appendChild(body);
 
-    card.addEventListener("click", ()=>{
-      if(film.people.length) openFilmModal(film);
-      else if(film.url) window.open(film.url, "_blank", "noopener");
+    // clicking the card opens the actual video (its whole point); clicking the
+    // "see who's featured" text instead opens the roster list for it.
+    card.addEventListener("click", (ev)=>{
+      if(ev.target && ev.target.dataset && ev.target.dataset.role === "people"){
+        openFilmModal(film);
+        return;
+      }
+      if(film.url) window.open(film.url, "_blank", "noopener");
+      else if(film.people.length) openFilmModal(film);
     });
     grid.appendChild(card);
 
