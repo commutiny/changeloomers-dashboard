@@ -1671,6 +1671,7 @@ function applySheetData(data){
         mentor: String(r["Mentors"]||"").trim(),
         profileText: String(r["Profiles"]||"").trim(),
         filmLabel: String(r["Youtube Changelooms Film link"]||"").trim(),
+        filmUrl: String(r["Youtube Changelooms Film link_URL"]||"").trim(),
         pictureLink: String(r["Drive Picture Link"]||"").trim(),
         photoUrl: String(r["Photo URL"]||"").trim(),
         contactNumber: String(r["Contact Number"]||"").trim(),
@@ -2985,7 +2986,8 @@ const FILM_TITLE_OVERRIDES = {
   "https://www.youtube.com/watch?v=j_FW2HAZuv4": "Sri Arunodayam - One Day in the Life of Mentally Challenged Children",
   "https://www.youtube.com/watch?v=7NOCm5sBH5Q": "Vayali Bamboo Orchestra",
   "https://www.youtube.com/watch?v=xvPdjYBE6OI": "Space for Nurturing Creativity I Shyamavan",
-  "https://www.facebook.com/kamya.dargan.3": "Kamya Dargan"
+  "https://www.facebook.com/kamya.dargan.3": "Kamya Dargan",
+  "https://www.facebook.com/reel/4814636182104091": "Changeloomer video byte (Facebook reel)"
 };
 
 const PRODUCTION_HOUSE_KEYWORDS = ["pravah", "cyc", "dhriiti"];
@@ -3011,7 +3013,8 @@ const EXTRA_FILM_LINKS = [
   "https://youtu.be/m8Lu9VTs2KA",
   "https://www.youtube.com/watch?v=4n_dMUoke3Y",
   "https://www.youtube.com/watch?v=-N8CLivmjJY",
-  "https://www.youtube.com/watch?v=voa1KGskUW0"
+  "https://www.youtube.com/watch?v=voa1KGskUW0",
+  "https://www.facebook.com/reel/4814636182104091"
 ];
 
 const INITIAL_FILM_CARDS = 6;
@@ -3125,11 +3128,23 @@ function renderFilms(){
     const cohortPerson = film.people.find(p => p.cohort);
     film.year = (batchPerson && batchPerson.batch) || (cohortPerson && cohortPerson.cohort) || "";
 
-    // match this film's sheet label to a real YouTube URL from the "films" data, if present
-    const match = FILMS.find(f => f.label && f.label === film.label);
-    film.url = match ? match.url : "";
+    // find a real link for this film, in order of reliability:
+    // 1) a hyperlink sitting on the roster cell itself
+    // 2) the "films" tab row with the same label (case/space-insensitive)
+    // 3) the "films" tab row for one of the people featured in it
+    // 4) the label itself, if it is already a web address
+    const norm = s => String(s||"").toLowerCase().replace(/\s+/g, " ").trim();
+    const peopleNames = new Set(film.people.map(p => norm(p.anchor)));
+    const rosterLink = (film.people.find(p => p.filmUrl) || {}).filmUrl;
+    const labelMatch = FILMS.find(f => f.url && norm(f.label) === norm(film.label));
+    const anchorMatch = FILMS.find(f => f.url && peopleNames.has(norm(f.anchor)));
+    const labelIsUrl = /^https?:\/\//i.test(film.label) ? film.label : "";
+    film.url = rosterLink || (labelMatch && labelMatch.url) || (anchorMatch && anchorMatch.url) || labelIsUrl || "";
 
-    (classifyFilm(film) === "production" ? productionFilms : bytesFilms).push(film);
+    // films still waiting for a link are the team's production films (Pravah / CYC /
+    // Dhriiti) whose upload hasn't been shared yet, so they sit under Production films
+    const hasAnyLink = !!(film.url || extractYouTubeId(film.label));
+    (!hasAnyLink || classifyFilm(film) === "production" ? productionFilms : bytesFilms).push(film);
   });
 
   // links shared directly (not yet tied to a named roster row) — added as their own
