@@ -716,6 +716,25 @@
   }
   .legend-chip:hover{background:rgba(61,54,47,0.1);}
   .legend-chip.dim{opacity:0.5;}
+  .rt-theme-row{align-items:center; margin-bottom:10px;}
+  .rt-theme-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-right:4px;}
+  .rt-theme-chip{font-weight:600;}
+  .rt-theme-chip.active{background:var(--teal-deep); color:#FFFDF6; border-color:var(--teal-deep);}
+
+  /* graph story panel: full width under the funders, contents spread across columns */
+  #rosterTrend .bubble-cluster{flex-direction:column;}
+  #rosterTrend .detail-panel{
+    flex:none; width:100%; box-sizing:border-box; max-height:none;
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); column-gap:28px; align-content:start;
+  }
+  #rosterTrend .detail-panel > .d-eyebrow,
+  #rosterTrend .detail-panel > h4,
+  #rosterTrend .detail-panel > p,
+  #rosterTrend .detail-panel > .d-sub,
+  #rosterTrend .detail-panel > .detail-placeholder{grid-column:1 / -1;}
+
+  /* map stats: label on the left, number on the right */
+  #indiaMapStats .d-row{display:flex; justify-content:space-between; gap:28px; padding:3px 0;}
   .legend-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
   .legend-chip .lc-pending{
     font-size:9.5px;
@@ -754,7 +773,7 @@
     color:var(--ink-soft);
     margin:12px 0 2px;
   }
-  #rosterTrend .detail-panel{max-height:300px;}
+
   .rt-label{paint-order:stroke; stroke:#F7F3E4; stroke-width:3px; stroke-linejoin:round;}
   .node-label{
     font-family:'IBM Plex Mono', monospace;
@@ -1103,6 +1122,7 @@
       <h2>Changeloomers through the years</h2>
       <div class="stat-strip" id="rosterStatStrip" style="margin-top:0; margin-bottom:26px; grid-template-columns:repeat(3,1fr);"></div>
       <div class="chart-shell">
+        <div class="legend-row rt-theme-row" id="rosterThemeTabs"></div>
         <div class="legend-row" id="rosterTrendLegend"></div>
         <div class="chart-scroll">
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -1138,7 +1158,7 @@
       <h3 class="film-subhead">Production films <span class="film-subhead-note">— by Pravah, CYC, Dhriiti</span></h3>
       <div class="film-card-grid" id="filmGridProduction"></div>
 
-      <h3 class="film-subhead" style="margin-top:30px;">Changeloomers video bytes <span class="film-subhead-note">— made by Changeloomers themselves</span></h3>
+      <h3 class="film-subhead" style="margin-top:30px;">Changeloomers video bytes <span class="film-subhead-note">— personal interviews</span></h3>
       <div class="film-card-grid" id="filmGridBytes"></div>
     </section>
 
@@ -1282,6 +1302,24 @@ let FUNDERS = [
   {name:"DKA", years:["2023","2024","2025","2026"]},
   {name:"Ford Foundation", years:["2024"]},
   {name:"RNP", years:["2025"]}
+];
+
+// Year-based funders and donors (from the sheet's "Funders" tab — Pravah's records).
+// Replaced by the live tab when the Apps Script sends it as `funders`.
+let YEAR_FUNDERS = [
+  {name:"Ashoka India", years:["2005-06"]},
+  {name:"Global Fund for Children", years:["2005-06"]},
+  {name:"SRTT", years:["2007-08","2008-09"]},
+  {name:"IDS", years:["2008-09"]},
+  {name:"DKA", years:["2008-09"]},
+  {name:"UNFPA", years:["2010-11"]},
+  {name:"PACS", years:["2014-15"]},
+  {name:"Oracle", years:["2016-17","2017-18","2018-19","2019-20"]},
+  {name:"GKS", years:["2016-17"]},
+  {name:"Fossil", years:["2017-18"]},
+  {name:"C3-Unniti", years:["2017-18"]},
+  {name:"US Government", years:["2019-20"]},
+  {name:"Individual Donors", years:["2019-20"]}
 ];
 
 let MILESTONES = [
@@ -1683,10 +1721,11 @@ function applySheetData(data){
         batch: String(r["Changelooms Batch"]||"").trim(),
         location: String(r["Location / Address"]||"").trim(),
         state: String(r["State"]||"").trim(),
-        cohort: String(r["Cohort"]||"").trim(),
+        cohort: String(r["Cohort"] || r["Cohort Name/ Issue"] || r["Cohort Name"] || "").replace(/\s+/g," ").trim(),
         mentor: String(r["Mentors"]||"").trim(),
         profileText: String(r["Profiles"]||"").trim(),
         filmLabel: String(r["Youtube Changelooms Film link"]||"").trim(),
+        theme: String(r["Theme"]||"").replace(/\s+/g," ").trim(),
         filmUrl: String(r["Youtube Changelooms Film link_URL"]||"").trim(),
         pictureLink: String(r["Drive Picture Link"]||"").trim(),
         photoUrl: String(r["Photo URL"]||"").trim(),
@@ -1710,6 +1749,29 @@ function applySheetData(data){
         hub: String(r["Hub"]||"").trim(),
         driveLink: String(r["Drive Link"]||"").trim()
       };
+    });
+  }
+
+  // "Funders" tab: Name + Years (e.g. "2007-08,2008-09") — funders tied to years, not cohorts
+  if(data.funders && data.funders.length){
+    const list = data.funders
+      .map(r => ({ name: String(r["Name"]||"").trim(), years: String(r["Years"]||"").split(",").map(y => y.trim()).filter(Boolean) }))
+      .filter(f => f.name && f.years.length);
+    if(list.length) YEAR_FUNDERS = list;
+  }
+
+  // roster cohort names are written a little differently from the Cohort tab
+  // ("YLCA C1 - 2023" vs "CL:YLCA C1"), so match them on a simplified form
+  if(ROSTER.length && Object.keys(COHORTS).length){
+    const simplify = s => String(s||"").toLowerCase()
+      .replace(/^cl\s*:\s*/, "").replace(/\b(19|20)\d\d(\s*-\s*\d{2,4})?\b/g, "")
+      .replace(/\bclers?\b/g, "").replace(/[^a-z0-9]+/g, "");
+    const lookup = {};
+    Object.keys(COHORTS).forEach(name => { const k = simplify(name); if(k && !lookup[k]) lookup[k] = name; });
+    ROSTER.forEach(r => {
+      if(!r.cohort || COHORTS[r.cohort]) return;
+      const match = lookup[simplify(r.cohort)];
+      if(match) r.cohort = match;
     });
   }
 
@@ -2256,6 +2318,12 @@ const ROSTER_PALETTE = ["#D9971D","#4C7E93","#8FAF3E","#8B5E3C","#2F5C4E","#B470
 let RT = { types: [], colors: {}, byTypeYear: {}, years: [], funders: [] };
 let rtActiveType = null;
 let rtActiveFunder = null;
+let rtTheme = null; // null = all themes; otherwise a value from the sheet's "Theme" column
+
+// preferred order for the theme tabs; any other value in the sheet is added after these
+const RT_THEME_ORDER = ["Theme Agnostic", "Climate", "Gender", "Wellbeing"];
+// the graph, funders and name lists all read from this, so a theme filter applies everywhere
+function rtRoster(){ return rtTheme ? ROSTER.filter(r => r.theme === rtTheme) : ROSTER; }
 
 function rtEsc(s){
   return String(s == null ? "" : s)
@@ -2272,22 +2340,38 @@ function rtNomForType(type){
 // funders come from the Cohorts tab, joined to each Changeloomer via their cohort
 function rtBuildFunders(){
   const map = {};
-  ROSTER.forEach(r=>{
-    if(!r.batch || !r.type || !r.cohort) return;
-    const info = COHORTS[r.cohort];
+  const add = (name, r)=>{
+    if(!map[name]) map[name] = { name, keys:new Set(), pairCounts:{}, years:new Set(), types:new Set(), cohorts:new Set(), rows:new Set(), count:0 };
+    const f = map[name];
+    if(f.rows.has(r)) return;
+    f.rows.add(r);
+    const key = r.type + "|" + r.batch;
+    f.keys.add(key);
+    f.pairCounts[key] = (f.pairCounts[key] || 0) + 1;
+    f.years.add(r.batch);
+    f.types.add(r.type);
+    f.cohorts.add(r.cohort || "");
+    f.count++;
+  };
+  const rows = rtRoster().filter(r => r.batch && r.type);
+
+  // 1) cohort funders: Cohort tab "Funder" column, joined to each Changeloomer via their cohort
+  rows.forEach(r=>{
+    const info = r.cohort ? COHORTS[r.cohort] : null;
     if(!info || !info.funder) return;
-    info.funder.split(",").map(f=> f.trim()).filter(Boolean).forEach(name=>{
-      if(!map[name]) map[name] = { name, keys:new Set(), pairCounts:{}, years:new Set(), types:new Set(), cohorts:new Set(), count:0 };
-      const f = map[name];
-      const key = r.type + "|" + r.batch;
-      f.keys.add(key);
-      f.pairCounts[key] = (f.pairCounts[key] || 0) + 1;
-      f.years.add(r.batch);
-      f.types.add(r.type);
-      f.cohorts.add(r.cohort);
-      f.count++;
-    });
+    info.funder.split(",").map(f=> f.trim()).filter(Boolean).forEach(name => add(name, r));
   });
+
+  // 2) year funders: "Funders" tab — everyone in a batch year the funder supported
+  YEAR_FUNDERS.forEach(yf=>{
+    const starts = new Set(yf.years.map(y => String(y).trim().slice(0,4)));
+    rows.forEach(r=>{ if(starts.has(String(r.batch).trim().slice(0,4))) add(yf.name, r); });
+    // keep every funder on the list (unfiltered view) even if no Changeloomer is recorded for those years yet
+    if(!rtTheme && !map[yf.name]){
+      map[yf.name] = { name: yf.name, keys:new Set(), pairCounts:{}, years:new Set(yf.years), types:new Set(), cohorts:new Set(), rows:new Set(), count:0 };
+    }
+  });
+
   return Object.values(map).sort((a,b)=> b.count - a.count || a.name.localeCompare(b.name));
 }
 
@@ -2304,11 +2388,17 @@ function renderRosterTrend(){
     return;
   }
 
+  renderThemeTabs();
+
+  // colours stay tied to each type whatever theme is picked
+  const allTypes = [];
+  ROSTER.forEach(r=>{ if(r.batch && r.type && !allTypes.includes(r.type)) allTypes.push(r.type); });
+
   const byTypeYear = {};
   const byTypeYearCohort = {}; // type -> year -> {cohortName: count}; "" = cohort not recorded
   const types = [];
   const yearSet = new Set();
-  ROSTER.forEach(r=>{
+  rtRoster().forEach(r=>{
     if(!r.batch || !r.type) return;
     yearSet.add(r.batch);
     if(!byTypeYear[r.type]){ byTypeYear[r.type] = {}; byTypeYearCohort[r.type] = {}; types.push(r.type); }
@@ -2331,7 +2421,7 @@ function renderRosterTrend(){
   RT.byTypeYear = byTypeYear;
   RT.years = rosterYears;
   RT.colors = {};
-  types.forEach((t,i)=> RT.colors[t] = ROSTER_PALETTE[i % ROSTER_PALETTE.length]);
+  types.forEach(t=> RT.colors[t] = ROSTER_PALETTE[allTypes.indexOf(t) % ROSTER_PALETTE.length]);
 
   const rMaxVal = Math.max(1, ...types.flatMap(t => Object.values(byTypeYear[t])));
   const rYMax = Math.ceil((rMaxVal + 2) / 10) * 10;
@@ -2530,13 +2620,67 @@ function renderRosterTrend(){
     reset.className = "legend-reset";
     reset.id = "rtLegendReset";
     reset.textContent = "↺ show all";
-    reset.addEventListener("click", ()=>{ rtToggleType(null, true); rtToggleFunder(null, true); });
+    reset.addEventListener("click", ()=>{
+      if(rtTheme){ rtTheme = null; renderRosterTrend(); return; }
+      rtToggleType(null, true); rtToggleFunder(null, true);
+    });
+    if(rtTheme) reset.classList.add("show");
     legendEl.appendChild(reset);
   }
 
   RT.funders = rtBuildFunders();
   renderRosterBubbles();
-  rtClearDetail();
+  if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail();
+}
+
+// theme tabs (from the "Theme" column) — picking one redraws the graph for that theme only
+function renderThemeTabs(){
+  const wrap = document.getElementById("rosterThemeTabs");
+  if(!wrap) return;
+  const counts = {};
+  ROSTER.forEach(r=>{ if(r.theme && r.batch && r.type) counts[r.theme] = (counts[r.theme] || 0) + 1; });
+  const themes = Object.keys(counts).sort((a,b)=>{
+    const ia = RT_THEME_ORDER.indexOf(a), ib = RT_THEME_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  wrap.innerHTML = "";
+  wrap.style.display = themes.length ? "" : "none";
+  if(!themes.length) return;
+  const label = document.createElement("span");
+  label.className = "rt-theme-label";
+  label.textContent = "Theme";
+  wrap.appendChild(label);
+  [null, ...themes].forEach(th=>{
+    const chip = document.createElement("div");
+    chip.className = "legend-chip rt-theme-chip" + (rtTheme === th ? " active" : "");
+    chip.textContent = th === null ? "All themes" : `${th} · ${counts[th]}`;
+    chip.addEventListener("click", ()=>{
+      rtTheme = (th === null || rtTheme === th) ? null : th;
+      renderRosterTrend();
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+function rtShowThemeDetail(theme){
+  const panel = document.getElementById("rosterDetailPanel");
+  if(!panel) return;
+  const rows = rtRoster().filter(r => r.batch && r.type);
+  const yrs = RT.years;
+  const byType = RT.types
+    .map(t => ({ t, n: Object.values(RT.byTypeYear[t] || {}).reduce((a,b)=> a + b, 0) }))
+    .sort((a,b)=> b.n - a.n);
+  panel.innerHTML = `
+    <div class="d-eyebrow">Theme <span class="d-clear" id="rtClear">✕ clear filter</span></div>
+    <h4>${rtEsc(theme)}</h4>
+    <div class="d-row"><span>Changeloomers</span><span>${rows.length}</span></div>
+    <div class="d-row"><span>Years</span><span>${yrs.length ? rtEsc(yrs[0]) + (yrs.length > 1 ? " – " + rtEsc(yrs[yrs.length-1]) : "") : "—"}</span></div>
+    ${RT.funders.length ? `<div class="d-row"><span>Funders</span><span style="text-align:right;">${RT.funders.map(f => rtEsc(f.name)).join(", ")}</span></div>` : ""}
+    <div class="d-sub">By type · click a type to focus the graph on it</div>
+    ${byType.map(x => `<div class="d-row d-type" data-type="${rtEsc(x.t)}" style="cursor:pointer;"><span><span class="legend-dot" style="background:${RT.colors[x.t]}; display:inline-block; margin-right:6px;"></span>${rtEsc(x.t)}</span><span>${x.n} →</span></div>`).join("")}
+  `;
+  document.getElementById("rtClear").addEventListener("click", ()=>{ rtTheme = null; renderRosterTrend(); });
+  panel.querySelectorAll(".d-type").forEach(row => row.addEventListener("click", ()=> rtToggleType(row.dataset.type)));
 }
 
 function renderRosterBubbles(){
@@ -2569,7 +2713,7 @@ function renderRosterBubbles(){
     if(funderBlock) funderBlock.style.display = RT.funders.length ? "" : "none";
     const maxCount = Math.max(1, ...RT.funders.map(f=> f.count));
     RT.funders.forEach(f=>{
-      const size = Math.round(26 + Math.sqrt(f.count / maxCount) * 38); // 26–64px
+      const size = Math.round(46 + Math.sqrt(f.count / maxCount) * 30); // 46–76px, so names stay readable
       const b = document.createElement("div");
       b.className = "bubble funder-bubble rt-funder-bubble";
       b.dataset.funder = f.name;
@@ -2610,10 +2754,10 @@ function rtToggleType(type, forceOff){
 
   rtApplyDim(rtActiveType ? (t)=> t === rtActiveType : null);
   const reset = document.getElementById("rtLegendReset");
-  if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder));
+  if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder || rtTheme));
 
   if(rtActiveType) rtShowTypeDetail(rtActiveType);
-  else if(!forceOff || !rtActiveFunder) rtClearDetail();
+  else if(!forceOff || !rtActiveFunder){ if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail(); }
 }
 
 function rtToggleFunder(name, forceOff){
@@ -2629,9 +2773,9 @@ function rtToggleFunder(name, forceOff){
   rtApplyDim(f ? (t, y, cohort)=> y === null ? f.types.has(t)
     : (cohort !== undefined ? f.cohorts.has(cohort) && f.keys.has(t + "|" + y) : f.keys.has(t + "|" + y)) : null);
   const reset = document.getElementById("rtLegendReset");
-  if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder));
+  if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder || rtTheme));
 
-  if(f) rtShowFunderDetail(f); else rtClearDetail();
+  if(f) rtShowFunderDetail(f); else if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail();
 }
 
 function rtClearDetail(){
@@ -2692,7 +2836,7 @@ function rtShowFunderDetail(f){
     <div class="d-eyebrow">Partner / Funder <span class="d-clear" id="rtClear">✕ clear filter</span></div>
     <h4>${rtEsc(f.name)}</h4>
     <div class="d-row"><span>Changeloomers supported</span><span>${f.count}</span></div>
-    <div class="d-row"><span>Cohorts</span><span style="text-align:right;">${Array.from(f.cohorts).sort().map(rtEsc).join(", ")}</span></div>
+    ${Array.from(f.cohorts).filter(Boolean).length ? `<div class="d-row"><span>Cohorts</span><span style="text-align:right;">${Array.from(f.cohorts).filter(Boolean).sort().map(rtEsc).join(", ")}</span></div>` : ""}
     <div class="d-sub">Years · click for names</div>
     ${rows}
   `;
@@ -3073,10 +3217,8 @@ function fetchYouTubeTitle(url){
   return p;
 }
 
-// Films are split into two folders. Since the sheet doesn't have an explicit
-// "who made this" column yet, we classify by looking for the production houses'
-// names in the film's own label or in the organisations of the people featured in it.
-// Anything that doesn't match is treated as a self-made "video byte".
+// Films are split into two folders: the few personal-interview videos listed in
+// BYTE_VIDEO_IDS (below) are "video bytes"; everything else is a production film.
 // Manual title overrides for links where the real title can't be auto-fetched
 // (private/unlisted YouTube videos, or non-YouTube links like Facebook) — keyed by
 // the exact text as it appears in the "Youtube Changelooms Film link" column.
@@ -3085,17 +3227,29 @@ const FILM_TITLE_OVERRIDES = {
   "https://www.youtube.com/watch?v=j_FW2HAZuv4": "Sri Arunodayam - One Day in the Life of Mentally Challenged Children",
   "https://www.youtube.com/watch?v=7NOCm5sBH5Q": "Vayali Bamboo Orchestra",
   "https://www.youtube.com/watch?v=xvPdjYBE6OI": "Space for Nurturing Creativity I Shyamavan",
+  "https://www.youtube.com/watch?v=xvPdjYBE60I": "Space for Nurturing Creativity I Shyamavan",
   "https://www.facebook.com/kamya.dargan.3": "Kamya Dargan",
   "https://www.facebook.com/reel/4814636182104091": "Changeloomer video byte (Facebook reel)"
 };
 
-const PRODUCTION_HOUSE_KEYWORDS = ["pravah", "cyc", "dhriiti"];
+// "Video bytes" = only the personal-interview style videos below (by YouTube video id).
+// Every other film goes under "Production films". To move a video into bytes, add its id here.
+const BYTE_VIDEO_IDS = {
+  "LmZ6VGttxZ0": "Changelooms With.in",
+  "voa1KGskUW0": "Pushing Limits",
+  "T9l5bIhG5uc": "Changeloomer Onkar",
+  "5hsmv95oKdw": "Changelooms Selection Film"
+};
 function classifyFilm(film){
-  const haystack = [
-    film.label,
-    ...film.people.map(p => p.org || "")
-  ].join(" ").toLowerCase();
-  return PRODUCTION_HOUSE_KEYWORDS.some(kw => haystack.includes(kw)) ? "production" : "bytes";
+  const id = extractYouTubeId(film.url) || extractYouTubeId(film.label);
+  return id && BYTE_VIDEO_IDS[id] ? "bytes" : "production";
+}
+// one key per actual video, so the same film reached through different rows/links shows once
+function filmKey(film){
+  const id = extractYouTubeId(film.url) || extractYouTubeId(film.label);
+  if(id) return "yt:" + id;
+  const u = String(film.url || "").trim().toLowerCase().replace(/\/+$/, "");
+  return u ? "url:" + u : "label:" + String(film.label || "").trim().toLowerCase();
 }
 
 // Links shared directly (not yet tied to a named person/row in the sheet) — shown as
@@ -3218,6 +3372,7 @@ function renderFilms(){
 
   const productionFilms = [];
   const bytesFilms = [];
+  const allFilms = [];
 
   filmOrder.forEach(key=>{
     const film = byFilm[key];
@@ -3239,23 +3394,34 @@ function renderFilms(){
     const anchorMatch = FILMS.find(f => f.url && peopleNames.has(norm(f.anchor)));
     const labelIsUrl = /^https?:\/\//i.test(film.label) ? film.label : "";
     film.url = rosterLink || (labelMatch && labelMatch.url) || (anchorMatch && anchorMatch.url) || labelIsUrl || "";
+    allFilms.push(film);
 
-    // films still waiting for a link are the team's production films (Pravah / CYC /
-    // Dhriiti) whose upload hasn't been shared yet, so they sit under Production films
-    const hasAnyLink = !!(film.url || extractYouTubeId(film.label));
-    (!hasAnyLink || classifyFilm(film) === "production" ? productionFilms : bytesFilms).push(film);
   });
 
-  // links shared directly (not yet tied to a named roster row) — added as their own
-  // cards in "video bytes", skipping any link already pulled in from the roster above
-  const knownUrls = new Set([...productionFilms, ...bytesFilms].map(f => f.url).filter(Boolean));
+  // links shared directly (not tied to a named roster row) are added as their own cards
   EXTRA_FILM_LINKS.forEach(url=>{
-    if(knownUrls.has(url)) return;
-    bytesFilms.push({ label: url, url, people: [], year: "" });
+    allFilms.push({ label: url, url, people: [], year: "" });
   });
 
-  renderFilmGroup(prodGrid, productionFilms, `No production films matched yet — titles are checked for "Pravah", "CYC" or "Dhriiti".`);
-  renderFilmGroup(bytesGrid, bytesFilms, `No self-made video bytes yet.`);
+  // remove duplicates: the same video reached through several rows/links shows once,
+  // keeping everyone featured in it
+  const seen = {};
+  const uniqueFilms = [];
+  allFilms.forEach(film=>{
+    const key = filmKey(film);
+    const kept = seen[key];
+    if(!kept){ seen[key] = film; uniqueFilms.push(film); return; }
+    film.people.forEach(p => { if(!kept.people.includes(p)) kept.people.push(p); });
+    if(!kept.year && film.year) kept.year = film.year;
+    if(!kept.url && film.url) kept.url = film.url;
+  });
+
+  uniqueFilms.forEach(film=>{
+    (classifyFilm(film) === "bytes" ? bytesFilms : productionFilms).push(film);
+  });
+
+  renderFilmGroup(prodGrid, productionFilms, `No production films yet.`);
+  renderFilmGroup(bytesGrid, bytesFilms, `No video bytes yet.`);
 }
 
 function openFilmModal(film){
@@ -3386,7 +3552,7 @@ function openPointModal(h, year, val){
 const modalOverlay = document.getElementById("modalOverlay");
 function openRosterPointModal(type, year, count, cohort){
   // cohort given (a dot was clicked) -> only that cohort; otherwise the whole type + year
-  const entries = ROSTER.filter(r => r.type === type && r.batch === year &&
+  const entries = rtRoster().filter(r => r.type === type && r.batch === year &&
     (cohort === undefined || (r.cohort || "") === cohort));
 
   const byCohort = {};
