@@ -200,6 +200,8 @@
   .preamble-dropdown-content .ctx-closing{text-align:center; margin-top:24px;}
   .preamble-dropdown-content .ctx-footnote{font-size:12px; color:rgba(255,253,246,0.7);}
   /* nested "read more" layers */
+  .preamble-dropdown-content .ctx-list{margin:0 0 16px; padding-left:22px; text-align:left;}
+  .preamble-dropdown-content .ctx-list li{font-family:'IBM Plex Mono', monospace; font-size:13.5px; line-height:1.85; margin-bottom:6px; color:rgba(255,253,246,0.86);}
   .preamble-dropdown.ctx-nested{margin-top:28px;}
   .preamble-dropdown.ctx-nested > summary{font-size:13.5px; letter-spacing:0.06em;}
 
@@ -737,6 +739,7 @@
   }
   path.thread.dim{opacity:0.4;}
   circle.node.dim{opacity:0.4;}
+  circle.rt-node:hover{stroke:#3D362F; stroke-width:2.2;}
   .node-label.dim{opacity:0.3;}
   .detail-panel .d-click{cursor:pointer;}
   .detail-panel .d-click:hover{color:var(--teal-deep); background:rgba(61,54,47,0.05);}
@@ -993,6 +996,10 @@
     <details class="preamble-dropdown">
       <summary>Read more for context</summary>
       <div class="preamble-dropdown-content">
+        <h4 class="ctx-head">About Changelooms</h4>
+        <p>Changelooms is the flagship programme conceptualized by Pravah in 2005 and has nurtured close to 750 social entrepreneurs and youth leaders since then. ComMutiny – The Youth Collective has been a long standing partner to Pravah in building and scaling the programme across the country. In 2014, ComMutiny hosted Changelooms With.in to nurture 100 dynamic young changemakers and 25 start-ups to further the agenda of social inclusion.</p>
+        <p>In the last 2 years, both organisations, along with vartaLeap – a cross sectoral coalition of youth engaging organisations and individuals – have come together and redesigned the journey to cater to a wider base of young social entrepreneurs, with focused thematic priorities such as gender, climate, wellbeing and active citizenship.</p>
+
         <h4 class="ctx-head">Early inspirations</h4>
         <p>The story of Changelooms is connected to the start-up story of Pravah in the early 1990s. It was a period of tremendous polarisation, violence and hatred, preceding and in the aftermath of the Babri Masjid demolition. We, as young people, were deeply disturbed and felt the need to express what we were feeling, to make sense of what was happening and why, to create a space for dialogue, to find solutions, and to build solidarities. But these spaces were few and far between in those times. In the corporate sector where we worked, it was considered taboo to discuss vexing social issues. Among our friends, we discovered new fault lines where alternate views were marginalised. The mainstream media thrived on the narrative of polarisation even in those times, though much less than now — remember, there was no internet, and media companies were far more independent then! Luckily, in our immediate families, we all did find a space to express and engage with what we were going through — but still, something was missing.</p>
         <p>After much deliberation, we figured that we wanted to ‘do’ something in the real world at the intersection of what we were most passionate about, what we felt the world needed, and what we were best at. As people with excellent design, facilitation and management skills, we developed the first-ever ‘Positive Me’ — later called ‘From Me to We’ — an inside out leadership journey for young people: our own formulation of a preventive approach to a range of social conflicts. The journey was aimed to enable young people to make the connection from self to society and develop capacities of empathy, critical thinking, team building among others through a deep dive into self, exposure to social issues and exercising their agency to take positive actions in their own context, in their own ways.</p>
@@ -1062,6 +1069,17 @@
             </details>
           </div>
         </details>
+
+        <h4 class="ctx-head" style="margin-top:34px;">Changelooms today: Youth Leaders in Climate Action (CL:YLCA)</h4>
+        <p>Changelooms: Youth Leaders in Climate Action is a 3 year journey nurturing young leaders leading climate action in their communities. Through immersive journeys focused on self transformation, building robust initiatives/enterprises and community transformation, participants co-create localised solutions in the realms of rewilding, agroecology, renewable energy and narrative shift, using a Nourishing Now lens.</p>
+        <p>Currently, 92 Changeloomers are working in their communities on a range of initiatives focused on wildlife conservation, wetland restoration, waste management, building native plant nurseries, enabling large scale afforestation and managing animal-human conflicts, to name a few. Supported by thematic partners and experts Wild Tales, Bindi International and Dhriiti, these initiatives focus on the intersection of the psychological, social, ecological and economic needs of communities, and bring the youth and climate perspectives together to shape ideas.</p>
+        <h5 class="ctx-sub">Objectives of CL:YLCA</h5>
+        <ul class="ctx-list">
+          <li>Nurturing a vibrant community of young social entrepreneurs committed to building climate positive societies and communities</li>
+          <li>Building strong, sustainable organisations with youth and climate as strategic priorities</li>
+          <li>Building self awakened active citizens (Jagriks)</li>
+          <li>Foregrounding Nourishing Now youth centric perspectives over the frightening future</li>
+        </ul>
       </div>
     </details>
   </div>
@@ -1080,7 +1098,7 @@
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="chart-caption">
-          <span>No. of Changeloomers, by batch year and type</span>
+          <span>No. of Changeloomers, by batch year and type · <strong>each dot is one cohort</strong> (bigger dot = bigger cohort; hollow dot = cohort not recorded) · number above = total that year</span>
           <span>click any dot →</span>
         </div>
         <div id="profileCoverage" style="margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);"></div>
@@ -1157,9 +1175,6 @@
 
 
 
-      <div style="margin-top:10px;">
-        <div id="indiaMapDiag" style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); line-height:1.6; background:var(--khadi-deep); border:1px solid var(--hairline); border-radius:12px; padding:14px 16px;"></div>
-      </div>
     </section>
 
   </main>
@@ -2057,7 +2072,7 @@ let maxVal, yMax;
 // fixed viewBox units — the SVG scales to 100% of its container via CSS, so the
 // whole 2005–2026 span always fits one width with no horizontal scrollbar.
 const VB_W = 1200, VB_H = 480;
-const PAD_L = 46, PAD_R = 20, PAD_T = 56, PAD_B = 90;
+const PAD_L = 46, PAD_R = 38, PAD_T = 56, PAD_B = 90;
 const plotW = VB_W - PAD_L - PAD_R;
 const plotH = VB_H - PAD_T - PAD_B;
 const stepX = plotW / (YEARS.length - 1);
@@ -2289,14 +2304,21 @@ function renderRosterTrend(){
   }
 
   const byTypeYear = {};
+  const byTypeYearCohort = {}; // type -> year -> {cohortName: count}; "" = cohort not recorded
   const types = [];
   const yearSet = new Set();
   ROSTER.forEach(r=>{
     if(!r.batch || !r.type) return;
     yearSet.add(r.batch);
-    if(!byTypeYear[r.type]){ byTypeYear[r.type] = {}; types.push(r.type); }
+    if(!byTypeYear[r.type]){ byTypeYear[r.type] = {}; byTypeYearCohort[r.type] = {}; types.push(r.type); }
     byTypeYear[r.type][r.batch] = (byTypeYear[r.type][r.batch] || 0) + 1;
+    const cy = byTypeYearCohort[r.type][r.batch] || (byTypeYearCohort[r.type][r.batch] = {});
+    const ck = r.cohort || "";
+    cy[ck] = (cy[ck] || 0) + 1;
   });
+  // biggest single cohort, so dot sizes are comparable across the whole graph
+  const maxCohortSize = Math.max(1, ...types.flatMap(t =>
+    Object.values(byTypeYearCohort[t]).flatMap(cy => Object.values(cy))));
 
   const rosterYears = Array.from(yearSet).sort((a,b)=> a.localeCompare(b));
   if(!rosterYears.length){
@@ -2391,24 +2413,44 @@ function renderRosterTrend(){
     pts.forEach(p=>{
       if(!p) return;
       const x = rXFor(p.i), y = rYFor(p.v);
-      const c = document.createElementNS(svgNS,"circle");
-      c.setAttribute("class","node rt-node");
-      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 5.5);
-      c.setAttribute("fill", color);
-      c.setAttribute("stroke", "#F7F3E4");
-      c.setAttribute("stroke-width","1.3");
-      c.dataset.type = type;
-      c.dataset.year = p.year;
-      const tip = document.createElementNS(svgNS,"title");
-      tip.textContent = `${type} · ${p.year} · ${p.v} Changeloomers — click for names`;
-      c.appendChild(tip);
-      c.addEventListener("click", ()=> openRosterPointModal(type, p.year, p.v));
-      svg.appendChild(c);
+
+      // one dot per cohort in this type + year; dot size = cohort size.
+      // several cohorts in the same year sit side by side on the line.
+      const cohortCounts = byTypeYearCohort[type][p.year] || {};
+      const cohorts = Object.entries(cohortCounts)
+        .sort((a,b)=> (a[0] === "" ? 1 : 0) - (b[0] === "" ? 1 : 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
+      const radii = cohorts.map(([,n]) => 3.5 + Math.sqrt(n / maxCohortSize) * 6.5); // 3.5–10px
+      const gap = 2;
+      const totalW = radii.reduce((s,r)=> s + 2*r, 0) + gap * (radii.length - 1);
+      let cursor = x - totalW / 2;
+      cohorts.forEach(([cohortName, n], k)=>{
+        const r = radii[k];
+        const cx = cursor + r;
+        cursor += 2*r + gap;
+        const c = document.createElementNS(svgNS,"circle");
+        c.setAttribute("class","node rt-node" + (cohortName ? "" : " rt-node-nocohort"));
+        c.setAttribute("cx", cx); c.setAttribute("cy", y);
+        c.style.r = r + "px"; // inline so the generic hover-grow rule doesn't shrink big dots
+        c.setAttribute("fill", cohortName ? color : "#F7F3E4");
+        c.setAttribute("stroke", cohortName ? "#F7F3E4" : color);
+        c.setAttribute("stroke-width", cohortName ? "1.3" : "1.8");
+        c.dataset.type = type;
+        c.dataset.year = p.year;
+        c.dataset.cohort = cohortName;
+        const info = cohortName ? COHORTS[cohortName] : null;
+        const tip = document.createElementNS(svgNS,"title");
+        tip.textContent = (cohortName ? `Cohort: ${cohortName}` : "Cohort not recorded") +
+          ` · ${type} · ${p.year} · ${n} Changeloomer${n === 1 ? "" : "s"}` +
+          (info && info.funder ? ` · Funder: ${info.funder}` : "") + " — click for names";
+        c.appendChild(tip);
+        c.addEventListener("click", ()=> openRosterPointModal(type, p.year, n, cohortName));
+        svg.appendChild(c);
+      });
 
       const lab = document.createElementNS(svgNS,"text");
       lab.setAttribute("class","node-label rt-label");
       lab.setAttribute("font-size","10");
-      lab.setAttribute("x", x); lab.setAttribute("y", y - 11);
+      lab.setAttribute("x", x); lab.setAttribute("y", y - Math.max(5.5, ...radii) - 6);
       lab.style.cursor = "pointer";
       lab.dataset.type = type;
       lab.dataset.year = p.year;
@@ -2491,7 +2533,7 @@ function rtApplyDim(keep){
   const root = document.getElementById("rosterTrend");
   if(!root) return;
   root.querySelectorAll(".rt-node, .rt-label").forEach(el=>{
-    el.classList.toggle("dim", !!keep && !keep(el.dataset.type, el.dataset.year));
+    el.classList.toggle("dim", !!keep && !keep(el.dataset.type, el.dataset.year, el.dataset.cohort));
   });
   root.querySelectorAll(".rt-thread").forEach(el=>{
     el.classList.toggle("dim", !!keep && !keep(el.dataset.type, null));
@@ -2528,7 +2570,8 @@ function rtToggleFunder(name, forceOff){
     el.classList.toggle("dim", !!rtActiveFunder && el.dataset.funder !== rtActiveFunder);
     el.classList.toggle("active-ring", !!rtActiveFunder && el.dataset.funder === rtActiveFunder);
   });
-  rtApplyDim(f ? (t, y)=> y === null ? f.types.has(t) : f.keys.has(t + "|" + y) : null);
+  rtApplyDim(f ? (t, y, cohort)=> y === null ? f.types.has(t)
+    : (cohort !== undefined ? f.cohorts.has(cohort) && f.keys.has(t + "|" + y) : f.keys.has(t + "|" + y)) : null);
   const reset = document.getElementById("rtLegendReset");
   if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder));
 
@@ -2756,7 +2799,7 @@ async function renderIndiaMap(){
   if(!wrap) return;
 
   // Diagnostic line — lives in the "Internal team info" section at the bottom of the page, not on the map itself.
-  const diag = document.getElementById("indiaMapDiag");
+  const diag = document.getElementById("indiaMapDiag") || document.createElement("div"); // box removed from the page; kept detached so nothing breaks
 
   if(!ROSTER.length){
     wrap.innerHTML = `<div class="pending-pill">No data yet — check the "CL DATA CHESHTA" tab.</div>`;
@@ -3285,8 +3328,10 @@ function openPointModal(h, year, val){
 /* ============ MODAL ============ */
 
 const modalOverlay = document.getElementById("modalOverlay");
-function openRosterPointModal(type, year, count){
-  const entries = ROSTER.filter(r => r.type === type && r.batch === year);
+function openRosterPointModal(type, year, count, cohort){
+  // cohort given (a dot was clicked) -> only that cohort; otherwise the whole type + year
+  const entries = ROSTER.filter(r => r.type === type && r.batch === year &&
+    (cohort === undefined || (r.cohort || "") === cohort));
 
   const byCohort = {};
   const cohortOrder = [];
@@ -3324,7 +3369,7 @@ function openRosterPointModal(type, year, count){
   }).join("");
 
   openModal({
-    eyebrow: type + " · " + year,
+    eyebrow: type + " · " + year + (cohort ? " · " + cohort : (cohort === "" ? " · cohort not recorded" : "")),
     title: count + " Changeloomers",
     body: sections || `<div class="pending-pill">No matching records found</div>`
   });
