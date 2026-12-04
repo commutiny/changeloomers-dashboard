@@ -168,6 +168,9 @@
     transition:transform .2s ease;
   }
   .preamble-dropdown[open] > summary::after{transform:rotate(45deg);}
+  /* the 2nd, 3rd, 4th context dropdowns sit directly under the first as a stacked list */
+  .preamble-dropdown.ctx-sibling{margin-top:18px;}
+  .preamble-dropdown.ctx-sibling > summary{font-size:14px;}
   .preamble-dropdown-content{padding-top:20px;}
   .preamble-dropdown-content p{
     font-family:'IBM Plex Mono', monospace;
@@ -752,6 +755,7 @@
     margin:12px 0 2px;
   }
   #rosterTrend .detail-panel{max-height:300px;}
+  .rt-label{paint-order:stroke; stroke:#F7F3E4; stroke-width:3px; stroke-linejoin:round;}
   .node-label{
     font-family:'IBM Plex Mono', monospace;
     font-weight:600;
@@ -994,12 +998,8 @@
     </blockquote>
 
     <details class="preamble-dropdown">
-      <summary>Read more for context</summary>
+      <summary>Preamble</summary>
       <div class="preamble-dropdown-content">
-        <h4 class="ctx-head">About Changelooms</h4>
-        <p>Changelooms is the flagship programme conceptualized by Pravah in 2005 and has nurtured close to 750 social entrepreneurs and youth leaders since then. ComMutiny – The Youth Collective has been a long standing partner to Pravah in building and scaling the programme across the country. In 2014, ComMutiny hosted Changelooms With.in to nurture 100 dynamic young changemakers and 25 start-ups to further the agenda of social inclusion.</p>
-        <p>In the last 2 years, both organisations, along with vartaLeap – a cross sectoral coalition of youth engaging organisations and individuals – have come together and redesigned the journey to cater to a wider base of young social entrepreneurs, with focused thematic priorities such as gender, climate, wellbeing and active citizenship.</p>
-
         <h4 class="ctx-head">Early inspirations</h4>
         <p>The story of Changelooms is connected to the start-up story of Pravah in the early 1990s. It was a period of tremendous polarisation, violence and hatred, preceding and in the aftermath of the Babri Masjid demolition. We, as young people, were deeply disturbed and felt the need to express what we were feeling, to make sense of what was happening and why, to create a space for dialogue, to find solutions, and to build solidarities. But these spaces were few and far between in those times. In the corporate sector where we worked, it was considered taboo to discuss vexing social issues. Among our friends, we discovered new fault lines where alternate views were marginalised. The mainstream media thrived on the narrative of polarisation even in those times, though much less than now — remember, there was no internet, and media companies were far more independent then! Luckily, in our immediate families, we all did find a space to express and engage with what we were going through — but still, something was missing.</p>
         <p>After much deliberation, we figured that we wanted to ‘do’ something in the real world at the intersection of what we were most passionate about, what we felt the world needed, and what we were best at. As people with excellent design, facilitation and management skills, we developed the first-ever ‘Positive Me’ — later called ‘From Me to We’ — an inside out leadership journey for young people: our own formulation of a preventive approach to a range of social conflicts. The journey was aimed to enable young people to make the connection from self to society and develop capacities of empathy, critical thinking, team building among others through a deep dive into self, exposure to social issues and exercising their agency to take positive actions in their own context, in their own ways.</p>
@@ -1010,75 +1010,85 @@
         <p>And of course, the money counted too: the stipend she offered us was small by other fellowship standards, but was precious and we saved four months of it to help Pravah buy our very first resource — a handbook of structured experiences by Pfeiffer and Jones, and a J. Krishnamurti compendium — which we used to develop and build our own designs and develop the field. Designs which continue to be used till date by thousands of young people and organisations across the country. Very soon after we also were awarded the Ashoka Fellowship in 1996. We were among the youngest organisations in the fellowship at the time and it paved the way for tremendous learning, exposure and world-wide recognition and a very large community of fantastic social entrepreneurs.</p>
         <p>It is in this recognition and in gratitude to not only SMILE and Ashoka but also the many people, friends, family, colleagues and hundreds of organisations, educators and administrators that enabled Pravah to find its feet, that the Changelooms Program was formulated. It is a pay it forward journey of Pravah that truly cherishes the social entrepreneurs in their earliest and most vulnerable stages where they only have a seed of an idea and stars in their eyes, with a desire to make a difference in the way only they can. In 2005, the first Changelooms Program was launched in partnership with Ashoka, as an inside-out learning and leadership journey and a collective space for young, early-stage social entrepreneurs, that identifies, celebrates and nurtures capacities, and supports them to develop their ideas into social change initiatives — hand-holding them to learn from their mistakes in the crucial birthing years of their ideas.</p>
         <p>Because we genuinely believe Margaret Mead’s words: <em>‘Never doubt that a small group of thoughtful, committed citizens can change the world; indeed, it’s the only thing that ever has’</em> — and Changelooms alumni all over the country are doing just that, in their own contexts and communities, even as they change themselves to become better learners and leaders on this journey called life.</p>
+      </div>
+    </details>
 
-        <details class="preamble-dropdown ctx-nested">
-          <summary>Read more · Social entrepreneurship in the 21st century</summary>
-          <div class="preamble-dropdown-content">
-            <h4 class="ctx-head">Changelooms context: social entrepreneurship in the 21st century</h4>
-            <p>It is well accepted that young people across the world need to be at the forefront of solving the knotty problems that beset humanity today. Indeed, in the last decade or so, social entrepreneurs have been feted by governments, corporate sector, and institutional funders. A British Council and Social Enterprise UK report in 2022 said there were 11 million social enterprises world-wide (India with 2 million is in the vanguard of this nascent movement; as many as 50 impact funds have come up since 2011 apart from a major uptick in institutional grants and fellowships). Francois Bonnici, Director for Social Enterprise in the Schwab foundation and Head of Social Innovation at the World Economic Forum calls it “one of the largest movements of our times driven by millions of people creating the organisations we need for the 21st Century”.</p>
-            <p>It’s also becoming quite evident that this movement can bring the real economy back in alignment with the runaway financial economy, by fulfilling real needs of consumers and also by creating millions of jobs. The same report also confirms that it is young people (25-44 years) who are leading this movement from the front.</p>
-            <p>But building social enterprise is easier said than done. A 2018 report by the Failure Institute provides the data for what our intuitive experience of 30 years in working with young social entrepreneurs is telling us. Only 17% of social enterprises last more than 3 years! The major reasons cited are lack of proper resources and low absorption of the “solution” by the context (“consumers”, communities, government, and other key stakeholders). In this note, we will focus on the second reason to make a case for the appropriate deployment of the first.</p>
-            <p>We believe the problem doesn’t lie in the social entrepreneur’s “solution”; it lies in how they (and the world, especially their funders) have defined and sized the problem. In fact, to call this sticky, interconnected web of paradoxes, a problem (whose solving, typically, takes a linear goal and milestone driven approach), is itself the problem. For example, to talk of climate change mitigation (where renewable energy is touted as the linear solution) without tackling the sky rocketing consumer norms like universal air conditioning, quick travel for work and pleasure, and e-ordering at the fingertips (leading to a packaging nightmare), is like wanting to be fit without changing our compromising lifestyle. These default systems run deep and strong.</p>
-            <p><strong>The 21st Century questions:</strong> Doesn’t it make sense for Social Entrepreneurs to stop pushing for producer led solutions alone and recognize the consumer side of the paradox? Haven’t these old defaults come in the way of the world adopting renewable at a faster pace? The “should” from a social standpoint is clear but still the “is” of our psychological defaults is holding us back. Further, can cultural norms be ignored in a renewable adoption thrust? Will just economic incentives be enough? How does a Social Entrepreneur deal with the asymmetry of power in a system where the lobbies that entrench these solid status quos have everything to lose if things change? These are some of the questions about the current context that need to be posed by the Social Entrepreneur who wants to “push” renewable energy (say), as they size up their work.</p>
-            <p>The sticky social “problems” that need solving today are really a jumble of paradoxes that need to be seen from a wholesome psycho-socio-eco-cultural lens. Thus we believe, the current spurt in incubations of social enterprises, in order to become a full blown sustainable movement, requires appropriate resourcing, not only for the direct SDG projects but even more crucially for co-creating enriching spaces where young people can co-develop their capacities to lead their communities and teams to solve for the sticky, interconnected paradoxes that underpin the SDGs.</p>
-            <p>We believe leaders are not born, they get formed in nurturing environments that they co-lead, where they can take ownership of self and society, where feelings are honoured, where risks can be taken and learning is grounded in reflex-action with peers and experts from outside their echo chambers.</p>
+    <details class="preamble-dropdown ctx-sibling">
+      <summary>Social entrepreneurship in the 21st century</summary>
+      <div class="preamble-dropdown-content">
+        <h4 class="ctx-head">Changelooms context: social entrepreneurship in the 21st century</h4>
+        <p>It is well accepted that young people across the world need to be at the forefront of solving the knotty problems that beset humanity today. Indeed, in the last decade or so, social entrepreneurs have been feted by governments, corporate sector, and institutional funders. A British Council and Social Enterprise UK report in 2022 said there were 11 million social enterprises world-wide (India with 2 million is in the vanguard of this nascent movement; as many as 50 impact funds have come up since 2011 apart from a major uptick in institutional grants and fellowships). Francois Bonnici, Director for Social Enterprise in the Schwab foundation and Head of Social Innovation at the World Economic Forum calls it “one of the largest movements of our times driven by millions of people creating the organisations we need for the 21st Century”.</p>
+        <p>It’s also becoming quite evident that this movement can bring the real economy back in alignment with the runaway financial economy, by fulfilling real needs of consumers and also by creating millions of jobs. The same report also confirms that it is young people (25-44 years) who are leading this movement from the front.</p>
+        <p>But building social enterprise is easier said than done. A 2018 report by the Failure Institute provides the data for what our intuitive experience of 30 years in working with young social entrepreneurs is telling us. Only 17% of social enterprises last more than 3 years! The major reasons cited are lack of proper resources and low absorption of the “solution” by the context (“consumers”, communities, government, and other key stakeholders). In this note, we will focus on the second reason to make a case for the appropriate deployment of the first.</p>
+        <p>We believe the problem doesn’t lie in the social entrepreneur’s “solution”; it lies in how they (and the world, especially their funders) have defined and sized the problem. In fact, to call this sticky, interconnected web of paradoxes, a problem (whose solving, typically, takes a linear goal and milestone driven approach), is itself the problem. For example, to talk of climate change mitigation (where renewable energy is touted as the linear solution) without tackling the sky rocketing consumer norms like universal air conditioning, quick travel for work and pleasure, and e-ordering at the fingertips (leading to a packaging nightmare), is like wanting to be fit without changing our compromising lifestyle. These default systems run deep and strong.</p>
+        <p><strong>The 21st Century questions:</strong> Doesn’t it make sense for Social Entrepreneurs to stop pushing for producer led solutions alone and recognize the consumer side of the paradox? Haven’t these old defaults come in the way of the world adopting renewable at a faster pace? The “should” from a social standpoint is clear but still the “is” of our psychological defaults is holding us back. Further, can cultural norms be ignored in a renewable adoption thrust? Will just economic incentives be enough? How does a Social Entrepreneur deal with the asymmetry of power in a system where the lobbies that entrench these solid status quos have everything to lose if things change? These are some of the questions about the current context that need to be posed by the Social Entrepreneur who wants to “push” renewable energy (say), as they size up their work.</p>
+        <p>The sticky social “problems” that need solving today are really a jumble of paradoxes that need to be seen from a wholesome psycho-socio-eco-cultural lens. Thus we believe, the current spurt in incubations of social enterprises, in order to become a full blown sustainable movement, requires appropriate resourcing, not only for the direct SDG projects but even more crucially for co-creating enriching spaces where young people can co-develop their capacities to lead their communities and teams to solve for the sticky, interconnected paradoxes that underpin the SDGs.</p>
+        <p>We believe leaders are not born, they get formed in nurturing environments that they co-lead, where they can take ownership of self and society, where feelings are honoured, where risks can be taken and learning is grounded in reflex-action with peers and experts from outside their echo chambers.</p>
 
-            <details class="preamble-dropdown ctx-nested">
-              <summary>Read more · Capacities of the 21st century social entrepreneur</summary>
-              <div class="preamble-dropdown-content">
-                <h4 class="ctx-head">Enabling young leaders to solve complex, invisible paradoxes at scale with soul</h4>
-                <p>At the heart of the Changelooms journey, is building well rounded inclusive and outstanding leadership capacities of the social entrepreneur. These capacities are connected to the problems that society faces and the role of the young leader embedded in it.</p>
-                <p>As we described earlier, when we try to cut a piece of the “problem”, its entire universe comes with it. We can understand this un-sliceable cake of paradoxes better by, instead, studying the three main ingredients that have gone into it.</p>
+      </div>
+    </details>
 
-                <h5 class="ctx-sub">a) Complexity</h5>
-                <p>Since 2009, with the advent of the smartphone and the ICT explosion, the number of variables in a system have increased exponentially due to the huge jump in the exchanges between primary, secondary, and tertiary actors. Social issues were always tricky but with the quantum shift in the number and speed of interactions between actors with common and competing needs, the complexity has grown beyond imagination, planning and control. This has led to three major consequences; studying these will throw up the capacities, we believe, that young leaders will need to be successful Social Entrepreneurs.</p>
-                <p><em>i) Interdependent Unpredictability:</em> The most immediate and famous example of uncertainty that gripped the world was caused by the Covid 19 pandemic driven as much by real factors, as it was by virtual actors. We will be trying to exemplify our point by taking the case of the Climate Change paradox, especially the vexed question of solar adoption, which should have been an “easy” enough sustainable development goal to achieve.</p>
-                <p>Many solar enterprises that sprang up after India’s big thrust in solar could not remain viable and had to close down during the Covid slowdown. India’s ambitious goal (set in 2016) of reaching 175 GW of renewable energy by 2022 went on the back burner, and as of April 2022, India had managed 95 GW of operating solar and wind power. Several other uncertainties occurring from frequent policy changes also derailed many social entrepreneurs. In India’s solar push in 2015, for example, a roof top solar panel policy allowed owners to “sell” power back to the grid; this was reversed in December 2020 by the Federal Government restricting industries and business houses from giving power to the grid and getting compensated for it. This resulted in a mini crash in the growing roof top solar panel industry as a large chunk of power buy back was happening from business house roof tops. These kinds of changes may be expected in a nascent industry but can play havoc with a small social entrepreneur’s calculations. Apart from this, experts say taxation in the solar industry remains very convoluted and expectations to set up solar power plants are “untenable”. Further, the uncertainty of supply chains due to the Ukraine war has pushed most of the stalwart Paris Climate Treaty signatories, even Norway, a great advocate for renewable energy, to return to drilling for fossil fuels giving a huge setback to renewable energy ambitions world wide. Congo has just invited bids in 37 zones in the oldest rainforest in the world, a major carbon sink, for prospecting for oil. And still, the show must go on.</p>
-                <p>Hence, the topmost capacity for leadership in the current context, especially in the social sector is <strong>adaptability or learning from the context</strong>. In many surveys now, strategic thinking as the key leadership capacity has been surpassed by <strong>agility</strong>. A leader who can move beyond plans and instead of searching for the single, optimal answer, mould herself to the needs of her context and find local and timely solutions is more likely to be successful in these times of interdependent unpredictability.</p>
-                <p><em>ii) Power asymmetries:</em> It’s well accepted that power is distributed unequally, and this can pose several obstacles for the social entrepreneur. Power has two faces – who makes the decisions and who sets the agenda. But the brain of power resides in the idea – who sets the ideological path that people will follow. Continuing with our solar adoption example, in India, the coal lobby is still very strong and has been posing many challenges to solar adoption by stressing on the high installation expenses and technology gaps in battery technology for storing the power for when the sun isn’t shining.</p>
-                <p>Thus, it is essential that young leaders build their capacity to first understand and then <strong>negotiate these power inequalities</strong> and find ways to change them or work around them.</p>
-                <p>They also need to be able to cut through the crap, to <strong>interpret and co-create authentic stories and put forth simple but powerful ideas</strong> that arise out of the complexity, ideas that hook people’s feelings and capture their imagination to change to a sustainable way of life.</p>
-                <p><em>iii) Emergent collaborations:</em> Too many people are being forced by social media into their own echo chambers that have created a complex web of polarizations on almost every issue. In a recent controversy around land acquisition for solar panels in Assam, the company got into a major confrontation with the farmers who claimed their land had been forcibly acquired by the company. The project has been stalled since December 2021 and is now being discussed in a lower court. In another case, this time filed by environmental activists, India’s Supreme Court in April 2021 ordered that transmission lines for solar energy be put underground after environmentalists reported the lines were killing critically endangered great Indian bustards. Nine months later, the federal government said burying the lines to safeguard the birds would be too costly and would impede green energy development. The court is hearing the matter again. Who is right? What’s the truth?</p>
-                <p>Many fault lines criss-cross such vexed issues. Young leaders will need to use <strong>generative listening, and curious empathy</strong> to cross over the fault lines and bring together communities. Complexity requires us to look for complex truths beyond the objective, subjective and normative that underpin the status quo.</p>
-                <p>Leaders will need to <strong>build a collaborative ecosystem through meaningful dialogue</strong> that has the potential to <strong>create win-win solutions</strong> for all the players.</p>
-                <p>All divergent views can be welcomed at the time of <strong>research and diagnosis.</strong> The <strong>design of the intervention may be attempted at the system level engaging all the stakeholders in a win-win situation and should rest on the constitutional framework</strong> for resolution of grievances as well as for inspiration towards a common story that the entire country is co-writing together.</p>
+    <details class="preamble-dropdown ctx-sibling">
+      <summary>Capacities of the successful 21st century social entrepreneur</summary>
+      <div class="preamble-dropdown-content">
+        <h4 class="ctx-head">Enabling young leaders to solve complex, invisible paradoxes at scale with soul</h4>
+        <p>At the heart of the Changelooms journey, is building well rounded inclusive and outstanding leadership capacities of the social entrepreneur. These capacities are connected to the problems that society faces and the role of the young leader embedded in it.</p>
+        <p>As we described earlier, when we try to cut a piece of the “problem”, its entire universe comes with it. We can understand this un-sliceable cake of paradoxes better by, instead, studying the three main ingredients that have gone into it.</p>
 
-                <h5 class="ctx-sub">b) Invisibility</h5>
-                <p>The second ingredient of the 21st century sticky paradox is even more difficult to size up as we can’t see it. It’s under the surface, inside the minds of people. We spoke of these default systems before. In our 2017 survey, Keep the Change, 50,000 responders believed that the answers for the most intractable social problems (including climate change) lay not in infrastructure, policy or system change but in radical transformation of human mindsets. Disabling habits and default systems are the invisible psychological roadblocks to social change. Two major consequences that young leaders need to build capacities for in this domain are:</p>
-                <p><em>i) Going beyond the tip of the iceberg:</em> Without a deeper dive into the psychological resistances and fault lines within the individual, it’s almost impossible to achieve the social change goals we have set ourselves.</p>
-                <p>For instance, the installation cost makes rooftop solar too expensive for most homeowners, and while the younger folks are interested their parents can’t be bothered as “it just doesn’t make sense”. “Savings will be in the long run, but we’ll be dead by then,” “What will we do in the night?” “AC. s and fridges don’t run on solar anyway.” “Climate may be changing but I can’t be the only one to make a sacrifice.” “Our roof can’t bear the load.” “What’s wrong with the current system?”</p>
-                <p>Homes comprised less than 17 percent of India’s rooftop solar uptake in June 2021, according to a report by Bridge to India, a renewable energy consulting firm. In fact, India has only managed to achieve 4 percent of its 2022 rooftop solar target.</p>
-                <p>We believe that to drive sustainable change, then, it is critical that the psychological blocks and resistance locks and levers are explored in <strong>spaces where dialogue at individual and group level can happen.</strong> Young people need to build their <strong>capacity to co-create and co-hold these spaces.</strong> Also, young leaders need to <strong>understand how the human mind works and how default systems are underpinned by beliefs and fears.</strong> Most importantly, they have to learn to use <strong>conflict positively</strong> to shift individual beliefs towards progressive stances by confronting exaggerated fears.</p>
-                <p><em>ii) Stress of the lonely leader:</em> Many social entrepreneurs are reporting that their well-being becomes heavily compromised with their high pressure, friction suffused, and demanding lifestyle. Compounding this is the economic distress; as many as 71% of social entrepreneurs report (Failure Institute, 2017) feeling underpaid and not getting enough money to meet basic needs.</p>
-                <p>While the ability to understand their own defaults and beliefs and fears would be useful, in our experience, we have found even more helpful is a place where young leaders can vent and talk to peers about their common fears.</p>
-                <p>Young leaders can learn to become <strong>co-creators of such safe spaces</strong> (collectivising communities of social change leaders is a crying need for the sector) where they can be themselves, share their vulnerabilities, and <strong>seek feedback and advice</strong> on how to work on self-renewal even as they tackle the complexity, invisibility and scoul paradoxes in society. We have seen young leaders burning out early and others taking charge of their own well-being and we believe capacities for prioritising their own psycho-social-economic-physiological wellbeing by the social entrepreneur is critical for long term sustainable change in the community.</p>
+        <h5 class="ctx-sub">a) Complexity</h5>
+        <p>Since 2009, with the advent of the smartphone and the ICT explosion, the number of variables in a system have increased exponentially due to the huge jump in the exchanges between primary, secondary, and tertiary actors. Social issues were always tricky but with the quantum shift in the number and speed of interactions between actors with common and competing needs, the complexity has grown beyond imagination, planning and control. This has led to three major consequences; studying these will throw up the capacities, we believe, that young leaders will need to be successful Social Entrepreneurs.</p>
+        <p><em>i) Interdependent Unpredictability:</em> The most immediate and famous example of uncertainty that gripped the world was caused by the Covid 19 pandemic driven as much by real factors, as it was by virtual actors. We will be trying to exemplify our point by taking the case of the Climate Change paradox, especially the vexed question of solar adoption, which should have been an “easy” enough sustainable development goal to achieve.</p>
+        <p>Many solar enterprises that sprang up after India’s big thrust in solar could not remain viable and had to close down during the Covid slowdown. India’s ambitious goal (set in 2016) of reaching 175 GW of renewable energy by 2022 went on the back burner, and as of April 2022, India had managed 95 GW of operating solar and wind power. Several other uncertainties occurring from frequent policy changes also derailed many social entrepreneurs. In India’s solar push in 2015, for example, a roof top solar panel policy allowed owners to “sell” power back to the grid; this was reversed in December 2020 by the Federal Government restricting industries and business houses from giving power to the grid and getting compensated for it. This resulted in a mini crash in the growing roof top solar panel industry as a large chunk of power buy back was happening from business house roof tops. These kinds of changes may be expected in a nascent industry but can play havoc with a small social entrepreneur’s calculations. Apart from this, experts say taxation in the solar industry remains very convoluted and expectations to set up solar power plants are “untenable”. Further, the uncertainty of supply chains due to the Ukraine war has pushed most of the stalwart Paris Climate Treaty signatories, even Norway, a great advocate for renewable energy, to return to drilling for fossil fuels giving a huge setback to renewable energy ambitions world wide. Congo has just invited bids in 37 zones in the oldest rainforest in the world, a major carbon sink, for prospecting for oil. And still, the show must go on.</p>
+        <p>Hence, the topmost capacity for leadership in the current context, especially in the social sector is <strong>adaptability or learning from the context</strong>. In many surveys now, strategic thinking as the key leadership capacity has been surpassed by <strong>agility</strong>. A leader who can move beyond plans and instead of searching for the single, optimal answer, mould herself to the needs of her context and find local and timely solutions is more likely to be successful in these times of interdependent unpredictability.</p>
+        <p><em>ii) Power asymmetries:</em> It’s well accepted that power is distributed unequally, and this can pose several obstacles for the social entrepreneur. Power has two faces – who makes the decisions and who sets the agenda. But the brain of power resides in the idea – who sets the ideological path that people will follow. Continuing with our solar adoption example, in India, the coal lobby is still very strong and has been posing many challenges to solar adoption by stressing on the high installation expenses and technology gaps in battery technology for storing the power for when the sun isn’t shining.</p>
+        <p>Thus, it is essential that young leaders build their capacity to first understand and then <strong>negotiate these power inequalities</strong> and find ways to change them or work around them.</p>
+        <p>They also need to be able to cut through the crap, to <strong>interpret and co-create authentic stories and put forth simple but powerful ideas</strong> that arise out of the complexity, ideas that hook people’s feelings and capture their imagination to change to a sustainable way of life.</p>
+        <p><em>iii) Emergent collaborations:</em> Too many people are being forced by social media into their own echo chambers that have created a complex web of polarizations on almost every issue. In a recent controversy around land acquisition for solar panels in Assam, the company got into a major confrontation with the farmers who claimed their land had been forcibly acquired by the company. The project has been stalled since December 2021 and is now being discussed in a lower court. In another case, this time filed by environmental activists, India’s Supreme Court in April 2021 ordered that transmission lines for solar energy be put underground after environmentalists reported the lines were killing critically endangered great Indian bustards. Nine months later, the federal government said burying the lines to safeguard the birds would be too costly and would impede green energy development. The court is hearing the matter again. Who is right? What’s the truth?</p>
+        <p>Many fault lines criss-cross such vexed issues. Young leaders will need to use <strong>generative listening, and curious empathy</strong> to cross over the fault lines and bring together communities. Complexity requires us to look for complex truths beyond the objective, subjective and normative that underpin the status quo.</p>
+        <p>Leaders will need to <strong>build a collaborative ecosystem through meaningful dialogue</strong> that has the potential to <strong>create win-win solutions</strong> for all the players.</p>
+        <p>All divergent views can be welcomed at the time of <strong>research and diagnosis.</strong> The <strong>design of the intervention may be attempted at the system level engaging all the stakeholders in a win-win situation and should rest on the constitutional framework</strong> for resolution of grievances as well as for inspiration towards a common story that the entire country is co-writing together.</p>
 
-                <h5 class="ctx-sub">c) SCOUL (Scale with Soul)</h5>
-                <p>The last ingredient of the 21st Century paradox, scale with soul, is probably the toughest challenge facing humankind. Social entrepreneurs (called Doctors) created a movement over the past 100 years that has doubled the average age of humans creating an unprecedented population explosion, the rapidest growth witnessed since the origins of the species. We have added the last billion to our 7.2 billion population since 2010 and the last 2 since 1998.</p>
-                <p>If we accept that the invisibility of solutions requires mindset change, which means each soul has to be addressed as a separate entity, then how does a social enterprise reach this massive population scale? Two consequences arise from the quest for SCOUL that point to more key capabilities needed to become a thriving social entrepreneur:</p>
-                <p><em>i) How to change the minds of so many:</em> The scale of human population growth has made it impossible to change the world soul by each soul. And yet that’s how real sustainable change happens. Luckily, there is a way out of this conundrum.</p>
-                <p>Young leaders can be capacitated to understand how the <strong>personal is also universal.</strong> They need to learn how the community members can be co-opted to transform each other. By <strong>understanding how cultures are formed</strong> and how the norms they follow came into being, young leaders can <strong>design for norm shift levels of impact</strong>. If interventions follow certain <strong>design principles</strong>, the possibility of achieving the tipping point of community transformation is more. These principles can be used by the young leaders to co-create spaces in their community and have been co-developed by many experienced practitioners from the coalition and are consolidated in the acronym <strong>FLOWING</strong>*.</p>
-                <p><strong>Measuring impact and amplifying through social and traditional media</strong> are other capacities that a young social entrepreneur must develop to get the buy-in from other stakeholders for expanding and deepening their work.</p>
-                <p><em>ii) Ownership can’t be given: It has to be taken.</em> One of the main barriers to adoption of solar energy at scale is the perception of its cost effectiveness and reliability. Both factors have improved over the years, but the public perception remains and only 4% of India’s energy needs are fulfilled by solar despite a massive government/ supply side push. For several years, it has been touted as a panacea for the country and each community’s energy problems and yet the adoption is abysmal.</p>
-                <p>Typically, when outsiders try to hammer in the change, the community closes its ranks. In the belief that it's protecting itself, vulnerable points are shored up or shut down. Cracks from where the light can come in are filled with sealing solutions.</p>
-                <p>That’s why it’s imperative that young leaders are <strong>insiders and have the trust and support</strong> of the community they are trying to change. Further, to create the conditions where ownership seeps into the community organically, young leaders need to be equipped with the <strong>capacity to build movements</strong> where sparks of inspiration can come from anybody not just the leader. All the leader does is fan them into community level fires that can burn disabling default cultural beliefs once and forever.</p>
-                <p>Due to the complexity, invisibility and the scoul dynamic imbued in the 21st century paradoxes that humanity faces, achieving the SDGs is not going to be a straightforward linear voyage to the promised land. Of course, sustainable development is possible, but it needs us to spend resources (time and money) on co-building a movement of sustainable, adaptive, congruent, and wholesome young leaders; if we desire lasting solutions to the sticky paradoxes of our times, we will have to invest in co-creating spaces where such leaders are born and nurtured.</p>
-                <p class="ctx-closing"><em>“One doesn’t find new land without consenting to lose sight of the shore for a very long time” – Andre Gide</em></p>
-                <p class="ctx-footnote">* <strong>FLOWING:</strong> F – Feelings must be honoured; L – Leading together; O – Ownership of self and society is key; W – Willingness to take risks; I – Inclusion for all; N – Now is as important as future; G – Grounded in refl-action.</p>
-              </div>
-            </details>
-          </div>
-        </details>
+        <h5 class="ctx-sub">b) Invisibility</h5>
+        <p>The second ingredient of the 21st century sticky paradox is even more difficult to size up as we can’t see it. It’s under the surface, inside the minds of people. We spoke of these default systems before. In our 2017 survey, Keep the Change, 50,000 responders believed that the answers for the most intractable social problems (including climate change) lay not in infrastructure, policy or system change but in radical transformation of human mindsets. Disabling habits and default systems are the invisible psychological roadblocks to social change. Two major consequences that young leaders need to build capacities for in this domain are:</p>
+        <p><em>i) Going beyond the tip of the iceberg:</em> Without a deeper dive into the psychological resistances and fault lines within the individual, it’s almost impossible to achieve the social change goals we have set ourselves.</p>
+        <p>For instance, the installation cost makes rooftop solar too expensive for most homeowners, and while the younger folks are interested their parents can’t be bothered as “it just doesn’t make sense”. “Savings will be in the long run, but we’ll be dead by then,” “What will we do in the night?” “AC. s and fridges don’t run on solar anyway.” “Climate may be changing but I can’t be the only one to make a sacrifice.” “Our roof can’t bear the load.” “What’s wrong with the current system?”</p>
+        <p>Homes comprised less than 17 percent of India’s rooftop solar uptake in June 2021, according to a report by Bridge to India, a renewable energy consulting firm. In fact, India has only managed to achieve 4 percent of its 2022 rooftop solar target.</p>
+        <p>We believe that to drive sustainable change, then, it is critical that the psychological blocks and resistance locks and levers are explored in <strong>spaces where dialogue at individual and group level can happen.</strong> Young people need to build their <strong>capacity to co-create and co-hold these spaces.</strong> Also, young leaders need to <strong>understand how the human mind works and how default systems are underpinned by beliefs and fears.</strong> Most importantly, they have to learn to use <strong>conflict positively</strong> to shift individual beliefs towards progressive stances by confronting exaggerated fears.</p>
+        <p><em>ii) Stress of the lonely leader:</em> Many social entrepreneurs are reporting that their well-being becomes heavily compromised with their high pressure, friction suffused, and demanding lifestyle. Compounding this is the economic distress; as many as 71% of social entrepreneurs report (Failure Institute, 2017) feeling underpaid and not getting enough money to meet basic needs.</p>
+        <p>While the ability to understand their own defaults and beliefs and fears would be useful, in our experience, we have found even more helpful is a place where young leaders can vent and talk to peers about their common fears.</p>
+        <p>Young leaders can learn to become <strong>co-creators of such safe spaces</strong> (collectivising communities of social change leaders is a crying need for the sector) where they can be themselves, share their vulnerabilities, and <strong>seek feedback and advice</strong> on how to work on self-renewal even as they tackle the complexity, invisibility and scoul paradoxes in society. We have seen young leaders burning out early and others taking charge of their own well-being and we believe capacities for prioritising their own psycho-social-economic-physiological wellbeing by the social entrepreneur is critical for long term sustainable change in the community.</p>
 
-        <h4 class="ctx-head" style="margin-top:34px;">Changelooms today: Youth Leaders in Climate Action (CL:YLCA)</h4>
+        <h5 class="ctx-sub">c) SCOUL (Scale with Soul)</h5>
+        <p>The last ingredient of the 21st Century paradox, scale with soul, is probably the toughest challenge facing humankind. Social entrepreneurs (called Doctors) created a movement over the past 100 years that has doubled the average age of humans creating an unprecedented population explosion, the rapidest growth witnessed since the origins of the species. We have added the last billion to our 7.2 billion population since 2010 and the last 2 since 1998.</p>
+        <p>If we accept that the invisibility of solutions requires mindset change, which means each soul has to be addressed as a separate entity, then how does a social enterprise reach this massive population scale? Two consequences arise from the quest for SCOUL that point to more key capabilities needed to become a thriving social entrepreneur:</p>
+        <p><em>i) How to change the minds of so many:</em> The scale of human population growth has made it impossible to change the world soul by each soul. And yet that’s how real sustainable change happens. Luckily, there is a way out of this conundrum.</p>
+        <p>Young leaders can be capacitated to understand how the <strong>personal is also universal.</strong> They need to learn how the community members can be co-opted to transform each other. By <strong>understanding how cultures are formed</strong> and how the norms they follow came into being, young leaders can <strong>design for norm shift levels of impact</strong>. If interventions follow certain <strong>design principles</strong>, the possibility of achieving the tipping point of community transformation is more. These principles can be used by the young leaders to co-create spaces in their community and have been co-developed by many experienced practitioners from the coalition and are consolidated in the acronym <strong>FLOWING</strong>*.</p>
+        <p><strong>Measuring impact and amplifying through social and traditional media</strong> are other capacities that a young social entrepreneur must develop to get the buy-in from other stakeholders for expanding and deepening their work.</p>
+        <p><em>ii) Ownership can’t be given: It has to be taken.</em> One of the main barriers to adoption of solar energy at scale is the perception of its cost effectiveness and reliability. Both factors have improved over the years, but the public perception remains and only 4% of India’s energy needs are fulfilled by solar despite a massive government/ supply side push. For several years, it has been touted as a panacea for the country and each community’s energy problems and yet the adoption is abysmal.</p>
+        <p>Typically, when outsiders try to hammer in the change, the community closes its ranks. In the belief that it's protecting itself, vulnerable points are shored up or shut down. Cracks from where the light can come in are filled with sealing solutions.</p>
+        <p>That’s why it’s imperative that young leaders are <strong>insiders and have the trust and support</strong> of the community they are trying to change. Further, to create the conditions where ownership seeps into the community organically, young leaders need to be equipped with the <strong>capacity to build movements</strong> where sparks of inspiration can come from anybody not just the leader. All the leader does is fan them into community level fires that can burn disabling default cultural beliefs once and forever.</p>
+        <p>Due to the complexity, invisibility and the scoul dynamic imbued in the 21st century paradoxes that humanity faces, achieving the SDGs is not going to be a straightforward linear voyage to the promised land. Of course, sustainable development is possible, but it needs us to spend resources (time and money) on co-building a movement of sustainable, adaptive, congruent, and wholesome young leaders; if we desire lasting solutions to the sticky paradoxes of our times, we will have to invest in co-creating spaces where such leaders are born and nurtured.</p>
+        <p class="ctx-closing"><em>“One doesn’t find new land without consenting to lose sight of the shore for a very long time” – Andre Gide</em></p>
+        <p class="ctx-footnote">* <strong>FLOWING:</strong> F – Feelings must be honoured; L – Leading together; O – Ownership of self and society is key; W – Willingness to take risks; I – Inclusion for all; N – Now is as important as future; G – Grounded in refl-action.</p>
+      </div>
+    </details>
+
+    <details class="preamble-dropdown ctx-sibling">
+      <summary>About Changelooms today</summary>
+      <div class="preamble-dropdown-content">
+        <h4 class="ctx-head">About Changelooms</h4>
+        <p>Changelooms is the flagship programme conceptualized by Pravah in 2005 and has nurtured close to 750 social entrepreneurs and youth leaders since then. ComMutiny – The Youth Collective has been a long standing partner to Pravah in building and scaling the programme across the country. In 2014, ComMutiny hosted Changelooms With.in to nurture 100 dynamic young changemakers and 25 start-ups to further the agenda of social inclusion.</p>
+        <p>In the last 2 years, both organisations, along with vartaLeap – a cross sectoral coalition of youth engaging organisations and individuals – have come together and redesigned the journey to cater to a wider base of young social entrepreneurs, with focused thematic priorities such as gender, climate, wellbeing and active citizenship.</p>
+
+        <h4 class="ctx-head">Changelooms today: Youth Leaders in Climate Action (CL:YLCA)</h4>
         <p>Changelooms: Youth Leaders in Climate Action is a 3 year journey nurturing young leaders leading climate action in their communities. Through immersive journeys focused on self transformation, building robust initiatives/enterprises and community transformation, participants co-create localised solutions in the realms of rewilding, agroecology, renewable energy and narrative shift, using a Nourishing Now lens.</p>
         <p>Currently, 92 Changeloomers are working in their communities on a range of initiatives focused on wildlife conservation, wetland restoration, waste management, building native plant nurseries, enabling large scale afforestation and managing animal-human conflicts, to name a few. Supported by thematic partners and experts Wild Tales, Bindi International and Dhriiti, these initiatives focus on the intersection of the psychological, social, ecological and economic needs of communities, and bring the youth and climate perspectives together to shape ideas.</p>
         <h5 class="ctx-sub">Objectives of CL:YLCA</h5>
         <ul class="ctx-list">
-          <li>Nurturing a vibrant community of young social entrepreneurs committed to building climate positive societies and communities</li>
-          <li>Building strong, sustainable organisations with youth and climate as strategic priorities</li>
-          <li>Building self awakened active citizens (Jagriks)</li>
-          <li>Foregrounding Nourishing Now youth centric perspectives over the frightening future</li>
+        <li>Nurturing a vibrant community of young social entrepreneurs committed to building climate positive societies and communities</li>
+        <li>Building strong, sustainable organisations with youth and climate as strategic priorities</li>
+        <li>Building self awakened active citizens (Jagriks)</li>
+        <li>Foregrounding Nourishing Now youth centric perspectives over the frightening future</li>
         </ul>
       </div>
     </details>
@@ -1097,25 +1107,16 @@
         <div class="chart-scroll">
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
-        <div class="chart-caption">
-          <span>No. of Changeloomers, by batch year and type · <strong>each dot is one cohort</strong> (bigger dot = bigger cohort; hollow dot = cohort not recorded) · number above = total that year</span>
-          <span>click any dot →</span>
-        </div>
-        <div id="profileCoverage" style="margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);"></div>
 
         <div class="bubble-cluster">
           <div class="bubble-col">
-            <div class="bubble-block">
-              <div class="bubble-label">Types · click to filter the graph + see the story</div>
-              <div class="bubble-row" id="rosterTypeBubbles"></div>
-            </div>
             <div class="bubble-block" id="rosterFunderBlock">
               <div class="bubble-label">Funders · click to highlight their years + see the story</div>
               <div class="bubble-row" id="rosterFunderBubbles"></div>
             </div>
           </div>
           <div class="detail-panel" id="rosterDetailPanel">
-            <div class="detail-placeholder">Click a type or funder bubble — its story shows up here while the graph stays visible and filters alongside it.</div>
+            <div class="detail-placeholder">Click a type or funder tab above — its story shows up here while the graph stays visible</div>
           </div>
         </div>
       </div>
@@ -2389,17 +2390,79 @@ function renderRosterTrend(){
     svg.appendChild(lbl);
   });
 
+  // ---- layout first, so dots and numbers never sit on top of each other ----
+  // each (type, year) is a "cluster": one dot per cohort, side by side.
+  const clusters = {}; // type -> year -> {x, y, cohorts, radii, halfW, maxR}
+  const byYear = {};   // year -> [cluster]
+  types.forEach(type=>{
+    clusters[type] = {};
+    rosterYears.forEach((yr, i)=>{
+      const v = byTypeYear[type][yr];
+      if(v === undefined) return;
+      const cohortCounts = byTypeYearCohort[type][yr] || {};
+      const cohorts = Object.entries(cohortCounts)
+        .sort((a,b)=> (a[0] === "" ? 1 : 0) - (b[0] === "" ? 1 : 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
+      const radii = cohorts.map(([,n]) => 3.5 + Math.sqrt(n / maxCohortSize) * 6.5); // 3.5–10px
+      const gap = 2;
+      const totalW = radii.reduce((s,r)=> s + 2*r, 0) + gap * (radii.length - 1);
+      const cl = { type, year: yr, i, v, x: rXFor(i), y: rYFor(v), cohorts, radii, gap,
+                   halfW: totalW / 2, maxR: Math.max(...radii) };
+      clusters[type][yr] = cl;
+      (byYear[yr] = byYear[yr] || []).push(cl);
+    });
+  });
+
+  // nudge clusters sideways when two types land on (almost) the same point in a year
+  const boxesOverlap = (a, b, pad)=> Math.abs(a.x - b.x) < a.w + b.w + pad && Math.abs(a.y - b.y) < a.h + b.h + pad;
+  const maxShift = Math.max(14, Math.min(40, rStepX * 0.42));
+  Object.values(byYear).forEach(list=>{
+    list.sort((a,b)=> b.v - a.v);
+    const placed = [];
+    list.forEach(cl=>{
+      const minX = PAD_L + cl.halfW + 2, maxX = VB_W - PAD_R - cl.halfW - 2; // stay inside the plot
+      const base = Math.min(Math.max(cl.x, minX), maxX);
+      const tries = [0];
+      for(let s = 6; s <= maxShift; s += 6){ tries.push(s, -s); }
+      let best = 0;
+      for(const dx of tries){
+        if(dx !== 0 && (base + dx < minX || base + dx > maxX)) continue;
+        const box = { x: base + dx, y: cl.y, w: cl.halfW, h: cl.maxR };
+        if(!placed.some(p => boxesOverlap(box, p, 3))){ best = dx; break; }
+        best = base + dx < minX || base + dx > maxX ? best : dx; // fallback: furthest allowed shift
+      }
+      cl.x = base + best;
+      placed.push({ x: cl.x, y: cl.y, w: cl.halfW, h: cl.maxR });
+    });
+
+    // totals: above the cluster if there's room, else below, else stacked higher up
+    const dotBoxes = placed.slice();
+    const labelBoxes = [];
+    list.slice().sort((a,b)=> a.y - b.y).forEach(cl=>{
+      const w = 4 + String(cl.v).length * 3.6, h = 6.5;
+      const cands = [cl.y - cl.maxR - 8, cl.y + cl.maxR + 14];
+      for(let k = 1; k <= 4; k++) cands.push(cl.y - cl.maxR - 8 - k * 13);
+      let ly = cands[0];
+      for(const cy of cands){
+        const box = { x: cl.x, y: cy - 3.5, w, h };
+        if(!labelBoxes.some(b => boxesOverlap(box, b, 1)) && !dotBoxes.some(b => boxesOverlap(box, b, 1))){ ly = cy; break; }
+      }
+      cl.labelY = ly;
+      labelBoxes.push({ x: cl.x, y: ly - 3.5, w, h });
+    });
+  });
+
+  // ---- draw: all lines first, then dots, then numbers on top ----
+  const dotLayer = document.createElementNS(svgNS, "g");
+  const labelLayer = document.createElementNS(svgNS, "g");
+
   types.forEach(type=>{
     const color = RT.colors[type];
-    const yearMap = byTypeYear[type];
-    const pts = rosterYears.map((y,i)=> yearMap[y]!==undefined ? {i, v:yearMap[y], year:y} : null);
-
     let d = "";
     let drawing = false;
-    pts.forEach(p=>{
-      if(!p){ drawing=false; return; }
-      const x = rXFor(p.i), y = rYFor(p.v);
-      d += (drawing ? " L " : " M ") + x + " " + y;
+    rosterYears.forEach(yr=>{
+      const cl = clusters[type][yr];
+      if(!cl){ drawing = false; return; }
+      d += (drawing ? " L " : " M ") + cl.x + " " + cl.y;
       drawing = true;
     });
     if(d){
@@ -2410,53 +2473,44 @@ function renderRosterTrend(){
       path.dataset.type = type;
       svg.appendChild(path);
     }
-    pts.forEach(p=>{
-      if(!p) return;
-      const x = rXFor(p.i), y = rYFor(p.v);
 
-      // one dot per cohort in this type + year; dot size = cohort size.
-      // several cohorts in the same year sit side by side on the line.
-      const cohortCounts = byTypeYearCohort[type][p.year] || {};
-      const cohorts = Object.entries(cohortCounts)
-        .sort((a,b)=> (a[0] === "" ? 1 : 0) - (b[0] === "" ? 1 : 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
-      const radii = cohorts.map(([,n]) => 3.5 + Math.sqrt(n / maxCohortSize) * 6.5); // 3.5–10px
-      const gap = 2;
-      const totalW = radii.reduce((s,r)=> s + 2*r, 0) + gap * (radii.length - 1);
-      let cursor = x - totalW / 2;
-      cohorts.forEach(([cohortName, n], k)=>{
-        const r = radii[k];
+    Object.values(clusters[type]).forEach(cl=>{
+      let cursor = cl.x - cl.halfW;
+      cl.cohorts.forEach(([cohortName, n], k)=>{
+        const r = cl.radii[k];
         const cx = cursor + r;
-        cursor += 2*r + gap;
+        cursor += 2*r + cl.gap;
         const c = document.createElementNS(svgNS,"circle");
         c.setAttribute("class","node rt-node" + (cohortName ? "" : " rt-node-nocohort"));
-        c.setAttribute("cx", cx); c.setAttribute("cy", y);
+        c.setAttribute("cx", cx); c.setAttribute("cy", cl.y);
         c.style.r = r + "px"; // inline so the generic hover-grow rule doesn't shrink big dots
         c.setAttribute("fill", cohortName ? color : "#F7F3E4");
         c.setAttribute("stroke", cohortName ? "#F7F3E4" : color);
         c.setAttribute("stroke-width", cohortName ? "1.3" : "1.8");
         c.dataset.type = type;
-        c.dataset.year = p.year;
+        c.dataset.year = cl.year;
         c.dataset.cohort = cohortName;
         const info = cohortName ? COHORTS[cohortName] : null;
         const tip = document.createElementNS(svgNS,"title");
         tip.textContent = (cohortName ? `Cohort: ${cohortName}` : "Cohort not recorded") +
-          ` · ${type} · ${p.year} · ${n} Changeloomer${n === 1 ? "" : "s"}` +
+          ` · ${type} · ${cl.year} · ${n} Changeloomer${n === 1 ? "" : "s"}` +
           (info && info.funder ? ` · Funder: ${info.funder}` : "") + " — click for names";
         c.appendChild(tip);
-        c.addEventListener("click", ()=> openRosterPointModal(type, p.year, n, cohortName));
-        svg.appendChild(c);
+        c.addEventListener("click", ()=> openRosterPointModal(type, cl.year, n, cohortName));
+        dotLayer.appendChild(c);
       });
 
       const lab = document.createElementNS(svgNS,"text");
       lab.setAttribute("class","node-label rt-label");
       lab.setAttribute("font-size","10");
-      lab.setAttribute("x", x); lab.setAttribute("y", y - Math.max(5.5, ...radii) - 6);
+      lab.setAttribute("x", cl.x); lab.setAttribute("y", cl.labelY);
       lab.style.cursor = "pointer";
+      lab.style.fill = color;
       lab.dataset.type = type;
-      lab.dataset.year = p.year;
-      lab.textContent = p.v;
-      lab.addEventListener("click", ()=> openRosterPointModal(type, p.year, p.v));
-      svg.appendChild(lab);
+      lab.dataset.year = cl.year;
+      lab.textContent = cl.v;
+      lab.addEventListener("click", ()=> openRosterPointModal(type, cl.year, cl.v));
+      labelLayer.appendChild(lab);
     });
 
     if(legendEl){
@@ -2468,6 +2522,8 @@ function renderRosterTrend(){
       legendEl.appendChild(chip);
     }
   });
+  svg.appendChild(dotLayer);
+  svg.appendChild(labelLayer);
 
   if(legendEl){
     const reset = document.createElement("div");
@@ -2581,7 +2637,7 @@ function rtToggleFunder(name, forceOff){
 function rtClearDetail(){
   const panel = document.getElementById("rosterDetailPanel");
   if(!panel) return;
-  panel.innerHTML = `<div class="detail-placeholder">Click a type or funder bubble — its story shows up here while the graph stays visible and filters alongside it.</div>`;
+  panel.innerHTML = `<div class="detail-placeholder">Click a type or funder tab above — its story shows up here while the graph stays visible</div>`;
 }
 
 function rtYearRows(type){
