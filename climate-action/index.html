@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/climate-action/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ComMutiny – The Youth Collective and vartaLeap: making climate action a priority for youth engagers and young people across India.">
+<title>ComMutiny Climate Action</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a public impact platform in ComMutiny's own deck voice, light on words
+   IDEA   the Climate Action update deck brought to life: ivory pages, mauve/sky/blush edge stripes, caps headings
+   PICTURE India's political map, one flat colour per programme, with the people in a panel beside it
+   COLOUR ivory ground, black ink; programmes: mauve (Changeloomers), powder blue (Intrapreneurs), ochre (ChakraView)
+   TYPE   Alatsi caps headings + Outfit text
+   LAYOUT hero; map + panel; fold-out directions; Nourishing Now; partners; fold-out stories */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3eb,#191517);--paper:light-dark(#fbf9f4,#221d20);--ink:light-dark(#1b1a19,#f1ece4);--soft:light-dark(#5f5a55,#bdb4ad);
+--mauve:light-dark(#b9819e,#d29fb9);--mauve-ink:light-dark(#8e4f72,#e2b4ca);--plum:light-dark(#95205e,#ef8fbf);--sky:light-dark(#9fc3d0,#7fb0c2);
+--blush:light-dark(#e9e0d9,#2f272b);--line:light-dark(#ddd3c9,#3a3135);--off:light-dark(#fdfbf7,#2a2427);--edge:light-dark(#cdbfb3,#4a3f44);
+--c-cl:light-dark(#c08aa6,#c993ae);--c-in:light-dark(#82b6c9,#7fb3c6);--c-cv:light-dark(#e3ad45,#d9a340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--mauve-ink)}
+h1,h2,h3,h4{font-family:Alatsi,Outfit,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);text-transform:uppercase}
+h3{font-size:clamp(20px,2vw,24px);text-transform:uppercase}
+.sub{color:var(--mauve-ink);font-family:Alatsi,sans-serif;font-size:clamp(17px,1.6vw,20px);margin:.3em 0 0}
+p{margin:0 0 .9em;max-width:64ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--soft)}.small{font-size:14.5px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width:none}
+.logos{display:flex;align-items:center;gap:10px;background:#f6f3eb;border-radius:10px;padding:4px 10px;flex:none}
+.logos img{height:34px;width:auto}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.links a:hover{background:var(--blush)}
+/* hero */
+.hero{display:grid;grid-template-columns:clamp(40px,9vw,132px) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.stripes{display:grid;grid-template-columns:1fr 1fr 1fr}
+.stripes i:nth-child(1),.fstripe i:nth-child(1){background:var(--mauve)}.stripes i:nth-child(2),.fstripe i:nth-child(2){background:var(--sky)}.stripes i:nth-child(3),.fstripe i:nth-child(3){background:var(--blush)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(32px,4vw,56px) clamp(20px,4vw,56px);position:relative}
+.dots{position:absolute;right:max(5vw,16px);top:18px;width:220px;height:60px;background:radial-gradient(circle,var(--mauve) 1.6px,transparent 2px) 0 0/12px 12px;opacity:.45;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.hero h1{font-size:clamp(34px,4.3vw,58px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+.hero h1 span{color:var(--mauve-ink)}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin:18px 0 0;max-width:34ch;font-weight:500}
+.obj{border-left:4px solid var(--mauve);padding:4px 0 4px 16px;margin:20px 0 0}
+.obj b{display:block;font-family:Alatsi,sans-serif;font-weight:400;color:var(--mauve-ink);font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;margin-top:28px}
+.fig-n{font-family:Alatsi,sans-serif;font-size:clamp(34px,4vw,48px);line-height:1}
+.fig-l{font-size:14px;color:var(--soft);line-height:1.35;margin-top:4px}
+.mosaic{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:420px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--blush)}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic img,.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:8px;bottom:8px;right:8px;font-size:13px;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+/* impact rings */
+.impact{background:linear-gradient(90deg,var(--mauve) 0 33.3%,var(--sky) 0 66.6%,var(--blush) 0) top/100% 6px no-repeat,var(--paper);padding:clamp(34px,4.5vw,56px) max(5vw,16px) clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
+.impact h2{font-size:clamp(20px,2vw,24px);text-align:center;margin-bottom:clamp(20px,3vw,30px)}
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2.2vw,30px);max-width:1180px;margin:0 auto}
+.ring{background:none;border:0;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ring .c{width:min(100%,168px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:color-mix(in srgb,var(--k) 24%,var(--paper));box-shadow:inset 0 0 0 3px var(--k);transition:transform .2s,background .2s}
+.ring .c::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--k) 60%,transparent)}
+.ring .n{font-family:Alatsi,sans-serif;font-size:clamp(34px,5vw,64px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring .l{font-size:clamp(13px,1.3vw,15px);line-height:1.3;max-width:14ch;color:var(--soft);font-weight:500}
+.ring .go{font-size:13px;color:var(--mauve-ink);opacity:0;transition:opacity .2s}
+.ring:hover .c,.ring:focus-visible .c{transform:translateY(-4px);background:color-mix(in srgb,var(--k) 50%,var(--paper))}
+.ring:hover .go,.ring:focus-visible .go{opacity:1}
+/* map */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;min-height:44px;font-size:15px}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--mauve)}
+.sw-all{background:conic-gradient(var(--c-cl) 0 33%,var(--c-in) 0 66%,var(--c-cv) 0)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.map{position:relative;width:100%;max-width:620px;aspect-ratio:306/344;margin:0 auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.st{stroke:var(--edge);stroke-linejoin:round;transition:opacity .15s}
+.st.on{cursor:pointer}.st.on:hover{opacity:.8}
+.st:focus{outline:none}.st:focus-visible{stroke:var(--plum)}
+.map text{pointer-events:none;font-family:Outfit,sans-serif;paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;margin-top:14px;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.2vw,24px);height:min(680px,82vh);display:flex;flex-direction:column}
+.search{display:flex;gap:8px;margin-bottom:14px}
+.search input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.search button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;min-height:44px;font-size:14.5px;white-space:nowrap}
+.panel h3{font-size:clamp(24px,2.6vw,30px)}
+.pcount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.pcount div{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.pcount b{display:block;font-family:Alatsi,sans-serif;font-weight:400;font-size:26px;line-height:1}
+.pcount span{font-size:13px;line-height:1.2;display:block}
+.plist{overflow-y:auto;flex:1;margin:0 -6px;padding:0 6px}
+.pgrp{display:flex;align-items:center;gap:8px;font-family:Alatsi,sans-serif;font-size:16px;margin:14px 0 2px;position:sticky;top:0;background:var(--paper);padding:4px 0}
+.pgrp i{width:12px;height:12px;border-radius:50%}
+.item{padding:8px 0 8px 20px;border-top:1px solid var(--line)}
+.item strong{font-weight:600;display:block;line-height:1.3;font-size:15.5px}
+.item span{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.rd{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--plum)}
+.note{background:color-mix(in srgb,var(--sky) 28%,transparent);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:4px}
+.hint{font-size:14.5px;color:var(--soft);margin:0}
+/* fold-out sections */
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+.chev{flex:none;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;font-size:15px;min-height:44px}
+.chev svg{width:16px;height:16px;transition:transform .2s}
+details[open] .chev svg{transform:rotate(180deg)}
+details.fold>summary:hover .chev{background:var(--ink);color:var(--bg)}
+.chev .c{display:none}details[open] .chev .o{display:none}details[open] .chev .c{display:inline}
+.fold-body{margin-top:28px}
+/* directions */
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hlrow{display:grid;gap:8px}
+.hlrow div{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.35}
+.hlrow b{flex:none;white-space:nowrap;font-family:Alatsi,sans-serif;font-weight:400;font-size:26px;color:var(--plum);min-width:2.4em}
+.teams{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.teams li{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.3}
+.teams li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--k);display:grid;place-items:center;font-style:normal;font-family:Alatsi,sans-serif;color:#fff}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.dtop{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--mauve);color:#fff;font-family:Alatsi,sans-serif;font-size:28px;display:grid;place-items:center}
+.dcard:nth-child(2) .num{background:var(--sky)}.dcard:nth-child(3) .num{background:var(--plum)}.dcard:nth-child(4) .num{background:var(--mauve-ink)}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kf b{display:block;font-family:Alatsi,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1;color:var(--plum)}
+.kf span{font-size:13.5px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.dcard p{font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{background:var(--blush);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.bars .r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.6em;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bars .t{height:12px;background:var(--blush);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--mauve);border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.units{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}
+.units i{aspect-ratio:1;border-radius:50%;background:var(--blush)}.units i.y{background:var(--sky)}
+/* partners */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:12px 0 0}
+.pcards li{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.35;color:var(--soft)}
+.pcards b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+.mentors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;list-style:none;padding:0;margin:16px 0 0}
+.mentors li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:15px;font-weight:600;line-height:1.25}
+.mentors img{width:92px;height:92px;border-radius:50%;object-fit:cover;margin-bottom:10px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--mauve)}
+.mentors small{display:block;color:var(--soft);font-size:13.5px;font-weight:400;margin-top:3px}
+/* stories */
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.card{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/10;background:var(--blush);overflow:hidden}
+.ph svg{width:100%;height:100%;display:block}
+.slot{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--soft);font-size:13px;border-radius:999px;padding:3px 10px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.cb .theme{font-size:13.5px;color:var(--mauve-ink);font-weight:500}
+.cb h3{font-size:21px;margin:4px 0 2px}
+.cb .who{font-size:14px;color:var(--soft);margin-bottom:8px}
+.cb .big{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:4px 0 10px}
+.cb .big b{flex:none;font-family:Alatsi,sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--plum);white-space:nowrap}
+.cb .big span{font-size:13.5px;line-height:1.3;color:var(--soft)}
+.cb p{font-size:15px;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cb p.full{-webkit-line-clamp:unset;display:block}
+.cbtns{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--mauve-ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:14.5px}
+/* footer */
+footer{background:var(--blush);color:var(--ink)}
+footer a{color:var(--plum);font-weight:500}
+footer h2{color:var(--ink)}
+footer .cta{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:600;margin-top:4px}
+footer .cta:hover{background:var(--mauve-ink)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+footer .muted{color:var(--soft)}
+.fstripe{height:10px;display:grid;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.flowrow,.nrow{grid-template-columns:repeat(4,minmax(0,1fr))}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rings{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}}
+@media(max-width:900px){.hero-in,.mapgrid,.nhead,.pgrid,.fgrid,.about-grid{grid-template-columns:minmax(0,1fr)}.mosaic{min-height:300px}.panel{height:auto;max-height:620px}}
+@media(max-width:600px){.hero{grid-template-columns:18px minmax(0,1fr)}.hero-in{padding-left:16px}.dots{display:none}.mosaic{min-height:240px}.logos img{height:28px}.letters{gap:5px}.flowrow,.nrow{grid-template-columns:repeat(2,minmax(0,1fr))}.pcards{grid-template-columns:minmax(0,1fr)}.mentors{grid-template-columns:repeat(2,minmax(0,1fr))}.kf b{font-size:26px}.chev .t{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st,.nt,.chev svg,.ring .c{transition:none}.ring:hover .c{transform:none}}
+
+/* hero page-1 */
+.kicker{font-family:Alatsi,sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:22px 0 6px;max-width:24ch;text-transform:uppercase}
+.using{font-family:Alatsi,sans-serif;color:var(--soft);font-size:clamp(17px,1.6vw,20px);margin:18px 0 12px}
+.np{color:var(--soft);font-size:16px;max-width:54ch;margin:0}
+.np b{color:var(--ink);font-weight:600}
+/* directions v2 */
+.dlist{display:grid;gap:20px}
+.dsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.full{font-size:15px;color:var(--mauve-ink);font-weight:500;margin:2px 0 0}
+.oneline{font-size:16.5px;margin:0;max-width:62ch}
+.mini{font-family:Alatsi,sans-serif;font-size:17px;margin:0 0 10px}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px}
+.spread .r{display:grid;grid-template-columns:8.6em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.spread .t{height:10px;background:var(--blush);border-radius:5px;overflow:hidden}.spread .t i{display:block;height:100%;background:var(--c-cl);border-radius:5px}
+.spread .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ptypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pt{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 12px 14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.pt:hover{border-color:var(--mauve)}
+.pt[aria-expanded=true]{border-color:var(--plum);background:color-mix(in srgb,var(--mauve) 12%,var(--paper))}
+.pt .pn{font-family:Alatsi,sans-serif;font-size:30px;line-height:1;color:var(--plum)}
+.pt .pl{font-size:14px;line-height:1.25;font-weight:500}
+.pt .pb{height:6px;background:var(--blush);border-radius:3px;overflow:hidden}.pt .pb i{display:block;height:100%;background:var(--mauve)}
+.ptorgs{background:var(--paper);border-radius:12px;padding:12px 16px;margin-top:10px;font-size:14.5px;line-height:1.5}
+.ptorgs b{color:var(--plum)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.path{background:var(--paper);border-radius:12px;padding:18px;border-top:5px solid var(--k)}
+.path h4{font-size:19px;margin:0 0 12px}
+.path .kf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.path p{font-size:14.5px;margin:12px 0 0;color:var(--soft)}
+.tot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:color-mix(in srgb,var(--mauve) 16%,var(--paper));border-radius:12px;padding:16px 20px}
+.tot div{display:flex;align-items:baseline;gap:10px}
+.tot b{font-family:Alatsi,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1;color:var(--plum)}
+.tot span{font-size:15px;line-height:1.3;max-width:20ch}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vt{background:var(--paper);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--k)}
+.vt b{font-family:Alatsi,sans-serif;font-weight:400;font-size:clamp(38px,4vw,52px);line-height:1;color:var(--plum)}
+.vt .vl{font-weight:600;font-size:15.5px;line-height:1.25}
+.vt .vs{font-size:14px;color:var(--soft);line-height:1.4}
+.vt .soon{font-family:Alatsi,sans-serif;font-size:22px;color:var(--soft);line-height:1.2}
+/* cross-learning */
+.lgroup{margin-top:26px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.lg{display:flex;flex-direction:column;gap:6px}
+.lg .lb{background:#fff;border:1px solid var(--line);border-radius:12px;height:100px;display:grid;place-items:center;padding:12px}
+.lg img{max-height:70px;max-width:100%;object-fit:contain}
+.lg .tx{font-family:Alatsi,sans-serif;font-size:21px;color:#1b1a19}
+.lg span{font-size:13.5px;color:var(--soft);line-height:1.3;text-align:center}
+.mfold{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.mfold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mfold summary::-webkit-details-marker{display:none}
+@media(max-width:900px){.dsplit,.paths{grid-template-columns:minmax(0,1fr)}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ptypes{grid-template-columns:repeat(2,minmax(0,1fr))}.spread{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="logos" href="#top" aria-label="ComMutiny – The Youth Collective and vartaLeap"><img src="img/commutiny.png" alt="ComMutiny – The Youth Collective"><img src="img/vartaleap.png" alt="vartaLeap"></a>
+  <div class="links"><a href="#directions">Key directions</a><a href="#map">Geographical impact</a><a href="#learning">Cross-learning</a><a href="#stories">Stories</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero-in">
+    <div class="dots" aria-hidden="true"></div>
+    <div>
+      <h1>Making climate action a priority <span>for youth engagers and young people</span></h1>
+      <p class="using">Using the ‘Nourishing Now’ principles</p>
+      <p class="np"><b>‘NOURISH’</b> is a set of principles to inspire climate action among young people and youth engagers, conceptualised by ComMutiny and vartaLeap. These principles foreground and cater to the intersection of immediate psychological, social, cultural, economic and ecological needs of young people, hooking them into the climate action agenda with inspiration.</p>
+    </div>
+    <div class="mosaic">
+      <figure><img src="img/skytrust.jpg" alt="A large circle of community members seated on a lawn in rural Kashmir for a SKY Trust session"><figcaption>SKY Trust Kashmir</figcaption></figure>
+      <figure><img src="img/muhaan3.jpg" alt="Young people picking tea leaves with local knowledge keepers in Kalimpong"><figcaption>Muhaan, Kalimpong</figcaption></figure>
+      <figure><img src="img/rohtas.jpg" alt="Young volunteers of Badalta Rohtas in green fields and wetlands"><figcaption>Badalta Rohtas, Bihar</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="impact" aria-labelledby="imp-h">
+  <h2 id="imp-h">Climate action at a glance</h2>
+  <div class="rings" id="rings"></div>
+</section>
+
+<section class="band" id="directions" style="background:var(--paper)"><div class="wrap">
+  <details class="fold" id="dirFold">
+    <summary><div><h2>Key directions</h2></div><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary>
+    <div class="fold-body dlist">
+      <article class="dcard">
+        <div class="dtop"><span class="num">1</span><div><h3>Nurturing young social entrepreneurs</h3><p class="full">Changelooms – Youth Leaders in Climate Action (CL-YLCA)</p></div></div>
+        <p class="oneline">A three-year journey that nurtures young social entrepreneurs to embed climate action in their vision and strategy, and build climate-positive communities through community-led, place-based initiatives.</p>
+        <div class="kf"><div><b data-k="cl">95</b><span>Changeloomers (CLers)</span></div><div><b data-k="ci">58</b><span>initiatives and enterprises</span></div><div><b data-k="cls">21</b><span>states represented</span></div></div>
+        <div class="dsplit">
+          <div><p class="mini">State-wise spread of initiatives</p><div class="spread" id="spread"></div></div>
+          <div><p class="mini">Nine climate-project types</p><div class="ptypes" id="ptypes"></div><div class="ptorgs" id="ptorgs" hidden></div><p class="small muted" style="margin:10px 0 0">Organisations that reported measured data for each type, from impact data of 23 Changeloomer organisations. Tap a type to see who.</p></div>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dtop"><span class="num">2</span><div><h3>Influencing youth-engaging organisations</h3><p class="full">Through vartaLeap’s 250+ member organisations</p></div></div>
+        <div class="tot"><div><b data-k="d2o">33</b><span>organisations on the journey across both pathways</span></div><div><b data-k="d2s">14</b><span>states represented</span></div><div><b>160+</b><span>organisation applications received</span></div></div>
+        <div class="paths">
+          <div class="path" style="--k:var(--c-in)"><h4>Beyond Right and Wrong: Intrapreneurs Initiative</h4>
+            <div class="kf"><div><b>82</b><span>organisations from 20 states pitched climate initiatives</span></div><div><b data-k="in">12</b><span>intrapreneur teams selected after 12 regional dialogues</span></div></div>
+            <p>Intrapreneurs reimagine their organisation’s community work through a climate lens. The top 12 presented at a national event in Delhi before 200+ youth engagers.</p></div>
+          <div class="path" style="--k:var(--c-cv)"><h4>ChakraView</h4>
+            <div class="kf"><div><b>80+</b><span>organisations applied</span></div><div><b data-k="cv">21</b><span>organisations now on the ChakraView journey</span></div></div>
+            <p>Founders and senior leaders make climate action a strategic priority in their own lives and organisations.</p></div>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dtop"><span class="num">3</span><div><h3>Narrative building and visibility</h3><p class="full">From a ‘Frightening Future’ to a ‘Nourishing Now’</p></div></div>
+        <div class="vgrid">
+          <div class="vt" style="--k:var(--mauve)"><b>3</b><span class="vl">Films</span><span class="vs"><a href="https://youtu.be/Cy9ci9O0C7Q">Rang</a>, <a href="https://drive.google.com/file/d/1e8yy_qM0rNwV52ROpo61oP9Zc09fk7wE/view">Berang</a> and the ChakraView Festival film</span></div>
+          <div class="vt" style="--k:var(--sky)"><span class="soon">Coming soon</span><span class="vl">Podcasts</span><span class="vs">Conversations on youth-led climate action</span></div>
+          <div class="vt" style="--k:var(--c-cv)"><b>3</b><span class="vl">National-level convenings</span><span class="vs">Including the ChakraView Festival</span></div>
+          <div class="vt" style="--k:var(--plum)"><b>45</b><span class="vl">Grassroots and hyperlocal dialogues</span><span class="vs" id="campusLine"></span></div>
+        </div>
+      </article>
+    </div>
+  </details>
+</div></section>
+
+<section class="band" id="map" aria-labelledby="map-h"><div class="wrap">
+  <div class="head"><div><h2 id="map-h">Geographical impact</h2><p class="sub">Pick a programme, then a state to meet the people behind it</p></div></div>
+  <div class="chips" id="layers" role="group" aria-label="Programme"></div>
+  <div class="mapgrid">
+    <div>
+      <div class="map"><svg id="india" viewBox="26 3 306 344" role="group" aria-label="Political map of India by state"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" aria-label="People and organisations">
+      <div class="search"><input id="q" type="search" placeholder="Search a name, organisation or place" aria-label="Search people and organisations"><button id="allIndia" type="button" hidden>All India</button></div>
+      <div id="panel" aria-live="polite" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="learning" style="background:var(--paper)" aria-labelledby="cl-h"><div class="wrap">
+  <div class="head"><div><h2 id="cl-h">Collaborative cross-learning space</h2><p class="sub">Building an architecture for climate work within the vartaLeap coalition</p></div>
+    <div class="tot" style="padding:12px 18px"><div><b>25</b><span>youth and climate leaders on the Climate Advisory Board and design team</span></div></div></div>
+  <div class="lgroup"><h3>Strategic partners</h3><div class="lgrid" id="strat"></div></div>
+  <div class="lgroup"><h3>Learning partners</h3><div class="lgrid" id="learn"></div>
+    <p class="small muted" style="margin-top:12px">Also exploring long-term synergies with C-Gem, TERI University, Emergent Ventures, Fair Climate Fund and Catalysts.</p></div>
+  <details class="mfold"><summary><h3>Meet the Changelooms mentors</h3><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary><ul class="mentors" id="mentors"></ul></details>
+</div></section>
+
+<section class="band" id="stories"><div class="wrap">
+  <details class="fold" id="storyFold">
+    <summary><div><h2>Stories from the ground</h2><p class="sub">Changeloomers building climate-positive communities</p></div><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary>
+    <div class="fold-body">
+      <div class="arrows"><button id="prev" type="button" aria-label="Previous story">&#8592;</button><button id="next" type="button" aria-label="Next story">&#8594;</button></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Stories"></div>
+    </div>
+  </details>
+</div></section>
+
+<footer>
+  <div class="fstripe" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="band"><div class="wrap fgrid">
+    <div>
+      <h2>Make climate action your priority too</h2>
+      <p style="margin-top:12px">Run a youth organisation, fund youth leadership or want to back a Changeloomer? Let’s talk.</p>
+      <p><a class="cta" href="mailto:info@commutiny.in">Write to us &#8594;</a></p>
+      <p>info@commutiny.in &nbsp;|&nbsp; <a href="https://commutiny.in/">commutiny.in</a> &nbsp;|&nbsp; 011-26447609</p>
+    </div>
+    <div class="small muted">
+      <p>ComMutiny – The Youth Collective, 3rd Floor, 8 Balaji Estate, Kalkaji, New Delhi</p>
+      <p>Sources: CL-YLCA organisation database; Changelooms Projects Overview (impact data); Climate Action updates to Rainmatter, April and November 2025.</p>
+    </div>
+  </div></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+/* tile layout: code: [name, col, row] */
+const ST={JK:['Jammu and Kashmir',2,0],LA:['Ladakh',3,0],PB:['Punjab',2,1],HP:['Himachal Pradesh',3,1],HR:['Haryana',2,2],UK:['Uttarakhand',3,2],AR:['Arunachal Pradesh',7,2],
+RJ:['Rajasthan',1,3],DL:['Delhi',2,3],UP:['Uttar Pradesh',3,3],BR:['Bihar',4,3],SK:['Sikkim',5,3],AS:['Assam',6,3],NL:['Nagaland',7,3],
+GJ:['Gujarat',1,4],MP:['Madhya Pradesh',2,4],CG:['Chhattisgarh',3,4],JH:['Jharkhand',4,4],WB:['West Bengal',5,4],ML:['Meghalaya',6,4],MN:['Manipur',7,4],
+MH:['Maharashtra',2,5],TS:['Telangana',3,5],OD:['Odisha',4,5],TR:['Tripura',6,5],MZ:['Mizoram',7,5],GA:['Goa',1,6],KA:['Karnataka',2,6],AP:['Andhra Pradesh',3,6],KL:['Kerala',2,7],TN:['Tamil Nadu',3,7]};
+const COH={1:'Cohort 1 (2023)',2:'Cohort 2 (Mar 2024)',3:'Cohort 3 (Nov 2024)',4:'Cohort 4 (Jun 2025)',5:'Cohort 5 (Apr 2026)'};
+
+/* Changelooms enterprises: [org, anchor, co-anchor, cohort, states, districts] */
+const ORGS=[
+['Earkai Paathukappu Sangam','Rajeshwar Vijayakumar','Ruban Neelakandan',1,'TN','Kanyakumari'],
+['Pahchan Foundation','Mohammed Siraj','',1,'WB','Kolkata, North 24 Parganas, South 24 Parganas, Hooghly'],
+['SKY Trust Kashmir','Zahida Akhter','Shahbaz Ahmad',1,'JK','Bandipora, Baramulla and Kishtwar'],
+['Alarmo Charitable Public Trust','Akhina Mohan V K','Snobin Prakash K',2,'KL','Kannur, Wayanad, Kasargod'],
+['ARADHYA – Association for Rural Development and Holistic Youth Action','Pratap Kumar Deo','',2,'OD','Sambalpur district (Chhamund village and nearby)'],
+['COHAS – Community of Hope and Support','Ankush Rana','Dimple Singh',2,'DL',''],
+['Gepo Aali','Dimum Pertin','Omem Pertin',2,'AR','Lower Dibang Valley and Upper Siang'],
+['Gram Chetna Aandolan','Priyanka Kumari','Alok Chandra Prakash',2,'BR','Sitamarhi'],
+['Green Wild Foundation','Shivam Kumar','',2,'BR','Rohtas'],
+['Muhaan','Arunabha Dam','Vicky Sharma',2,'WB SK AR AS','Kalimpong, Darjeeling, Yangang, Rhenock, Gyalshing, Siang, West Kameng, Tawang, Balipara'],
+['The Sakhees Mushroom Cooperative Ltd','Aijaz Ahmad Wani','',2,'JK','Budgam'],
+['Wild Routes Foundation','Shirish Chouriya','Narendra Pawar',2,'MP','Seoni'],
+['Becoming Earth Foundation','Pranesh Nellyadi','Vijay Kumar',3,'KA','Kodagu, Dakshina Kannada, Chikkamagaluru, Shivamogga, Uttara Kannada, Hassan, Udupi'],
+['Earth Buddy Charitable Trust','Hina Saifi','Zishan Saifi',3,'UP','Meerut'],
+['Ekta Graminjan Sahayog Sanstha','Shyam Belvanshi','Vaibhav Singh',3,'MP','Betul'],
+['Impact Weaver Pvt. Ltd.','Dibyajyoti Nath','Labala Hariprasad',3,'AS SK ML CG WB KA','Guwahati, Silchar'],
+['Janta Express Welfare Foundation','Md Quasim al Kausari','Roshni Perween',3,'BR','Kishanganj'],
+['Praveera Socio-Cultural Welfare Foundation','Anshul Bhartiy','Pragya Tiwari',3,'UP','Agra, Lucknow, Sitapur, Prayagraj, Hardoi, Fatehpur'],
+['Resilient Minds Foundation','Lakshmi Mehta','Abhishek Kumar',3,'BR','Patna, Gaya and Bhojpur'],
+['The Social Purpose Trust','Alok Rai','Arti Singh',3,'UP DL','Delhi NCR, Ghaziabad, Gautam Buddha Nagar (Noida and Greater Noida)'],
+['Ujhala Foundation','Ravi Kiran','Nanalal Garasiya',3,'RJ','Udaipur'],
+['Aram Thinai','Karthik Gunasekar','Benisha B M',4,'TN','Chennai, Thiruvallur, Kanchipuram and Chengalpattu'],
+['Barasat Initiative for Sustainable Social Impact','Biplob Mazumder','Nibedita Paul',4,'WB','North 24 Parganas, South 24 Parganas'],
+['Coral Tree Foundation','Swati Gehlot','Jayendra',4,'RJ JH GJ','Bhilwara, Pali, Udaipur, Beawar (Rajasthan); Bharuch (Gujarat); Ranchi, Khunti, Hazaribagh (Jharkhand)'],
+['Greenovibe','Abani Kumar Satpathy','Archana Mahapatra',4,'OD','Subarnapur'],
+['Himalayan Pastoral Trust','Shahid Saleem','Yameen Nazir',4,'JK LA','Kashmir, Kargil'],
+['Mulya Foundation','Avani Ambujakshan','Jemimah Christian',4,'GJ','Vadodara city, Padra block'],
+['NeerGram Foundation','Dheeraj Sharma','Pooja Sharma',4,'RJ','Udaipur, Rajsamand, Pali, Dungarpur, Banswara, Pratapgarh'],
+['Prasana Foundation Trust (PFT)','Sudesna Mishra','Sradhnjali Routray',4,'OD','Khordha, Bhubaneswar, Sundargarh'],
+['Youth Organization for Green India (YOGI)','Girish Patil','Rasika Walhekar',4,'MH','Jalgaon, Pune'],
+['Ignis Foundation','Abu Abraham Mathew','Anit Jobby',5,'KL','Mallapally, Pathanamthitta'],
+['Saaf Initiative','Muneera Nazir','Nelofar Afzal',5,'JK','Baramulla, Bandipora'],
+['Kalam Foundation','Poonam Yadav','Sneh Lata Yadav',5,'UP','Lucknow'],
+['YouMeEnvironment / Go Green','Roshni Giri','Pretty Enghipih',5,'AS','Dima Hasao'],
+['People Future Foundation','Phuleshwar Rishi','Jaimanti Kumari',5,'BR','Sikkat Barari, Katihar district'],
+['Hamar Jungal La Ham Padhbo','Deepak Yadav','Bhumika Yadav',5,'CG','Sarsoha, near Dangania, Mungeli district'],
+['Moving School Wayanad','Susruthan','Neeraj T',5,'KL','Chembatty, near Vythiri, Wayanad district'],
+['Fireflies Community','Gautham NC','Deekshith UV',5,'KL','Kasargod'],
+['Paigam Organization','Vijay Ramteke','Pankaj Pandro',5,'MP','Balaghat, Mandla and Dindori'],
+['Aangan Trust','Rubeena Khatoon','Santoshi',5,'UP','Lucknow'],
+['Learning Initiatives for India (LIFI)','Raman Bahl','Kapil Jangra',5,'HR DL MP','North West Delhi, Sonepat (Haryana), Khargone (MP)']];
+
+/* Changelooms changemakers, Cohort 1: [name, state, place] */
+const CM=[['Prakhar Agrawal','DL','Virtual (South Asia)'],['Shaikh Yasar','GJ','Ahmedabad'],['Dabhi Gaurav','GJ','Banaskantha'],['Naveen Kumar','JH','Jamshedpur'],['Zurange Tushar Sadhu','MH','Pune'],['Adinath Janardan Jagtap','MH','Pune'],['Rashmita Kalet','OD','Sambalpur'],['Jyoti Sharma','RJ','Kishangarh, Ajmer'],['Nidhika Chouhan','MP','Mahidpur'],['Saddam Husain','UK','Haridwar'],['Paramita Mandal','WB','Sundarban Coastal'],['Mahak Srivastava','UP','Lucknow'],['Pawan','UP','Lucknow'],['Prachi Tiwari','UP','Lucknow'],['Anjali Tiwari','UP','Lucknow'],['Uday Mishra','UP','Lucknow'],['Rubi Khan','UP','Lucknow']];
+
+/* Intrapreneurs: [org, person, state, place] */
+const INT=[['UnBubble','Adesh Manik Ghisare','HR','Gurugram'],['Toka Multipurpose Cooperative Society','Ayetoli Z Chishi','NL','Dimapur'],['People For Change','Basanti Hansda','JH','Jamshedpur'],['Karra Society for Rural Action','Md Sadique Jahan','JH','Ranchi'],['Jago Foundation','Birendra Kumar Verma','JH','Giridih'],['Bewajah Samiti','Divyanshu Tripathi','UP','Lucknow'],['Shedo','Madhur Bhardwaj','MP','Timarni'],['Kalam Foundation','Poonam Yadav','UP','Lucknow'],['Sahyogini','Rekhadevi','JH','Bokaro'],['Balipara Foundation','Tanuz Kalita','AS','Guwahati'],['We The Yuva','Tejal','GJ','Vadodara'],['Go Dharmic, Sishukunj International','Debabrata Mondal','WB','Sundarban']];
+
+/* ChakraView members: [org, person, states, places] */
+const CV=[['Bihar Youth Equity Foundation (BYEF)','Anuj Kumar Chaudhary','BR','Banka, Bhagalpur, Lakhisarai, Munger, Nawada and Jamui'],['Ahimsa Welfare Society','Arun Satalkar','MP','Rajgarh district'],['GROWTH','Darshana Singh','JH','West Singhbhum'],['Sahaj Sansthan','Harhini Santhanam','RJ','Phalodi (Lohawat), Jodhpur (Balesar)'],['Chetna Child & Women Welfare Society','Indu Sahu','CG','Raipur'],['Jan Lok Kalyan Parishad','Kundan Kumar Pramanik','JH','Pakur'],['Yeh Ek Soch Foundation','Mohd Zeeshan','UP','Lucknow'],['Empbindi International Association','Mukesh Choudhary','RJ','Tilonia'],['Gramothhan','Pratap Kumar Pradhan','OD','Subarnapur'],['Ashayen','Ratnakar Sahoo','OD','Bhubaneswar'],['VIEWS','S. Bheema Rao','OD','Patrapur, Ganjam'],['Nagrik Adhikar Manch','Shiv Kumar','MP','Jabalpur'],['SHEDO – Social Health and Education Development Organization','Kavita Sonkiya','MP','Timarni, Harda'],['Rupantaran Foundation','Smita Sen','WB','Sundarbans (Namkhana and Patharpratima blocks)'],['People For Change','Souvik Saha','JH','East Singhbhum'],['Manthan Sanstha','Tejaram Mali','RJ','Didwana Kuchaman (Parbatsar block)'],['TYCIA Foundation','Saanchi Marwaha','HR DL','Nuh district'],['MGMD','Vasudha Kapoor','HP','Mandi'],['Had-Anhad','Vishakha Tak','MP','Indore'],['AAS','Waseem Iqbal','MP','Indore'],['Jatan Sansthan','Ranveer Singh Shaktawat','RJ','Udaipur']];
+
+const CAMPUS=['DL','WB','UP','BR','OD','RJ','HR'];
+const GEO={"LA":{"d":"M83.0,16.5 81.8,19.5 83.0,24.0 85.0,25.8 90.2,27.8 91.0,31.0 92.5,32.8 98.2,31.5 100.5,32.2 103.2,34.8 107.5,36.2 109.2,39.2 109.2,42.0 117.2,48.5 119.2,51.2 119.8,54.5 123.8,58.0 126.5,59.2 130.8,58.2 132.5,60.8 135.2,61.2 137.2,63.0 139.0,62.5 141.2,64.0 143.8,63.8 148.0,60.8 148.2,58.5 145.2,51.8 142.2,50.2 142.0,48.0 143.5,45.8 148.0,43.8 149.2,40.2 154.0,34.2 154.5,28.5 153.2,25.8 151.2,24.0 142.8,22.8 138.2,23.5 133.0,26.0 127.0,25.5 121.2,21.2 120.0,18.0 109.8,10.0 103.8,7.5 100.0,8.0 93.5,11.8 88.0,13.0Z","x":129.5,"y":40.8,"r":14.6},"JK":{"d":"M95.0,32.2 89.5,36.2 87.0,39.8 88.5,54.2 90.8,58.2 93.8,59.8 97.2,59.8 99.8,63.5 107.2,63.5 110.8,61.5 111.5,58.2 114.5,55.5 119.5,54.5 119.5,52.5 117.0,48.5 109.0,42.0 109.0,39.2 107.5,36.5 103.2,35.0 100.5,32.5 98.2,31.8Z","x":99.2,"y":48.2,"r":11.8},"HP":{"d":"M115.0,55.5 111.5,58.8 111.0,61.8 112.2,63.2 111.2,66.5 111.5,69.5 112.5,71.5 118.0,76.2 119.5,80.2 122.8,81.2 124.5,84.5 127.5,86.2 129.2,83.8 129.8,80.0 132.0,77.2 137.5,77.2 140.5,75.5 139.5,66.8 137.5,63.2 135.2,61.5 132.5,61.0 130.8,58.5 126.5,59.5 123.8,58.2 119.8,54.8Z","x":125.5,"y":69.5,"r":10.3},"PB":{"d":"M110.8,61.8 98.0,68.5 97.0,70.8 97.0,77.5 91.0,84.0 90.0,88.0 91.8,89.5 97.5,91.0 101.8,91.0 106.2,94.8 113.5,92.8 119.2,86.8 120.2,84.8 120.0,81.0 117.8,76.2 112.2,71.5 111.2,69.5 111.0,66.5 112.0,63.2Z","x":107.0,"y":81.5,"r":11.0},"UK":{"d":"M132.0,77.5 130.5,79.0 129.5,83.8 127.8,86.0 130.8,89.0 129.2,92.0 129.8,95.0 131.5,96.0 133.5,94.2 136.0,94.2 139.2,97.0 139.5,99.2 141.2,101.8 146.2,104.8 150.5,105.2 153.8,104.2 153.8,102.5 156.0,97.5 161.5,91.2 161.2,87.5 152.2,81.0 148.8,80.2 145.8,77.0 142.5,75.0 137.5,77.5Z","x":147.8,"y":90.8,"r":10.6},"HR":{"d":"M120.8,80.8 120.0,81.2 120.0,86.0 113.5,93.0 106.0,95.0 102.2,91.5 98.2,90.8 97.5,91.2 97.2,96.2 98.8,98.5 103.5,99.0 106.5,101.5 106.8,104.8 109.8,108.5 110.0,112.5 111.2,114.5 112.8,115.0 116.0,112.5 118.0,112.2 119.8,115.5 122.0,116.2 126.0,114.0 126.2,110.2 124.8,108.8 121.0,108.8 119.5,107.2 119.0,105.2 120.2,103.8 122.8,103.0 122.2,93.5 126.2,88.8 127.0,86.2 124.2,84.5 122.8,81.5Z","x":113.5,"y":100.5,"r":7.2},"UP":{"d":"M127.2,86.5 122.2,95.0 123.0,103.0 124.5,105.5 124.5,108.5 126.2,109.8 126.8,111.2 126.2,114.0 124.2,115.8 126.8,120.8 126.0,124.8 127.0,125.8 131.2,125.2 132.2,126.5 139.2,127.2 141.5,129.2 142.2,131.2 140.5,137.0 135.5,141.2 134.0,144.0 133.2,152.5 134.8,154.8 137.5,156.2 141.2,155.0 141.2,152.2 137.8,147.0 138.2,144.2 140.2,142.8 145.8,146.5 148.8,146.2 151.0,144.2 153.5,144.2 157.5,148.2 160.0,148.2 165.0,145.8 169.0,146.0 178.5,150.5 178.5,155.8 180.0,158.5 183.8,159.5 186.2,158.0 186.2,156.5 188.2,153.0 186.8,148.2 187.5,144.5 190.2,141.8 195.8,139.5 197.2,138.0 197.0,136.5 193.5,132.8 195.2,128.0 191.5,122.8 191.0,118.8 182.8,119.2 177.2,116.0 171.8,114.8 167.5,111.0 156.8,106.8 153.8,104.5 147.8,105.5 143.2,103.5 139.5,99.8 139.0,97.0 136.0,94.5 133.5,94.5 131.5,96.2 129.5,95.0 129.0,92.0 130.5,89.0Z","x":159.8,"y":127.8,"r":17.8},"AR":{"d":"M326.5,102.5 323.5,99.0 321.0,98.0 316.8,98.0 317.0,94.2 314.2,91.8 314.5,89.8 313.0,88.0 308.0,87.8 303.2,91.8 301.5,92.0 298.5,90.5 294.8,91.2 292.0,93.5 289.5,97.8 283.5,100.0 281.8,103.8 277.2,107.0 275.2,110.5 268.5,110.2 266.5,112.0 266.0,114.8 267.8,116.5 271.5,117.0 272.8,120.2 275.5,121.2 279.2,120.0 285.2,120.2 288.2,119.2 295.2,111.2 298.8,110.2 306.0,105.5 308.8,104.8 310.8,106.5 310.2,109.5 311.8,112.8 305.0,117.5 307.5,121.5 312.0,119.2 318.8,113.5 323.8,115.0 325.5,114.5 326.2,111.8 324.5,107.5Z","x":298.2,"y":100.2,"r":8.8},"RJ":{"d":"M89.8,88.0 85.5,91.0 82.2,98.2 75.0,103.0 70.0,109.8 61.2,113.0 56.2,110.0 52.5,111.0 46.0,118.0 44.2,123.2 45.5,126.2 51.0,128.0 49.8,135.0 51.5,137.8 55.2,139.0 55.2,142.5 58.0,149.2 66.5,148.8 79.8,153.0 82.5,156.0 84.5,163.0 93.0,168.5 97.5,165.0 99.2,161.5 99.2,157.0 97.2,152.5 97.5,150.2 99.0,148.5 103.2,147.8 108.2,150.8 108.5,153.5 106.5,157.5 106.5,158.8 108.2,160.0 120.2,153.5 120.2,149.2 124.0,146.2 124.5,144.5 123.8,143.2 118.5,143.2 116.8,141.2 117.0,138.2 120.2,135.2 128.0,131.2 132.2,126.8 131.2,125.5 126.5,125.8 125.8,124.8 126.5,122.5 126.0,119.0 124.0,116.0 120.2,116.2 118.0,112.5 116.0,112.8 112.8,115.2 111.2,114.8 109.8,112.5 109.5,108.5 106.5,104.8 106.2,101.5 103.5,99.2 98.8,98.8 97.0,96.2 97.2,91.0 92.8,90.2Z","x":88.5,"y":126.2,"r":24.8},"DL":{"d":"M123.0,103.2 120.2,104.0 119.2,105.2 119.8,107.2 121.5,108.8 124.2,108.5 124.2,105.5Z","x":121.8,"y":106.0,"r":2.5},"AS":{"d":"M310.5,106.5 307.8,105.0 299.2,110.2 295.2,111.5 288.2,119.5 286.2,120.2 279.2,120.2 276.2,121.5 272.5,120.2 269.2,120.5 263.5,122.2 256.2,121.5 251.5,123.5 251.8,128.2 250.8,132.8 251.5,134.0 260.2,132.8 266.2,134.8 272.0,131.2 275.8,131.8 282.5,138.5 281.5,140.5 276.2,143.8 275.8,148.8 280.0,151.8 281.8,151.5 285.8,149.0 286.8,142.0 289.2,138.2 289.2,133.2 292.2,130.8 294.0,127.2 301.2,119.2 304.8,117.8 305.8,116.2 311.5,112.8 310.0,109.5Z","x":283.0,"y":128.0,"r":8.0},"SK":{"d":"M239.8,109.8 235.2,109.8 232.2,112.5 232.5,117.0 231.0,119.5 231.8,123.0 242.5,120.2 241.2,115.5 241.5,112.5Z","x":236.8,"y":114.5,"r":4.7},"NL":{"d":"M304.8,118.0 301.2,119.5 294.2,127.2 292.5,130.8 289.5,133.2 289.5,138.0 291.8,138.2 295.5,133.5 300.0,132.5 303.2,135.2 304.8,134.0 307.0,129.5 306.2,122.8 307.2,121.8Z","x":301.8,"y":127.5,"r":5.5},"BR":{"d":"M191.2,118.8 191.8,122.8 195.5,128.0 193.8,132.8 197.2,136.5 197.5,138.0 195.8,139.8 191.0,141.5 187.8,144.5 187.0,148.2 188.5,152.8 194.0,152.8 199.2,155.0 203.8,152.8 206.2,153.0 210.5,149.8 212.8,149.2 216.2,152.2 218.8,153.0 223.5,150.2 226.5,144.5 231.2,141.5 231.8,139.2 230.8,135.2 232.0,132.8 231.2,128.2 216.8,128.5 208.2,125.2 203.5,125.5 198.8,119.0 196.0,118.0Z","x":209.0,"y":138.0,"r":11.7},"WB":{"d":"M242.8,120.5 231.8,123.2 232.8,127.2 231.5,128.0 232.2,132.8 231.0,136.0 232.0,140.5 230.8,143.0 232.0,146.8 231.5,152.5 230.2,155.5 224.5,160.2 214.2,163.2 212.5,165.0 214.2,168.0 218.2,168.2 219.2,169.2 219.8,171.8 223.5,174.8 223.8,177.8 228.2,181.2 229.0,185.0 233.8,183.8 236.2,179.8 238.8,184.0 240.0,184.5 245.2,182.8 248.0,179.2 247.8,175.0 246.0,169.8 245.8,164.0 242.0,159.5 243.5,155.8 243.2,154.0 241.5,151.8 237.8,151.2 236.0,149.8 238.8,145.2 242.8,143.8 244.5,141.5 243.2,138.5 235.8,135.5 238.5,129.5 239.2,129.0 241.2,130.8 243.5,131.2 246.2,133.8 248.2,133.8 250.5,132.5 251.2,129.8 251.0,123.8 244.8,123.2 242.8,121.5Z","x":234.0,"y":168.2,"r":12.0},"MP":{"d":"M178.5,151.0 177.2,149.8 174.2,149.2 168.0,146.0 165.0,146.0 160.8,148.2 157.5,148.5 153.5,144.5 151.0,144.5 148.8,146.5 145.8,146.8 140.2,143.0 138.5,144.2 138.0,147.0 141.5,152.2 141.5,155.0 138.5,156.5 136.2,156.0 133.0,152.5 133.2,146.0 135.2,141.2 140.2,137.0 142.0,131.2 141.2,129.2 139.2,127.5 132.5,126.8 128.0,131.5 120.2,135.5 117.2,138.2 117.0,141.2 118.5,143.0 123.8,143.0 124.8,144.5 124.2,146.2 120.8,148.8 120.5,153.5 119.0,155.0 116.2,155.5 108.2,160.2 106.2,158.8 108.2,153.5 108.0,150.8 103.2,148.0 100.8,148.0 98.5,149.2 97.5,152.5 99.5,157.0 99.5,161.5 97.8,165.0 93.0,168.8 94.0,172.0 91.5,176.0 91.0,179.8 93.2,181.2 95.0,184.2 101.5,187.2 109.5,187.5 113.0,191.5 115.8,190.5 117.8,186.2 120.8,184.2 123.5,184.5 124.5,185.8 124.5,187.8 127.0,189.8 129.2,189.5 133.0,186.8 139.8,186.8 142.8,185.2 144.8,185.2 149.2,187.5 153.5,186.2 155.5,188.2 158.0,188.8 159.5,186.8 160.5,181.2 162.5,178.2 167.0,176.0 174.0,168.8 173.2,167.2 169.5,165.8 168.2,161.8 169.8,160.5 176.2,161.2 180.0,158.8 178.2,155.8Z","x":149.0,"y":169.5,"r":16.2},"ML":{"d":"M282.2,138.5 280.8,136.2 274.8,131.5 272.0,131.5 266.2,135.0 260.2,133.0 251.8,134.0 250.5,137.5 251.2,141.2 255.2,143.0 268.2,143.0 274.2,141.5 277.5,142.5 281.5,140.2Z","x":258.0,"y":138.0,"r":5.1},"MN":{"d":"M300.0,132.8 295.5,133.8 291.8,138.5 289.5,138.2 287.5,140.5 285.8,149.5 287.0,151.5 291.8,154.2 297.8,154.0 300.8,151.2 301.0,148.2 304.2,139.8 302.5,136.8 303.0,135.2Z","x":294.0,"y":145.8,"r":7.6},"JH":{"d":"M230.5,142.5 228.8,142.8 226.8,144.5 223.5,150.5 218.8,153.2 216.2,152.5 212.8,149.5 210.5,150.0 206.2,153.2 203.8,153.0 199.2,155.2 194.0,153.0 188.5,153.0 186.5,156.5 186.5,158.0 189.2,160.2 191.8,164.5 196.5,169.5 194.0,176.0 196.0,176.8 203.0,176.0 205.0,179.2 209.5,181.0 212.5,179.8 214.0,175.0 217.2,175.2 221.8,178.0 223.5,177.8 223.2,174.8 219.5,171.8 219.0,169.2 218.2,168.5 214.2,168.2 212.5,166.5 212.2,165.0 214.2,163.0 224.5,160.0 230.0,155.5 231.2,152.5 231.8,146.8Z","x":203.5,"y":163.2,"r":9.2},"GJ":{"d":"M36.0,150.8 31.0,160.2 31.8,164.2 36.2,167.8 43.0,168.5 48.2,166.8 49.8,168.2 47.5,170.5 36.0,171.2 34.5,175.0 36.8,179.0 44.0,184.8 50.0,193.5 52.5,194.8 55.8,195.0 65.2,192.0 68.8,187.5 70.5,178.8 72.0,177.0 73.8,177.0 74.8,179.5 72.8,184.2 72.8,188.0 75.0,194.8 74.2,201.0 77.0,202.0 80.8,201.2 83.5,197.2 85.8,195.8 86.5,190.0 90.2,187.0 90.2,185.5 88.0,184.5 87.0,182.8 90.8,179.8 91.2,176.0 93.8,172.0 92.8,168.5 84.2,163.0 82.2,156.0 81.0,154.2 78.2,152.5 64.5,148.8 58.0,149.5 57.8,151.0 56.0,152.8 53.2,151.0 47.0,152.0 41.2,150.0Z","x":64.2,"y":164.8,"r":14.7},"MZ":{"d":"M285.5,149.5 280.2,152.0 278.5,159.2 279.5,165.2 281.8,170.8 281.8,176.8 283.5,179.0 290.2,174.0 291.0,171.0 290.0,165.8 292.2,162.2 291.5,154.2 287.0,151.8Z","x":285.5,"y":159.0,"r":6.7},"TR":{"d":"M275.8,149.0 269.8,152.0 267.0,156.2 269.2,163.8 273.0,167.2 275.0,167.0 276.5,165.8 276.8,160.5 278.5,159.0 280.0,152.0Z","x":272.8,"y":156.8,"r":5.6},"CG":{"d":"M186.8,158.2 183.8,159.8 180.2,158.8 176.2,161.5 169.8,160.8 168.5,161.8 169.8,165.8 172.5,166.5 174.2,168.8 167.0,176.2 162.8,178.2 160.8,181.2 159.8,186.8 158.0,189.0 158.5,191.2 157.0,194.5 158.0,199.8 157.2,204.8 161.2,210.2 160.5,211.8 156.5,213.5 155.0,219.0 158.8,221.2 161.2,224.0 162.5,226.5 162.2,229.0 166.0,229.0 167.8,224.2 172.0,220.5 174.2,216.8 174.8,214.2 171.5,205.8 172.8,204.2 177.8,205.2 179.2,204.8 179.0,202.5 176.2,199.0 176.2,196.5 177.5,193.5 179.5,191.5 185.0,189.0 188.8,181.2 193.8,176.0 193.8,174.5 196.0,171.5 196.0,169.0Z","x":177.2,"y":180.8,"r":10.8},"OD":{"d":"M228.0,181.2 223.8,178.0 221.8,178.2 216.5,175.2 214.0,175.2 212.8,179.8 210.5,181.2 205.0,179.5 203.0,176.2 198.8,177.0 193.5,176.2 189.0,181.2 185.2,189.0 179.5,191.8 177.8,193.5 176.5,196.5 176.5,199.0 179.2,202.5 179.5,204.8 177.8,205.5 172.8,204.5 172.0,205.2 171.8,207.0 175.0,214.8 173.0,219.5 167.0,225.8 166.2,229.2 168.0,229.8 174.0,228.0 176.0,226.2 178.2,222.0 183.8,219.5 188.5,215.0 196.2,215.8 202.0,212.8 205.8,214.5 210.0,209.8 219.8,204.0 226.8,195.2 225.8,188.2 227.2,185.5 228.8,185.0Z","x":200.8,"y":195.8,"r":16.8},"MH":{"d":"M78.2,251.0 83.2,250.2 87.0,251.5 89.2,249.2 89.8,247.2 89.0,242.5 94.0,239.2 101.0,238.0 102.0,237.2 103.2,233.5 104.8,232.2 111.0,233.5 113.2,229.2 121.5,222.5 124.8,223.0 127.5,219.5 128.2,215.5 132.0,211.2 131.8,208.0 133.5,206.0 137.2,206.2 144.2,209.5 149.0,208.2 151.0,210.5 150.5,216.8 152.5,218.2 154.8,218.5 156.2,213.5 160.5,211.5 161.0,210.2 157.0,204.8 157.8,199.8 156.8,194.5 158.2,191.2 157.8,189.0 155.5,188.5 153.5,186.5 149.2,187.8 144.8,185.5 142.8,185.5 139.8,187.0 133.0,187.0 129.2,189.8 127.0,190.0 124.2,187.8 123.5,184.8 120.8,184.5 118.0,186.2 115.8,190.8 113.0,191.8 109.5,187.8 101.5,187.5 95.0,184.5 91.2,180.0 88.2,181.5 87.2,183.5 90.5,185.5 90.5,187.0 86.8,190.0 86.0,195.8 79.8,202.0 77.0,202.2 74.0,201.0 72.2,206.5 73.0,219.8Z","x":102.0,"y":210.5,"r":21.8},"TS":{"d":"M149.0,208.5 144.2,209.8 136.0,206.2 133.5,206.2 132.0,208.0 132.2,211.2 128.5,215.5 127.8,219.5 125.0,223.0 125.5,230.8 122.5,237.0 122.5,243.5 124.5,246.5 125.0,250.0 126.8,250.8 132.8,250.5 136.0,248.5 141.2,247.5 145.8,243.0 149.8,242.2 153.8,240.0 158.0,240.5 159.0,237.5 163.5,234.8 164.0,233.2 162.0,230.2 161.8,225.2 157.8,220.8 150.2,216.8 150.8,210.5Z","x":140.8,"y":228.8,"r":15.3},"AP":{"d":"M202.0,213.0 196.2,216.0 188.5,215.2 183.8,219.8 178.2,222.2 176.2,226.2 174.0,228.2 168.0,230.0 162.2,229.2 164.2,233.2 163.8,234.8 159.2,237.5 159.0,239.5 157.5,241.0 153.8,240.2 149.8,242.5 145.8,243.2 141.8,247.5 136.0,248.8 132.8,250.8 126.8,251.0 124.8,250.0 121.8,250.0 119.5,252.8 120.5,258.8 116.8,261.5 116.8,265.8 118.0,267.2 121.2,267.8 122.8,269.0 122.0,273.8 123.5,274.2 126.0,273.0 128.8,273.2 134.5,278.8 134.5,281.8 132.0,285.0 133.2,287.2 136.2,287.2 138.8,284.2 142.8,281.5 149.5,281.0 154.0,279.2 156.8,279.2 153.0,260.0 155.0,255.2 157.5,252.8 160.5,254.2 163.2,253.8 166.2,248.8 176.5,244.2 180.8,237.0 191.0,230.2 202.8,218.8 205.5,214.8Z","x":139.2,"y":263.5,"r":14.4},"KA":{"d":"M123.5,222.8 120.2,223.5 114.2,228.5 111.0,233.8 104.8,232.5 101.0,238.2 94.0,239.5 89.2,242.5 90.0,247.2 89.5,249.2 86.8,251.8 88.5,255.0 88.5,258.8 87.5,261.0 84.2,263.2 90.8,276.2 92.2,285.2 96.5,285.5 99.5,288.0 103.8,294.2 109.0,297.2 111.2,299.5 117.2,299.2 124.2,296.2 125.5,293.5 123.5,290.0 123.5,288.2 126.8,285.2 131.8,285.2 134.5,280.8 134.2,278.8 128.8,273.5 126.0,273.2 123.5,274.5 122.0,274.0 121.5,272.0 122.5,270.8 122.5,269.0 121.2,268.0 118.0,267.5 116.0,264.2 116.5,261.5 120.2,258.8 119.5,252.2 121.8,249.8 124.5,249.8 124.8,248.5 122.2,243.5 122.2,237.0 125.2,230.8 124.8,223.2Z","x":104.0,"y":253.2,"r":15.2},"GA":{"d":"M78.5,251.0 80.0,256.0 84.0,262.8 87.0,261.2 88.2,258.8 88.2,255.0 86.5,252.0 83.2,250.5Z","x":84.2,"y":255.8,"r":3.9},"TN":{"d":"M156.8,279.5 154.0,279.5 149.5,281.2 142.8,281.8 135.2,288.0 133.2,287.5 131.8,285.5 126.8,285.5 123.8,288.2 123.8,290.0 125.8,293.5 124.2,296.5 117.2,299.5 111.2,299.8 111.5,302.8 114.5,306.8 115.0,314.0 115.8,314.8 118.2,314.8 119.5,316.0 119.5,321.5 121.5,324.2 119.8,328.8 120.0,334.8 117.2,340.0 117.8,340.8 121.2,342.2 126.8,340.8 129.8,338.0 134.0,330.2 139.8,329.0 141.5,327.5 143.2,319.5 144.5,317.5 149.0,316.2 150.5,314.8 151.5,307.5 150.2,301.8 155.8,291.2Z","x":132.5,"y":308.8,"r":15.0},"KL":{"d":"M92.2,285.5 94.2,294.0 100.0,303.5 105.8,316.2 109.0,330.2 111.8,334.8 117.0,340.0 119.2,336.8 119.5,328.8 121.2,325.0 119.2,321.5 119.2,316.0 114.8,314.0 114.2,306.8 111.2,302.8 111.0,299.5 103.8,294.5 99.2,288.0 96.5,285.8Z","x":114.2,"y":325.2,"r":6.4}};
+const OUTLINE="M102.0,7.5 93.5,11.8 86.5,13.8 83.0,16.5 81.8,20.0 83.0,24.0 85.0,25.8 90.2,27.8 91.2,31.5 93.2,33.5 89.5,36.2 87.0,39.8 88.0,52.5 89.8,57.0 92.8,59.5 97.2,59.8 99.8,63.5 104.5,63.5 105.2,64.2 98.0,68.5 97.0,70.8 97.0,77.5 92.2,82.0 91.0,84.0 90.5,87.2 85.5,91.0 82.2,98.2 80.5,100.0 75.0,103.0 71.2,108.8 68.0,110.8 61.2,113.0 56.2,110.0 53.5,110.5 46.8,117.0 44.5,121.0 44.5,124.5 45.5,126.2 51.0,128.0 49.8,135.0 51.5,137.8 55.2,139.0 55.2,142.5 58.0,150.5 56.0,152.8 53.2,151.0 47.0,152.0 41.2,150.0 36.8,150.2 35.0,151.8 31.8,158.0 31.0,162.5 33.0,165.8 36.2,167.8 43.0,168.5 47.8,166.8 49.5,167.8 49.5,169.2 47.5,170.5 36.5,171.0 35.2,172.0 34.5,175.0 36.8,179.0 44.0,184.8 48.2,191.8 51.8,194.5 58.0,194.8 65.2,192.0 68.8,187.5 70.5,178.8 72.5,176.8 74.2,177.5 74.8,179.5 72.8,184.2 72.8,188.0 75.0,194.8 75.0,199.0 72.2,206.5 72.2,213.5 78.0,250.2 80.0,256.0 86.8,267.2 90.0,274.2 91.8,280.0 92.2,286.2 94.2,294.0 100.0,303.5 106.8,319.0 109.0,330.2 111.8,334.8 116.2,339.8 119.5,341.8 123.0,342.2 126.8,340.8 129.8,338.0 134.0,330.2 139.8,329.0 141.5,327.5 143.8,318.5 145.5,316.8 149.0,316.2 150.8,314.2 151.5,307.5 150.2,301.8 155.8,291.2 156.8,285.0 156.5,276.0 153.0,260.0 155.0,255.2 157.5,252.8 160.5,254.2 163.2,253.8 166.2,248.8 176.5,244.2 178.0,242.8 179.0,239.5 180.8,237.0 191.0,230.2 202.8,218.8 208.8,210.8 221.2,202.8 226.8,195.2 225.8,188.2 227.5,185.2 233.0,184.2 235.0,182.5 236.2,179.8 238.8,184.0 240.0,184.5 245.2,182.8 247.8,180.2 247.8,175.0 246.0,169.8 245.8,164.0 242.0,159.5 243.5,155.8 243.2,154.0 241.5,151.8 237.8,151.2 236.0,149.8 236.8,147.5 238.8,145.2 242.8,143.8 244.5,141.5 243.2,138.5 237.5,136.8 235.8,135.5 238.5,129.5 239.2,129.0 241.2,130.8 243.5,131.2 246.2,133.8 248.2,133.8 250.5,132.5 251.5,133.5 250.5,137.5 250.8,140.2 251.8,141.8 254.0,142.8 268.2,143.0 274.2,141.5 277.2,142.2 276.0,144.2 275.8,149.0 269.8,152.0 268.0,153.8 267.0,158.0 269.2,163.8 273.0,167.2 275.0,167.0 276.5,165.8 276.8,160.5 277.8,159.2 279.0,159.8 279.5,165.2 281.8,170.8 281.8,176.8 282.5,178.2 284.0,179.0 286.5,176.2 289.0,175.2 290.8,172.8 290.0,165.8 292.2,162.2 291.2,154.8 292.0,154.0 298.5,153.8 300.8,151.2 301.0,148.2 304.2,140.2 302.5,136.0 305.5,133.0 307.0,129.5 306.5,122.2 312.0,119.2 316.5,114.8 318.8,113.5 323.8,115.0 325.5,114.5 326.2,111.8 324.5,107.5 326.2,104.5 326.5,102.5 325.2,100.2 321.0,98.0 316.8,98.0 317.0,94.2 314.2,91.8 314.5,89.8 313.0,88.0 307.2,88.0 303.8,91.5 301.8,92.0 298.5,90.5 296.8,90.5 293.0,92.5 289.5,97.8 283.5,100.0 281.8,103.8 277.2,107.0 275.2,110.5 268.5,110.2 267.2,111.0 266.0,113.0 266.0,114.8 267.8,116.5 271.5,117.0 272.8,119.0 272.0,120.8 269.2,120.5 263.5,122.2 256.2,121.5 251.2,123.8 245.5,123.5 242.8,121.5 240.8,110.8 239.2,109.5 236.8,109.2 233.8,110.8 232.0,113.0 232.5,117.0 231.0,119.5 231.0,121.8 232.8,125.0 232.8,127.2 229.5,128.8 224.2,128.0 216.8,128.5 208.2,125.2 203.5,125.5 201.8,123.8 200.2,120.5 197.2,118.2 183.8,119.5 177.2,116.0 173.2,115.5 167.5,111.0 154.2,105.2 153.8,102.5 156.0,97.5 161.5,91.2 161.2,87.5 152.2,81.0 148.8,80.2 144.0,75.8 142.5,75.0 140.5,75.5 139.8,67.5 137.5,64.0 138.2,62.5 141.2,64.0 143.8,63.8 148.2,60.2 148.2,58.5 146.0,52.8 142.2,50.2 142.0,48.0 143.5,45.8 148.0,43.8 149.2,40.2 153.8,34.8 154.5,32.8 154.5,28.5 153.8,26.5 151.2,24.0 146.0,22.8 140.2,23.0 131.5,26.2 127.0,25.5 121.2,21.2 120.0,18.0 115.0,14.8 109.8,10.0 103.8,7.5Z";
+const PARTNERS=[['Wild Tales','Rewilding and conservation, led by Sohail Madan'],['Bindi International','Renewables, led by Harsh Tiwari'],['ERA India (Ecological Restoration Alliance)','Rewilding and restoration experts; resource partner'],['Pravah','Youth-centric work with young social entrepreneurs'],['Dhriiti and Jhini','Enterprise building and programme implementation'],['GVNML','Community-led climate action'],['AdapTatva','Organisation development'],['Swacardz','Gaming pedagogies and project implementation, led by Rahul Hasija'],['DKA Austria and ZVC','Additional resources'],['RGNIYD','Academic engagement in education spaces']];
+const MENT=[['Akshit Jain', 'ComMutiny – The Youth Collective', 'akshit'], ['Anirban Gupta', 'Dhriiti – The Courage Within', 'anirban'], ['Deep Jyoti Sonu Brahma', 'Farm2Food Foundation', 'deepjyoti'], ['Deepa Ananthapadmanabhan', 'Sustera Foundation', 'deepa'], ['Harsh Tiwari', 'Bindi International', 'harsh'], ['Meenakshi Bhanj Deo', 'ComMutiny – The Youth Collective', 'meenakshi'], ['Nidhi Arora', 'Dhriiti – The Courage Within', 'nidhi'], ['Rajesh Nandan Singh Meher', 'ComMutiny – The Youth Collective', 'rajesh'], ['Ranjan Bhattacharjee', 'Ovavivoo', 'ranjan'], ['Sachidananda Mishra', 'Consultant', 'sachidananda'], ['Sabita Digal', 'Jhini Learning LLP', 'sabita'], ['Neha Buch', 'AdapTatva', 'nehabuch'], ['Shubham Singh', 'Craste', 'shubham'], ['Sohail Madan', 'WildTales Foundation', 'sohail'], ['Swapnil Appa Chaudhari', 'GroundUp Conservation', 'swapnil'], ['Samir Bordoloi', 'Green Commando Forum', 'samir'], ['Kanika Sinha', 'ComMutiny – The Youth Collective', 'kanika'], ['Ashraf Patel', 'ComMutiny – The Youth Collective', 'ashraf'], ['Monisha Vemavarapu', 'Rubaroo', 'monisha']];
+const STORIES=[
+{t:'SKY Trust Kashmir',st:'JK',pl:'Bandipora, Baramulla and Kishtwar, Jammu and Kashmir',who:'Zahida Akhter and Shahbaz Ahmad',th:'Renewables and women’s leadership',img:'skytrust.jpg',alt:'Community members seated in a circle on a lawn in rural Kashmir',n:'600+',nl:'community members reached',x:'Launched the Climate Friends Fellowship to build young rural women’s skills in climate action and renewable energy. Ten women from the community joined the Solar Sakhi programme and have started solar enterprises, and the trust now applies a climate lens across all its work.'},
+{t:'Pahchan Foundation',st:'WB',pl:'Titagarh, Kolkata, West Bengal',who:'Mohammed Siraj',th:'Waste and civic action',img:'pahchan.jpg',alt:'Two volunteers in gloves hauling waste out of reeds at a riverbank',x:'Campaigns and art bring neighbours into shared action: school sessions, e-waste collection and tree planting drives, and landfill walks with the municipality under the “Clean Mohalla & Green Mohalla” campaign.'},
+{t:'Muhaan',st:'WB',pl:'Kalimpong, West Bengal',who:'Arunabha Dam and Vicky Sharma',th:'Forests and community tourism',img:'muhaan.jpg',alt:'Villagers and young people gathered under a shelter in the Kalimpong hills',x:'Building co-existence between forests and local communities through nature-positive, community-based tourism and traditional ecological knowledge. With the district police, they run ‘Freedom Run’ zero-waste marathons woven with climate conversations.'},
+{t:'Badalta Rohtas',st:'BR',pl:'Rohtas, Bihar',who:'Shivam Kumar, Green Wild Foundation',th:'Grasslands, wetlands and wildlife',img:'rohtas-grid.jpg',alt:'A grid of photos of young volunteers in fields and forests',n:'110 ha',nl:'of grassland restored since June 2024',x:'Village eco-clubs have planted thousands of trees and safely managed five tonnes of plastic. Nature walks, blackbuck habitat revival and snake rescues ease human–wildlife conflict near the Kaimur Wildlife Sanctuary.'},
+{t:'Wild Roots',st:'MP',pl:'Kurai block, Seoni, Madhya Pradesh',who:'Shirish Chouriya and Narendra Pawar',th:'Rewilding and green livelihoods',sc:'forest',x:'Beside the Pench Tiger Reserve, a native nursery and Nature Resource Centre help people regenerate local ecosystems and earn from green livelihoods. Youth, farmers and students co-lead the campaigns. ChakraView leaders are co-supporting Wild Roots as it grows.'},
+{t:'Ekta Gramin',st:'MP',pl:'Betul, Madhya Pradesh',who:'Shyam Belvanshi and Vaibhav Singh',th:'Farmer-led climate resilience',sc:'farm',n:'105',nl:'farmers linked to the MP Kisan Portal for benefits and land papers',x:'Farmer groups now govern their own soil, water and livelihoods. Community plantation drives have set up seven-layer food forests across 2,500 sq ft, blending fruit trees with seasonal crops.'},
+{t:'SHOBHA Initiative',st:'BR',pl:'Bodhgaya, Bihar',who:'Lakshmi Mehta and Abhishek Kumar, Resilient Minds Foundation',th:'Circular waste and food forests',sc:'garden',n:'80–90%',nl:'of households in Shivrajpur segregate wet waste',x:'Residents and schools co-create food forests and vertical kitchen gardens. Trained local volunteers turn segregated organics into compost that feeds back into community gardens.'},
+{t:'Himalayan Pastoral Trust',st:'JK',pl:'Kashmir and Kargil',who:'Shahid Saleem and Yameen Nazir',th:'Rangelands and water security',sc:'mount',x:'Rooted in nomadic pastoral traditions, the trust organises herder youth to lead water security projects, restore rangelands and steward fragile Himalayan habitats along migration corridors and village commons.'},
+{t:'Aram Thinai',st:'TN',pl:'Chennai, Tamil Nadu',who:'Karthik Gunasekar and Benisha B M',th:'Wetlands and storytelling',sc:'wet',x:'Youth-led and rooted in Chennai’s wetlands, Aram Thinai turns storytelling into climate action through podcasts, visual narratives and livelihood–wetland tours that connect residents to the ecosystems around them.'}];
+function scene(k,i){
+  const id='g'+i;let s=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blush)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient><pattern id="${id}d" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="var(--mauve)" opacity=".5"/></pattern></defs><rect width="400" height="250" fill="url(#${id})"/><rect x="250" y="16" width="130" height="50" fill="url(#${id}d)"/><circle cx="96" cy="70" r="26" fill="var(--mauve)" opacity=".55"/>`;
+  if(k==='mount')s+=`<path d="M0 200 L90 80 L150 150 L220 60 L300 160 L350 110 L400 160 V250 H0Z" fill="var(--sky)"/><path d="M220 60 L245 92 L230 88 L215 98 L200 86Z M90 80 L108 104 L92 100 L76 108Z" fill="#fff" opacity=".85"/><path d="M0 230 Q120 190 220 215 T400 205 V250 H0Z" fill="var(--mauve)" opacity=".75"/>`;
+  else if(k==='wet')s+=`<path d="M0 170 Q100 150 200 165 T400 160 V250 H0Z" fill="var(--sky)"/>${[0,1,2,3].map(j=>`<path d="M${20+j*90} ${195+j%2*18} q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`).join('')}${Array.from({length:14},(_,j)=>`<path d="M${300+j*7} 250 Q${296+j*7} ${190-j%4*12} ${304+j*7} ${150+j%3*14}" stroke="var(--mauve-ink)" stroke-width="3" fill="none"/>`).join('')}`;
+  else{
+    s+=`<path d="M0 175 Q100 140 200 160 T400 150 V250 H0Z" fill="var(--sky)" opacity=".6"/><path d="M0 205 Q140 180 260 200 T400 195 V250 H0Z" fill="var(--mauve)" opacity=".35"/>`;
+    if(k==='forest')s+=Array.from({length:9},(_,j)=>{const x=30+j*44,h=50+((j*37)%30);return `<rect x="${x-3}" y="${215-h*.35}" width="6" height="${h*.4}" fill="var(--mauve-ink)"/><ellipse cx="${x}" cy="${215-h*.6}" rx="${18+(j%3)*4}" ry="${h*.45}" fill="${j%2?'var(--mauve)':'var(--mauve-ink)'}"/>`}).join('');
+    if(k==='farm')s+=Array.from({length:6},(_,j)=>`<path d="M${-20+j*30} 250 L${150+j*22} 190" stroke="var(--mauve-ink)" stroke-width="5" opacity=".55"/>`).join('')+Array.from({length:5},(_,j)=>`<circle cx="${250+j*30}" cy="${180-j%2*10}" r="${16+j%3*4}" fill="var(--mauve)"/><rect x="${248+j*30}" y="${190-j%2*10}" width="4" height="20" fill="var(--mauve-ink)"/>`).join('');
+    if(k==='garden')s+=Array.from({length:12},(_,j)=>`<circle cx="${30+j*32}" cy="${205-(j%3)*14}" r="${10+(j*7)%9}" fill="${j%3?'var(--mauve)':'var(--sky)'}" opacity=".9"/>`).join('')+`<rect x="40" y="215" width="320" height="10" rx="5" fill="var(--mauve-ink)" opacity=".5"/>`;
+  }
+  return s+'</svg>';
+}
+const NOUR=[['N','Nurture all the priority needs together','Address the social, cultural, psychological, economic and ecological needs of young people and their communities, recognised and unrecognised, and connect climate action to their larger goals and passions.'],
+['O','Onboard all other themes by highlighting the intersectionalities','Recognise how social, economic and environmental issues depend on each other, and make the immediate, tangible benefits of climate action visible for both organisations and young people.'],
+['U','Uncover the hidden layers of mainstream mindset','Name the mainstream narratives that shape behaviour and personal choices. Once uncovered, we can demand sustainable practices from producers and help consumers make informed, eco-conscious choices.'],
+['R','Realise short-term and long-term goals','Balance short-term needs with long-term sustainability so the impact is positive for young people and communities, now and later.'],
+['I','Inspire influencers and insiders among all stakeholders to move from intention to action','Build inclusive, intergenerational co-leadership and dialogue, and weave climate action into organisational values and practice so that a culture of sustainability takes hold.'],
+['S','Spark seeing, being and doing together','Ground climate action in experiential learning and hands-on ownership. Foreground feelings, not just facts, and favour solutions that add to wellbeing and belonging rather than asking people to sacrifice quality of life.'],
+['H','Harness hope and agency','Cultivate hope and optimism so young people believe in their own ability to create a sustainable future.']];
+const FLOW=[['F','Feelings of youth must be honoured'],['L','Leading together with adults'],['O','Ownership of self to society'],['W','Willingness to take risks'],['I','Inclusion for all'],['N','Now is as important as the future'],['G','Grounded in learning through action and reflection (refl-action)']];
+
+const PROG={cl:'Changeloomer',in:'Intrapreneur',cv:'ChakraView initiative'};
+const PROGS={cl:'Changeloomers',in:'Intrapreneurs',cv:'ChakraView initiatives'};
+const COL={cl:'var(--c-cl)',in:'var(--c-in)',cv:'var(--c-cv)'};
+const CNT={cl:'Changeloomer initiatives',in:'Intrapreneurs',cv:'ChakraView initiatives'};
+const LINKS={'Aram Thinai':'https://grove.rainmatter.org/t/changeloomer-feature-beyond-the-grocery-run-reconnecting-food-farmers-and-community-aram-thinais-story-in-chennai/5348','Greenovibe':'https://grove.rainmatter.org/t/changeloomer-feature-from-burning-straw-to-growing-change-greenovibe-s-journey-in-sonepur/5344'};
+const E=[];
+ORGS.forEach(o=>E.push({p:'cl',t:o[0],ppl:[o[1],o[2]].filter(Boolean).join(' and '),g:COH[o[3]],s:o[4].split(' '),w:o[5]}));
+CM.forEach(o=>E.push({p:'cl',t:o[0],ppl:'Changemaker',g:COH[1],s:[o[1]],w:o[2]}));
+INT.forEach(o=>E.push({p:'in',t:o[0],ppl:o[1],g:'',s:[o[2]],w:o[3]}));
+CV.forEach(o=>E.push({p:'cv',t:o[0],ppl:o[1],g:'',s:o[2].split(' '),w:o[3]}));
+const statesOf=L=>{const s=new Set();L.forEach(e=>e.s.forEach(c=>s.add(c)));return s};
+
+/* figures, all derived from the data */
+const stSet=statesOf(E);CAMPUS.forEach(c=>stSet.add(c));
+const clE=E.filter(e=>e.p==='cl'),clS=statesOf(clE),d2E=E.filter(e=>e.p!=='cl');
+const figs={se:ORGS.length,cl:ORGS.reduce((n,o)=>n+(o[1]?1:0)+(o[2]?1:0),0)+CM.length,in:INT.length,cv:CV.length,st:stSet.size,ci:clE.length,cls:clS.size,d2o:INT.length+CV.length,d2s:statesOf(d2E).size};
+document.querySelectorAll('[data-k]').forEach(el=>el.textContent=figs[el.dataset.k]);
+
+/* map */
+const NAMES={JK:'Jammu &|Kashmir',UP:'Uttar|Pradesh',MP:'Madhya|Pradesh',AP:'Andhra|Pradesh',TN:'Tamil|Nadu',WB:'West|Bengal'};
+const OFF={GA:[-5,1,'end'],SK:[0,-7,'middle'],DL:[5,3,'start']};
+const LAYERS=[['all','All'],['cl','Changeloomers'],['in','Intrapreneurs'],['cv','ChakraView initiatives']];
+let layer='all',sel=null,q='';
+const hay=e=>[e.t,e.ppl,e.w,e.g,...e.s.map(c=>ST[c][0])].join(' ').toLowerCase();
+const ents=(c,l)=>E.filter(e=>(!c||e.s.includes(c))&&(l==='all'||e.p===l)&&(!q||hay(e).includes(q)));
+const progsIn=c=>Object.keys(PROGS).filter(p=>(layer==='all'||layer===p)&&ents(c,p).length);
+const svg=$('india');
+function drawLayers(){
+  $('layers').innerHTML=LAYERS.map(([k,n])=>`<button class="chip" type="button" data-l="${k}" aria-pressed="${k===layer}"><i class="${k==='all'?'sw-all':''}" style="${k==='all'?'':'background:'+COL[k]}"></i>${esc(n)}</button>`).join('');
+  const shown=layer==='all'?Object.keys(PROGS):[layer];
+  $('legend').innerHTML=shown.map(p=>`<span><i style="background:${COL[p]};border-radius:50%"></i>${esc(PROGS[p])}</span>`).join('')+`<span class="muted">${layer==='all'?'Dots show which programmes work in a state. ':''}Deeper shade means more initiatives.</span>`;
+}
+function drawMap(){
+  const W=svg.clientWidth||560,k=W/306,full=k>=1.5,fs=13/k;
+  const vals=Object.keys(GEO).map(c=>ents(c,layer).length),max=Math.max(1,...vals);
+  let shapes='',labels='',dots='';
+  for(const [c,g] of Object.entries(GEO)){
+    const P=progsIn(c),n=ST[c][0],v=ents(c,layer).length,on=P.length>0;
+    const base=layer==='all'?'var(--mauve)':COL[layer];
+    const pct=on?Math.round((layer==='all'?14:26)+(layer==='all'?36:40)*v/max):0;
+    const fill=on?`color-mix(in oklab,${base} ${pct}%,var(--off))`:'var(--off)';
+    shapes+=`<path class="st${on?' on':''}" data-s="${on?c:''}" d="${g.d}" style="fill:${fill};stroke-width:${1/k}"${on?` tabindex="0" role="button" aria-label="${esc(n)}, ${v}"`:''}><title>${esc(n)}${on?': '+v:''}</title></path>`;
+    if(!on)continue;
+    const big=full&&g.r>=11.5,o=OFF[c],lines=big?(NAMES[c]||n).split('|'):[c];
+    const sz=big?fs:fs*.85,lh=sz*1.08,extra=big?1:0,nd=layer==='all'?P.length:0;
+    const blockH=(lines.length+extra)*lh+(nd?9/k:0);
+    const x=g.x+(o?o[0]:0),top=g.y+(o?o[1]:0)-blockH/2,y0=top+sz*.82;
+    labels+=`<text x="${x}" y="${y0}" text-anchor="${o?o[2]:'middle'}" font-size="${sz}" fill="#1b1a19" stroke-width="${3/k}" font-weight="${big?500:600}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(t)}</tspan>`).join('')}${extra?`<tspan x="${x}" dy="${lh}" font-weight="700">${v}</tspan>`:''}</text>`;
+    if(nd){const r=3.6/k,gap=9/k,cy=top+(lines.length+extra)*lh+5/k,cx0=(o&&o[2]==='end'?x-(nd-1)*gap-r:o&&o[2]==='start'?x+r:x-(nd-1)*gap/2);
+      dots+=P.map((p,i)=>`<circle cx="${cx0+i*gap}" cy="${cy}" r="${r}" fill="${COL[p]}" stroke="#fff" stroke-width="${1.2/k}" pointer-events="none"/>`).join('');}
+  }
+  const hit=['DL','GA'].filter(c=>progsIn(c).length).map(c=>`<circle data-s="${c}" cx="${GEO[c].x}" cy="${GEO[c].y}" r="${9/k}" fill="transparent" style="cursor:pointer"><title>${esc(ST[c][0])}</title></circle>`).join('');
+  const ring=sel?`<path d="${GEO[sel].d}" fill="none" stroke="var(--plum)" stroke-width="${3/k}" stroke-linejoin="round" pointer-events="none"/>`:'';
+  svg.innerHTML=shapes+`<path d="${OUTLINE}" fill="none" stroke="var(--ink)" stroke-width="${1.4/k}" stroke-linejoin="round" pointer-events="none"/>`+ring+labels+dots+hit;
+}
+function drawPanel(){
+  const L=ents(sel,layer),shown=layer==='all'?Object.keys(PROGS):[layer];
+  $('allIndia').hidden=!sel;
+  let h=`<h3>${sel?esc(ST[sel][0]):q?'Search results':'All India'}</h3>`;
+  h+=`<div class="pcount">${shown.map(p=>`<div style="--k:${COL[p]}"><b>${L.filter(e=>e.p===p).length}</b><span>${esc(CNT[p])}</span></div>`).join('')}</div>`;
+  if(sel&&CAMPUS.includes(sel))h+=`<div class="note">Grassroots climate dialogues led by Changeloomers were held here.</div>`;
+  if(!sel&&!q)h+=`<p class="hint">Click a coloured state, or search, to narrow the list.</p>`;
+  h+='<div class="plist">'+(L.length?shown.map(p=>{const G=L.filter(e=>e.p===p);if(!G.length)return'';
+    return `<div class="pgrp"><i style="background:${COL[p]}"></i>${esc(CNT[p])}</div>`+G.map(e=>`<div class="item"><strong>${esc(e.t)}</strong>${e.ppl?`<span>${esc(e.ppl)}</span>`:''}<span>${esc([sel?'':e.s.map(c=>ST[c][0]).join(', '),e.w].filter(Boolean).join(' · '))}</span>${LINKS[e.t]?`<a class="rd" href="${LINKS[e.t]}">Read their story &#8599;</a>`:''}</div>`).join('')}).join(''):`<p class="hint" style="margin-top:12px">No one matches that. Try another name or place.</p>`)+'</div>';
+  $('panel').innerHTML=h;
+}
+function render(){drawMap();drawPanel()}
+function pick(c){sel=sel===c?null:c;render()}
+$('layers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;layer=b.dataset.l;if(sel&&!progsIn(sel).length)sel=null;drawLayers();render()});
+svg.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&b.dataset.s)pick(b.dataset.s)});
+svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-s]');if(b&&b.dataset.s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(b.dataset.s)}});
+$('q').addEventListener('input',()=>{q=$('q').value.trim().toLowerCase();if(sel&&!ents(sel,layer).length)sel=null;render()});
+$('allIndia').addEventListener('click',()=>{sel=null;render()});
+drawLayers();render();
+const mapRO=new ResizeObserver(()=>drawMap());mapRO.observe(svg);
+const goMap=l=>{layer=l;sel=null;q='';$('q').value='';drawLayers();render();$('map').scrollIntoView()};
+
+/* impact rings */
+const RINGS=[['se','youth-led climate enterprises','cl','var(--c-cl)'],['cl','Changeloomers on the ground','cl','var(--plum)'],['in','Intrapreneurs','in','var(--c-in)'],['cv','ChakraView organisations','cv','var(--c-cv)'],['st','states and union territories','all','#c4a57f']];
+$('rings').innerHTML=RINGS.map(([k,l,ly,c])=>`<button class="ring" type="button" data-ly="${ly}" style="--k:${c}"><span class="c"><span class="n" data-to="${figs[k]}">${figs[k]}</span></span><span class="l">${esc(l)}</span><span class="go">See on map &#8594;</span></button>`).join('');
+$('rings').addEventListener('click',e=>{const b=e.target.closest('[data-ly]');if(b)goMap(b.dataset.ly)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const ringIO=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;ringIO.disconnect();
+    const ns=[...document.querySelectorAll('.ring .n')],t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/1100),ez=1-(1-p)**3;ns.forEach(n=>n.textContent=Math.round(+n.dataset.to*ez));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4});
+  ringIO.observe($('rings'));
+}
+
+/* direction 1: state-wise spread + nine project types (Changelooms Projects Overview, slide 3) */
+const spread=[...clS].map(c=>[ST[c][0],clE.filter(e=>e.s.includes(c)).length]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const smax=Math.max(...spread.map(x=>x[1]));
+$('spread').innerHTML=spread.map(([n,v])=>`<div class="r"><span>${esc(n)}</span><div class="t"><i style="width:${v/smax*100}%"></i></div><span class="v">${v}</span></div>`).join('');
+const PT=[['Common land restoration',10,'Aijaz (Kashmir), ARADHYA, Earth Buddy, Ekta Gramin, Himalayan Pastoral Trust, Janta Express, Mulya, Praveera, Ujhala Foundation, Wild Routes'],
+['Natural farming practices',10,'Aijaz (Kashmir), ARADHYA, Aram Thinai, Barasat Initiative (BISSI), Coral Tree, Earth Buddy, Ekta Gramin, Janta Express, Mulya, Wild Routes'],
+['Kitchen and homestead gardens',11,'Aijaz (Kashmir), Alarmo, ARADHYA, Barasat Initiative (BISSI), Earth Buddy, Ekta Gramin, Gram Chetna, Mulya, Praveera, SHOBHA (Resilient Minds Foundation), Wild Routes'],
+['Food forests',7,'Alarmo, ARADHYA, Barasat Initiative (BISSI), Earth Buddy, Ekta Gramin, Gram Chetna, Janta Express'],
+['Water restoration',6,'ARADHYA, Earth Buddy, Ekta Gramin, Gram Chetna, Himalayan Pastoral Trust, NeerGram'],
+['Human–wildlife conflict',2,'ARADHYA, Becoming Earth Foundation'],
+['Other climate and livelihood work',9,'Aijaz (Kashmir), ARADHYA, Aram Thinai, Barasat Initiative (BISSI), Coral Tree, Greenovibe, Janta Express, Muhaan, Wild Routes'],
+['Waste management',7,'Aijaz (Kashmir), ARADHYA, Janta Express, Muhaan, Praveera, SHOBHA (Resilient Minds Foundation), Wild Routes'],
+['Climate-friendly households and communities',14,'Aijaz (Kashmir), Alarmo, ARADHYA, Barasat Initiative (BISSI), Coral Tree, Earth Buddy, Ekta Gramin, Gram Chetna, Muhaan, Praveera, SHOBHA (Resilient Minds Foundation), The Social Purpose Trust, Ujhala Foundation, Wild Routes']];
+let pti=-1;
+function drawPT(){
+  $('ptypes').innerHTML=PT.map(([n,v],i)=>`<button class="pt" type="button" data-i="${i}" aria-expanded="${i===pti}"><span class="pn">${v}</span><span class="pl">${esc(n)}</span><span class="pb"><i style="width:${v/23*100}%"></i></span></button>`).join('');
+  const o=$('ptorgs');o.hidden=pti<0;if(pti>=0)o.innerHTML=`<b>${esc(PT[pti][0])}</b>: ${esc(PT[pti][2])}`;
+}
+$('ptypes').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;pti=pti===+b.dataset.i?-1:+b.dataset.i;drawPT()});
+drawPT();
+$('campusLine').textContent='Across '+CAMPUS.map(c=>ST[c][0]).join(', ');
+
+/* cross-learning: partner logos */
+const STRAT=[['jhini','Jhini Learning','Enterprise building'],['dhriiti','Dhriiti – The Courage Within','Enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Rewilding and conservation'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['','Swacardz','Gaming pedagogies'],['idr','India Development Review','Stories and visibility'],['inecc','INECC','People’s voices in policy choices']];
+const LEARN=[['selco','SELCO Foundation'],['climatereality','The Climate Reality Project'],['seeds','SEEDS India'],['','Easy Solar'],['geapp','Global Energy Alliance for People and Planet'],['teri','TERI'],['devalt','Development Alternatives']];
+const tile=([f,n,r])=>`<div class="lg"><div class="lb">${f?`<img src="img/logo/${f}.png" alt="${esc(n)}" loading="lazy">`:`<span class="tx">${esc(n)}</span>`}</div>${r?`<span>${esc(r)}</span>`:''}</div>`;
+$('strat').innerHTML=STRAT.map(tile).join('');
+$('learn').innerHTML=LEARN.map(([f,n])=>tile([f,n,''])).join('');
+$('mentors').innerHTML=MENT.map(([n,o,f])=>`<li><img src="img/m/${f}.jpg" alt="${esc(n)}" loading="lazy">${esc(n)}<small>${esc(o)}</small></li>`).join('');
+
+/* stories */
+$('rail').innerHTML=STORIES.map((c,i)=>`<article class="card"><div class="ph">${c.img?`<img src="img/${c.img}" alt="${esc(c.alt)}" loading="lazy">`:scene(c.sc,i)+'<span class="slot">Photo slot</span>'}</div><div class="cb"><span class="theme">${esc(c.th)}</span><h3>${esc(c.t)}</h3><div class="who">${esc(c.pl)}</div>${c.n?`<div class="big"><b>${esc(c.n)}</b><span>${esc(c.nl)}</span></div>`:''}<p>${esc(c.x)}</p><div class="cbtns">${LINKS[c.t]?`<a class="link" style="display:inline-flex;align-items:center;font-weight:600" href="${LINKS[c.t]}">Full story &#8599;</a>`:''}<button class="link" type="button" data-more>Read more</button><button class="link" type="button" data-go="${c.st}">See on map</button></div></div></article>`).join('');
+$('rail').addEventListener('click',e=>{
+  const m=e.target.closest('[data-more]');if(m){const p=m.closest('.cb').querySelector('p');p.classList.toggle('full');m.textContent=p.classList.contains('full')?'Show less':'Read more';return}
+  const b=e.target.closest('[data-go]');if(!b)return;layer='all';q='';$('q').value='';sel=b.dataset.go;drawLayers();render();$('map').scrollIntoView()});
+const step=d=>{const r=$('rail'),c=r.querySelector('.card');r.scrollBy({left:d*(c?c.offsetWidth+18:340),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));const d=t&&t.querySelector('details.fold');if(d)d.open=true}));
+}
+</script>
+</body>
+</html>
