@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <base href="/climate-action/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ComMutiny – The Youth Collective and vartaLeap: making climate action a priority for youth engagers and young people across India.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ComMutiny Climate Action</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,7 +222,8 @@ footer .muted{color:var(--soft)}
 .tot div{display:flex;align-items:baseline;gap:10px}
 .tot b{font-family:Alatsi,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1;color:var(--plum)}
 .tot span{font-size:15px;line-height:1.3;max-width:20ch}
-.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vt .vs b.vsb{font-family:Outfit,sans-serif;font-size:inherit;color:var(--ink);font-weight:700}
 .vt{background:var(--paper);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--k)}
 .vt b{font-family:Alatsi,sans-serif;font-weight:400;font-size:clamp(38px,4vw,52px);line-height:1;color:var(--plum)}
 .vt .vl{font-weight:600;font-size:15.5px;line-height:1.25}
@@ -236,7 +237,7 @@ footer .muted{color:var(--soft)}
 .lg img{max-height:70px;max-width:100%;object-fit:contain}
 .lg .tx{font-family:Alatsi,sans-serif;font-size:21px;color:#1b1a19}
 .lg span{font-size:13.5px;color:var(--soft);line-height:1.3;text-align:center}
-.mfold{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.mwrap{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
 .mfold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .mfold summary::-webkit-details-marker{display:none}
 @media(max-width:900px){.dsplit,.paths{grid-template-columns:minmax(0,1fr)}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -246,7 +247,7 @@ footer .muted{color:var(--soft)}
 <body>
 <nav class="nav" aria-label="Sections"><div class="wrap">
   <a class="logos" href="#top" aria-label="ComMutiny – The Youth Collective and vartaLeap"><img src="img/commutiny.png" alt="ComMutiny – The Youth Collective"><img src="img/vartaleap.png" alt="vartaLeap"></a>
-  <div class="links"><a href="#directions">Key directions</a><a href="#map">Geographical impact</a><a href="#learning">Cross-learning</a><a href="#stories">Stories</a></div>
+  <div class="links"><a href="#map">Geographical impact</a><a href="#learning">Cross-learning</a><a href="#stories">Stories</a><a href="#directions">Key directions</a><a href="#glance">At a glance</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -266,10 +267,36 @@ footer .muted{color:var(--soft)}
   </div>
 </header>
 
-<section class="impact" aria-labelledby="imp-h">
-  <h2 id="imp-h">Climate action at a glance</h2>
-  <div class="rings" id="rings"></div>
-</section>
+<section class="band" id="map" aria-labelledby="map-h"><div class="wrap">
+  <div class="head"><div><h2 id="map-h">Geographical impact</h2></div></div>
+  <div class="chips" id="layers" role="group" aria-label="Programme"></div>
+  <div class="mapgrid">
+    <div>
+      <div class="map"><svg id="india" viewBox="26 3 306 344" role="group" aria-label="Political map of India by state"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" aria-label="People and organisations">
+      <div class="search"><input id="q" type="search" placeholder="Search a name, organisation or place" aria-label="Search people and organisations"><button id="allIndia" type="button" hidden>All India</button></div>
+      <div id="panel" aria-live="polite" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="learning" style="background:var(--paper)" aria-labelledby="cl-h"><div class="wrap">
+  <div class="head"><div><h2 id="cl-h">Collaborative cross-learning space for climate action</h2></div></div>
+  <div class="lgroup"><h3>Strategic partners</h3><div class="lgrid" id="strat"></div></div>
+  <div class="lgroup mwrap"><h3>Youth and Climate Experts and Practitioners</h3><p class="sub" style="margin-top:4px">Mentors, Coaches and Advisors</p><ul class="mentors" id="mentors"></ul></div>
+</div></section>
+
+<section class="band" id="stories"><div class="wrap">
+  <details class="fold" id="storyFold">
+    <summary><div><h2>Stories from the ground</h2><p class="sub">Changeloomers building climate-positive communities</p></div><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary>
+    <div class="fold-body">
+      <div class="arrows"><button id="prev" type="button" aria-label="Previous story">&#8592;</button><button id="next" type="button" aria-label="Next story">&#8594;</button></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Stories"></div>
+    </div>
+  </details>
+</div></section>
 
 <section class="band" id="directions" style="background:var(--paper)"><div class="wrap">
   <details class="fold" id="dirFold">
@@ -288,9 +315,9 @@ footer .muted{color:var(--soft)}
         <div class="dtop"><span class="num">2</span><div><h3>Influencing youth-engaging organisations</h3><p class="full">Through vartaLeap’s 250+ member organisations</p></div></div>
         <div class="tot"><div><b data-k="d2o">33</b><span>organisations on the journey across both pathways</span></div><div><b data-k="d2s">14</b><span>states represented</span></div><div><b>160+</b><span>organisation applications received</span></div></div>
         <div class="paths">
-          <div class="path" style="--k:var(--c-in)"><h4>Beyond Right and Wrong: Intrapreneurs Initiative</h4>
-            <div class="kf"><div><b>82</b><span>organisations from 20 states pitched climate initiatives</span></div><div><b data-k="in">12</b><span>intrapreneur teams selected after 12 regional dialogues</span></div></div>
-            <p>Intrapreneurs reimagine their organisation’s community work through a climate lens. The top 12 presented at a national event in Delhi before 200+ youth engagers.</p></div>
+          <div class="path" style="--k:var(--c-in)"><h4>Beyond Right and Wrong: Intrapreneur Initiative</h4>
+            <div class="kf"><div><b>82</b><span>organisations from 20 states pitched climate initiatives</span></div><div><b data-k="in">12</b><span>Intrapreneur initiatives selected after 12 regional dialogues</span></div></div>
+            <p>Each Intrapreneur initiative reimagines an organisation’s community work through a climate lens. The top 12 were presented at a national event in Delhi before 200+ youth engagers.</p></div>
           <div class="path" style="--k:var(--c-cv)"><h4>ChakraView</h4>
             <div class="kf"><div><b>80+</b><span>organisations applied</span></div><div><b data-k="cv">21</b><span>organisations now on the ChakraView journey</span></div></div>
             <p>Founders and senior leaders make climate action a strategic priority in their own lives and organisations.</p></div>
@@ -299,8 +326,7 @@ footer .muted{color:var(--soft)}
       <article class="dcard">
         <div class="dtop"><span class="num">3</span><div><h3>Narrative building and visibility</h3><p class="full">From a ‘Frightening Future’ to a ‘Nourishing Now’</p></div></div>
         <div class="vgrid">
-          <div class="vt" style="--k:var(--mauve)"><b>3</b><span class="vl">Films</span><span class="vs"><a href="https://youtu.be/Cy9ci9O0C7Q">Rang</a>, <a href="https://drive.google.com/file/d/1e8yy_qM0rNwV52ROpo61oP9Zc09fk7wE/view">Berang</a> and the ChakraView Festival film</span></div>
-          <div class="vt" style="--k:var(--sky)"><span class="soon">Coming soon</span><span class="vl">Podcasts</span><span class="vs">Conversations on youth-led climate action</span></div>
+          <div class="vt" style="--k:var(--mauve)"><b>10</b><span class="vl">Visibility products</span><span class="vs"><b class="vsb">7</b> podcasts and <b class="vsb">3</b> films: <a href="https://youtu.be/Cy9ci9O0C7Q" target="_blank" rel="noopener">Rang</a>, <a href="https://drive.google.com/file/d/1e8yy_qM0rNwV52ROpo61oP9Zc09fk7wE/view" target="_blank" rel="noopener">Berang</a> and the ChakraView Festival film</span></div>
           <div class="vt" style="--k:var(--c-cv)"><b>3</b><span class="vl">National-level convenings</span><span class="vs">Including the ChakraView Festival</span></div>
           <div class="vt" style="--k:var(--plum)"><b>45</b><span class="vl">Grassroots and hyperlocal dialogues</span><span class="vs" id="campusLine"></span></div>
         </div>
@@ -309,55 +335,10 @@ footer .muted{color:var(--soft)}
   </details>
 </div></section>
 
-<section class="band" id="map" aria-labelledby="map-h"><div class="wrap">
-  <div class="head"><div><h2 id="map-h">Geographical impact</h2><p class="sub">Pick a programme, then a state to meet the people behind it</p></div></div>
-  <div class="chips" id="layers" role="group" aria-label="Programme"></div>
-  <div class="mapgrid">
-    <div>
-      <div class="map"><svg id="india" viewBox="26 3 306 344" role="group" aria-label="Political map of India by state"></svg></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <aside class="panel" aria-label="People and organisations">
-      <div class="search"><input id="q" type="search" placeholder="Search a name, organisation or place" aria-label="Search people and organisations"><button id="allIndia" type="button" hidden>All India</button></div>
-      <div id="panel" aria-live="polite" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
-    </aside>
-  </div>
-</div></section>
-
-<section class="band" id="learning" style="background:var(--paper)" aria-labelledby="cl-h"><div class="wrap">
-  <div class="head"><div><h2 id="cl-h">Collaborative cross-learning space</h2><p class="sub">Building an architecture for climate work within the vartaLeap coalition</p></div>
-    <div class="tot" style="padding:12px 18px"><div><b>25</b><span>youth and climate leaders on the Climate Advisory Board and design team</span></div></div></div>
-  <div class="lgroup"><h3>Strategic partners</h3><div class="lgrid" id="strat"></div></div>
-  <div class="lgroup"><h3>Learning partners</h3><div class="lgrid" id="learn"></div>
-    <p class="small muted" style="margin-top:12px">Also exploring long-term synergies with C-Gem, TERI University, Emergent Ventures, Fair Climate Fund and Catalysts.</p></div>
-  <details class="mfold"><summary><h3>Meet the Changelooms mentors</h3><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary><ul class="mentors" id="mentors"></ul></details>
-</div></section>
-
-<section class="band" id="stories"><div class="wrap">
-  <details class="fold" id="storyFold">
-    <summary><div><h2>Stories from the ground</h2><p class="sub">Changeloomers building climate-positive communities</p></div><span class="chev"><span class="t o">Open</span><span class="t c">Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></summary>
-    <div class="fold-body">
-      <div class="arrows"><button id="prev" type="button" aria-label="Previous story">&#8592;</button><button id="next" type="button" aria-label="Next story">&#8594;</button></div>
-      <div class="rail" id="rail" tabindex="0" aria-label="Stories"></div>
-    </div>
-  </details>
-</div></section>
-
-<footer>
-  <div class="fstripe" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="band"><div class="wrap fgrid">
-    <div>
-      <h2>Make climate action your priority too</h2>
-      <p style="margin-top:12px">Run a youth organisation, fund youth leadership or want to back a Changeloomer? Let’s talk.</p>
-      <p><a class="cta" href="mailto:info@commutiny.in">Write to us &#8594;</a></p>
-      <p>info@commutiny.in &nbsp;|&nbsp; <a href="https://commutiny.in/">commutiny.in</a> &nbsp;|&nbsp; 011-26447609</p>
-    </div>
-    <div class="small muted">
-      <p>ComMutiny – The Youth Collective, 3rd Floor, 8 Balaji Estate, Kalkaji, New Delhi</p>
-      <p>Sources: CL-YLCA organisation database; Changelooms Projects Overview (impact data); Climate Action updates to Rainmatter, April and November 2025.</p>
-    </div>
-  </div></div>
-</footer>
+<section class="impact" id="glance" aria-labelledby="imp-h">
+  <h2 id="imp-h">Climate action at a glance</h2>
+  <div class="rings" id="rings"></div>
+</section>
 
 <script>
 {
@@ -459,10 +440,10 @@ const NOUR=[['N','Nurture all the priority needs together','Address the social, 
 ['H','Harness hope and agency','Cultivate hope and optimism so young people believe in their own ability to create a sustainable future.']];
 const FLOW=[['F','Feelings of youth must be honoured'],['L','Leading together with adults'],['O','Ownership of self to society'],['W','Willingness to take risks'],['I','Inclusion for all'],['N','Now is as important as the future'],['G','Grounded in learning through action and reflection (refl-action)']];
 
-const PROG={cl:'Changeloomer',in:'Intrapreneur',cv:'ChakraView initiative'};
-const PROGS={cl:'Changeloomers',in:'Intrapreneurs',cv:'ChakraView initiatives'};
+const PROG={cl:'Changeloomer',in:'Intrapreneur initiative',cv:'ChakraView initiative'};
+const PROGS={cl:'Changeloomers',in:'Intrapreneur initiatives',cv:'ChakraView initiatives'};
 const COL={cl:'var(--c-cl)',in:'var(--c-in)',cv:'var(--c-cv)'};
-const CNT={cl:'Changeloomer initiatives',in:'Intrapreneurs',cv:'ChakraView initiatives'};
+const CNT={cl:'Changeloomer initiatives',in:'Intrapreneur initiatives',cv:'ChakraView initiatives'};
 const LINKS={'Aram Thinai':'https://grove.rainmatter.org/t/changeloomer-feature-beyond-the-grocery-run-reconnecting-food-farmers-and-community-aram-thinais-story-in-chennai/5348','Greenovibe':'https://grove.rainmatter.org/t/changeloomer-feature-from-burning-straw-to-growing-change-greenovibe-s-journey-in-sonepur/5344'};
 const E=[];
 ORGS.forEach(o=>E.push({p:'cl',t:o[0],ppl:[o[1],o[2]].filter(Boolean).join(' and '),g:COH[o[3]],s:o[4].split(' '),w:o[5]}));
@@ -480,7 +461,7 @@ document.querySelectorAll('[data-k]').forEach(el=>el.textContent=figs[el.dataset
 /* map */
 const NAMES={JK:'Jammu &|Kashmir',UP:'Uttar|Pradesh',MP:'Madhya|Pradesh',AP:'Andhra|Pradesh',TN:'Tamil|Nadu',WB:'West|Bengal'};
 const OFF={GA:[-5,1,'end'],SK:[0,-7,'middle'],DL:[5,3,'start']};
-const LAYERS=[['all','All'],['cl','Changeloomers'],['in','Intrapreneurs'],['cv','ChakraView initiatives']];
+const LAYERS=[['all','All'],['cl','Changeloomers'],['in','Intrapreneur initiatives'],['cv','ChakraView initiatives']];
 let layer='all',sel=null,q='';
 const hay=e=>[e.t,e.ppl,e.w,e.g,...e.s.map(c=>ST[c][0])].join(' ').toLowerCase();
 const ents=(c,l)=>E.filter(e=>(!c||e.s.includes(c))&&(l==='all'||e.p===l)&&(!q||hay(e).includes(q)));
@@ -522,7 +503,7 @@ function drawPanel(){
   if(sel&&CAMPUS.includes(sel))h+=`<div class="note">Grassroots climate dialogues led by Changeloomers were held here.</div>`;
   if(!sel&&!q)h+=`<p class="hint">Click a coloured state, or search, to narrow the list.</p>`;
   h+='<div class="plist">'+(L.length?shown.map(p=>{const G=L.filter(e=>e.p===p);if(!G.length)return'';
-    return `<div class="pgrp"><i style="background:${COL[p]}"></i>${esc(CNT[p])}</div>`+G.map(e=>`<div class="item"><strong>${esc(e.t)}</strong>${e.ppl?`<span>${esc(e.ppl)}</span>`:''}<span>${esc([sel?'':e.s.map(c=>ST[c][0]).join(', '),e.w].filter(Boolean).join(' · '))}</span>${LINKS[e.t]?`<a class="rd" href="${LINKS[e.t]}">Read their story &#8599;</a>`:''}</div>`).join('')}).join(''):`<p class="hint" style="margin-top:12px">No one matches that. Try another name or place.</p>`)+'</div>';
+    return `<div class="pgrp"><i style="background:${COL[p]}"></i>${esc(CNT[p])}</div>`+G.map(e=>`<div class="item"><strong>${esc(e.t)}</strong>${e.ppl?`<span>${esc(e.ppl)}</span>`:''}<span>${esc([sel?'':e.s.map(c=>ST[c][0]).join(', '),e.w].filter(Boolean).join(' · '))}</span>${LINKS[e.t]?`<a class="rd" href="${LINKS[e.t]}" target="_blank" rel="noopener">Read their story &#8599;</a>`:''}</div>`).join('')}).join(''):`<p class="hint" style="margin-top:12px">No one matches that. Try another name or place.</p>`)+'</div>';
   $('panel').innerHTML=h;
 }
 function render(){drawMap();drawPanel()}
@@ -537,7 +518,7 @@ const mapRO=new ResizeObserver(()=>drawMap());mapRO.observe(svg);
 const goMap=l=>{layer=l;sel=null;q='';$('q').value='';drawLayers();render();$('map').scrollIntoView()};
 
 /* impact rings */
-const RINGS=[['se','youth-led climate enterprises','cl','var(--c-cl)'],['cl','Changeloomers on the ground','cl','var(--plum)'],['in','Intrapreneurs','in','var(--c-in)'],['cv','ChakraView organisations','cv','var(--c-cv)'],['st','states and union territories','all','#c4a57f']];
+const RINGS=[['se','youth-led climate enterprises','cl','var(--c-cl)'],['cl','Changeloomers on the ground','cl','var(--plum)'],['in','Intrapreneur initiatives','in','var(--c-in)'],['cv','ChakraView organisations','cv','var(--c-cv)'],['st','states and union territories','all','#c4a57f']];
 $('rings').innerHTML=RINGS.map(([k,l,ly,c])=>`<button class="ring" type="button" data-ly="${ly}" style="--k:${c}"><span class="c"><span class="n" data-to="${figs[k]}">${figs[k]}</span></span><span class="l">${esc(l)}</span><span class="go">See on map &#8594;</span></button>`).join('');
 $('rings').addEventListener('click',e=>{const b=e.target.closest('[data-ly]');if(b)goMap(b.dataset.ly)});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
@@ -570,15 +551,13 @@ drawPT();
 $('campusLine').textContent='Across '+CAMPUS.map(c=>ST[c][0]).join(', ');
 
 /* cross-learning: partner logos */
-const STRAT=[['jhini','Jhini Learning','Enterprise building'],['dhriiti','Dhriiti – The Courage Within','Enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Rewilding and conservation'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['','Swacardz','Gaming pedagogies'],['idr','India Development Review','Stories and visibility'],['inecc','INECC','People’s voices in policy choices']];
-const LEARN=[['selco','SELCO Foundation'],['climatereality','The Climate Reality Project'],['seeds','SEEDS India'],['','Easy Solar'],['geapp','Global Energy Alliance for People and Planet'],['teri','TERI'],['devalt','Development Alternatives']];
+const STRAT=[['jhini','Jhini Learning','Programme implementation'],['dhriiti','Dhriiti – The Courage Within','Entrepreneurship and enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Ecological restoration'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['adaptatva','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['','Swacardz','Gaming pedagogies']];
 const tile=([f,n,r])=>`<div class="lg"><div class="lb">${f?`<img src="img/logo/${f}.png" alt="${esc(n)}" loading="lazy">`:`<span class="tx">${esc(n)}</span>`}</div>${r?`<span>${esc(r)}</span>`:''}</div>`;
 $('strat').innerHTML=STRAT.map(tile).join('');
-$('learn').innerHTML=LEARN.map(([f,n])=>tile([f,n,''])).join('');
 $('mentors').innerHTML=MENT.map(([n,o,f])=>`<li><img src="img/m/${f}.jpg" alt="${esc(n)}" loading="lazy">${esc(n)}<small>${esc(o)}</small></li>`).join('');
 
 /* stories */
-$('rail').innerHTML=STORIES.map((c,i)=>`<article class="card"><div class="ph">${c.img?`<img src="img/${c.img}" alt="${esc(c.alt)}" loading="lazy">`:scene(c.sc,i)+'<span class="slot">Photo slot</span>'}</div><div class="cb"><span class="theme">${esc(c.th)}</span><h3>${esc(c.t)}</h3><div class="who">${esc(c.pl)}</div>${c.n?`<div class="big"><b>${esc(c.n)}</b><span>${esc(c.nl)}</span></div>`:''}<p>${esc(c.x)}</p><div class="cbtns">${LINKS[c.t]?`<a class="link" style="display:inline-flex;align-items:center;font-weight:600" href="${LINKS[c.t]}">Full story &#8599;</a>`:''}<button class="link" type="button" data-more>Read more</button><button class="link" type="button" data-go="${c.st}">See on map</button></div></div></article>`).join('');
+$('rail').innerHTML=STORIES.map((c,i)=>`<article class="card"><div class="ph">${c.img?`<img src="img/${c.img}" alt="${esc(c.alt)}" loading="lazy">`:scene(c.sc,i)+'<span class="slot">Photo slot</span>'}</div><div class="cb"><span class="theme">${esc(c.th)}</span><h3>${esc(c.t)}</h3><div class="who">${esc(c.pl)}</div>${c.n?`<div class="big"><b>${esc(c.n)}</b><span>${esc(c.nl)}</span></div>`:''}<p>${esc(c.x)}</p><div class="cbtns">${LINKS[c.t]?`<a class="link" style="display:inline-flex;align-items:center;font-weight:600" href="${LINKS[c.t]}" target="_blank" rel="noopener">Full story &#8599;</a>`:''}<button class="link" type="button" data-more>Read more</button><button class="link" type="button" data-go="${c.st}">See on map</button></div></div></article>`).join('');
 $('rail').addEventListener('click',e=>{
   const m=e.target.closest('[data-more]');if(m){const p=m.closest('.cb').querySelector('p');p.classList.toggle('full');m.textContent=p.classList.contains('full')?'Show less':'Read more';return}
   const b=e.target.closest('[data-go]');if(!b)return;layer='all';q='';$('q').value='';sel=b.dataset.go;drawLayers();render();$('map').scrollIntoView()});
