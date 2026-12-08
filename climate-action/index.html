@@ -551,7 +551,7 @@ drawPT();
 $('campusLine').textContent='Across '+CAMPUS.map(c=>ST[c][0]).join(', ');
 
 /* cross-learning: partner logos */
-const STRAT=[['jhini','Jhini Learning','Programme implementation'],['dhriiti','Dhriiti – The Courage Within','Entrepreneurship and enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Ecological restoration'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['adaptatva','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['','Swacardz','Gaming pedagogies']];
+const STRAT=[['jhini','Jhini Learning','Programme implementation'],['dhriiti','Dhriiti – The Courage Within','Entrepreneurship and enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Ecological restoration'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['adaptatva','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['swacardz','Swacardz','Gaming pedagogies']];
 const tile=([f,n,r])=>`<div class="lg"><div class="lb">${f?`<img src="img/logo/${f}.png" alt="${esc(n)}" loading="lazy">`:`<span class="tx">${esc(n)}</span>`}</div>${r?`<span>${esc(r)}</span>`:''}</div>`;
 $('strat').innerHTML=STRAT.map(tile).join('');
 $('mentors').innerHTML=MENT.map(([n,o,f])=>`<li><img src="img/m/${f}.jpg" alt="${esc(n)}" loading="lazy">${esc(n)}<small>${esc(o)}</small></li>`).join('');
