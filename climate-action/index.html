@@ -103,6 +103,7 @@ figcaption{position:absolute;left:8px;bottom:8px;right:8px;font-size:13px;line-h
 .pcount div{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--k) 22%,transparent)}
 .pcount b{display:block;font-family:Alatsi,sans-serif;font-weight:400;font-size:26px;line-height:1}
 .pcount span{font-size:13px;line-height:1.2;display:block}
+@media(max-width:600px){.pcount{grid-template-columns:minmax(0,1fr);gap:6px}.pcount div{display:flex;align-items:center;gap:12px;padding:8px 12px}.pcount b{min-width:1.6em}.pcount span{font-size:14px}}
 .plist{overflow-y:auto;flex:1;margin:0 -6px;padding:0 6px}
 .pgrp{display:flex;align-items:center;gap:8px;font-family:Alatsi,sans-serif;font-size:16px;margin:14px 0 2px;position:sticky;top:0;background:var(--paper);padding:4px 0}
 .pgrp i{width:12px;height:12px;border-radius:50%}
@@ -551,7 +552,7 @@ drawPT();
 $('campusLine').textContent='Across '+CAMPUS.map(c=>ST[c][0]).join(', ');
 
 /* cross-learning: partner logos */
-const STRAT=[['jhini','Jhini Learning','Programme implementation'],['dhriiti','Dhriiti – The Courage Within','Entrepreneurship and enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Ecological restoration'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['adaptatva','AdapTatva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['swacardz','Swacardz','Gaming pedagogies']];
+const STRAT=[['jhini','Jhini Learning','Programme implementation'],['dhriiti','Dhriiti – The Courage Within','Entrepreneurship and enterprise building'],['bindi','Bindi International','Renewables'],['wildtales','Wild Tales','Ecological restoration'],['era','ERA India','Rewilding and restoration'],['pravah','Pravah','Youth-centric work with young social entrepreneurs'],['','Vyaktitva','Organisation development'],['gvnml','GVNML','Community-led climate action'],['swacardz','Swacardz','Gaming pedagogies']];
 const tile=([f,n,r])=>`<div class="lg"><div class="lb">${f?`<img src="img/logo/${f}.png" alt="${esc(n)}" loading="lazy">`:`<span class="tx">${esc(n)}</span>`}</div>${r?`<span>${esc(r)}</span>`:''}</div>`;
 $('strat').innerHTML=STRAT.map(tile).join('');
 $('mentors').innerHTML=MENT.map(([n,o,f])=>`<li><img src="img/m/${f}.jpg" alt="${esc(n)}" loading="lazy">${esc(n)}<small>${esc(o)}</small></li>`).join('');
