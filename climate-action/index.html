@@ -99,11 +99,13 @@ figcaption{position:absolute;left:8px;bottom:8px;right:8px;font-size:13px;line-h
 .search input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 .search button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;min-height:44px;font-size:14.5px;white-space:nowrap}
 .panel h3{font-size:clamp(24px,2.6vw,30px)}
-.pcount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
-.pcount div{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.pcount{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0 10px}
+.pcount div{border-radius:10px;padding:9px 14px;background:color-mix(in srgb,var(--k) 22%,transparent);display:flex;align-items:center;gap:14px}
 .pcount b{display:block;font-family:Alatsi,sans-serif;font-weight:400;font-size:26px;line-height:1}
-.pcount span{font-size:13px;line-height:1.2;display:block}
-@media(max-width:600px){.pcount{grid-template-columns:minmax(0,1fr);gap:6px}.pcount div{display:flex;align-items:center;gap:12px;padding:8px 12px}.pcount b{min-width:1.6em}.pcount span{font-size:14px}}
+.pcount span{font-size:15px;font-weight:600;line-height:1.25;display:block}
+.pcount small{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-top:2px}
+.pcount b{min-width:1.6em}
+
 .plist{overflow-y:auto;flex:1;margin:0 -6px;padding:0 6px}
 .pgrp{display:flex;align-items:center;gap:8px;font-family:Alatsi,sans-serif;font-size:16px;margin:14px 0 2px;position:sticky;top:0;background:var(--paper);padding:4px 0}
 .pgrp i{width:12px;height:12px;border-radius:50%}
@@ -444,7 +446,8 @@ const FLOW=[['F','Feelings of youth must be honoured'],['L','Leading together wi
 const PROG={cl:'Changeloomer',in:'Intrapreneur initiative',cv:'ChakraView initiative'};
 const PROGS={cl:'Changeloomers',in:'Intrapreneur initiatives',cv:'ChakraView initiatives'};
 const COL={cl:'var(--c-cl)',in:'var(--c-in)',cv:'var(--c-cv)'};
-const CNT={cl:'Changeloomer initiatives',in:'Intrapreneur initiatives',cv:'ChakraView initiatives'};
+const CNT={cl:'Changelooms initiatives',in:'Intrapreneur initiatives',cv:'ChakraView initiatives'};
+const DESC={cl:'Social change initiatives led by young leaders',in:'Climate initiatives led by intrapreneurs',cv:'Climate initiatives led by founders and senior leaders'};
 const LINKS={'Aram Thinai':'https://grove.rainmatter.org/t/changeloomer-feature-beyond-the-grocery-run-reconnecting-food-farmers-and-community-aram-thinais-story-in-chennai/5348','Greenovibe':'https://grove.rainmatter.org/t/changeloomer-feature-from-burning-straw-to-growing-change-greenovibe-s-journey-in-sonepur/5344'};
 const E=[];
 ORGS.forEach(o=>E.push({p:'cl',t:o[0],ppl:[o[1],o[2]].filter(Boolean).join(' and '),g:COH[o[3]],s:o[4].split(' '),w:o[5]}));
@@ -500,7 +503,7 @@ function drawPanel(){
   const L=ents(sel,layer),shown=layer==='all'?Object.keys(PROGS):[layer];
   $('allIndia').hidden=!sel;
   let h=`<h3>${sel?esc(ST[sel][0]):q?'Search results':'All India'}</h3>`;
-  h+=`<div class="pcount">${shown.map(p=>`<div style="--k:${COL[p]}"><b>${L.filter(e=>e.p===p).length}</b><span>${esc(CNT[p])}</span></div>`).join('')}</div>`;
+  h+=`<div class="pcount">${shown.map(p=>`<div style="--k:${COL[p]}"><b>${L.filter(e=>e.p===p).length}</b><span>${esc(CNT[p])}<small>${esc(DESC[p])}</small></span></div>`).join('')}</div>`;
   if(sel&&CAMPUS.includes(sel))h+=`<div class="note">Grassroots climate dialogues led by Changeloomers were held here.</div>`;
   if(!sel&&!q)h+=`<p class="hint">Click a coloured state, or search, to narrow the list.</p>`;
   h+='<div class="plist">'+(L.length?shown.map(p=>{const G=L.filter(e=>e.p===p);if(!G.length)return'';
