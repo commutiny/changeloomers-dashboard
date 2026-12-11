@@ -717,6 +717,7 @@
   .legend-chip:hover{background:rgba(61,54,47,0.1);}
   .legend-chip.dim{opacity:0.5;}
   .rt-theme-row{align-items:center; margin-bottom:10px;}
+  #rosterTrendLegend{align-items:center;}
   .rt-theme-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-right:4px;}
   .rt-theme-chip{font-weight:600;}
   .rt-theme-chip.active{background:var(--teal-deep); color:#FFFDF6; border-color:var(--teal-deep);}
@@ -734,7 +735,17 @@
   #rosterTrend .detail-panel > .detail-placeholder{grid-column:1 / -1;}
 
   /* map stats: label on the left, number on the right */
-  #indiaMapStats .d-row{display:flex; justify-content:space-between; gap:28px; padding:3px 0;}
+  #indiaMapStats .d-row, #mentorStats .d-row{display:flex; justify-content:space-between; gap:28px; padding:3px 0;}
+
+  /* partners & funders logo wall (same look as the Climate Action page) */
+  #partners .lgroup{margin-top:22px;}
+  #partners .lgroup h3{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; margin:0;}
+  #partners .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px; margin-top:12px;}
+  #partners .lg{display:flex; flex-direction:column; gap:6px;}
+  #partners .lg .lb{background:#fff; border:1px solid var(--hairline); border-radius:12px; height:100px; display:grid; place-items:center; padding:12px; box-sizing:border-box;}
+  #partners .lg img{max-height:70px; max-width:100%; object-fit:contain;}
+  #partners .lg .tx{font-family:'Fraunces', serif; font-size:17px; line-height:1.2; color:var(--teal-deep); text-align:center;}
+  #partners .lg > span{font-size:12.5px; color:var(--ink-soft); line-height:1.35; text-align:center;}
   .legend-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
   .legend-chip .lc-pending{
     font-size:9.5px;
@@ -1162,26 +1173,12 @@
       <div class="film-card-grid" id="filmGridBytes"></div>
     </section>
 
-    <section id="hygiene">
-      <h2>Internal team info</h2>
-      <p class="section-sub">How complete the roster is, column by column — computed live from every row in the "CL DATA CHESHTA" tab, so these numbers update automatically as more data is filled in. Everything below is for the internal team — nomenclature history, partners &amp; funders, and mentors.</p>
-      <div class="hygiene-grid" id="dataHygieneGrid"></div>
-
+    <section id="programme-info">
       <div class="internal-subsection" id="nomenclatures">
         <h3>Nomenclature shifting · entry &amp; exit (TBC)</h3>
         <p class="section-sub" style="max-width:none;">Each nomenclature is its own leadership track for Changeloomers — some ran in parallel, some merged, some closed and were succeeded. Click a card for the full story.</p>
         <div class="nom-grid" id="nomGrid"></div>
       </div>
-
-
-
-      <div class="internal-subsection" id="funders">
-        <h3>Partners &amp; funders (TBC)</h3>
-        <p class="section-sub" style="max-width:none;">Every organisation that has co-funded or hosted a Changeloomers cohort. Click a name for the years it was involved. Grouped here with Mentors, as both are still ongoing to collate.</p>
-        <div class="funder-grid" id="funderGrid"></div>
-      </div>
-
-
 
       <div class="internal-subsection" id="mentors">
         <h3>Changeloomers mentors</h3>
@@ -1193,9 +1190,19 @@
           </div>
       </div>
       </div>
+    </section>
 
+    <section id="partners">
+      <h2>Partners &amp; funders</h2>
+      <p class="section-sub">The organisations that have built, hosted and funded Changelooms over the years.</p>
+      <div class="lgroup"><h3>Partners</h3><div class="lgrid" id="partnerLogos"></div></div>
+      <div class="lgroup"><h3>Funders &amp; donors</h3><div class="lgrid" id="funderLogos"></div></div>
+    </section>
 
-
+    <section id="hygiene">
+      <h2>Internal team info</h2>
+      <p class="section-sub">How complete the roster is, column by column — computed live from every row in the "CL DATA CHESHTA" tab, so these numbers update automatically as more data is filled in.</p>
+      <div class="hygiene-grid" id="dataHygieneGrid"></div>
     </section>
 
   </main>
@@ -1318,9 +1325,10 @@ let YEAR_FUNDERS = [
   {name:"GKS", years:["2016-17"]},
   {name:"Fossil", years:["2017-18"]},
   {name:"C3-Unniti", years:["2017-18"]},
-  {name:"US Government", years:["2019-20"]},
-  {name:"Individual Donors", years:["2019-20"]}
+  {name:"US Government", years:["2019-20"]}
 ];
+// names left out of the graph's funder tabs (e.g. individual donors), even if the sheet lists them
+const RT_FUNDER_EXCLUDE = ["individual donors"];
 
 let MILESTONES = [
   {year:"2012", label:"CL + LLJ merge into CL-LLJ"},
@@ -2035,6 +2043,68 @@ function openFunderModal(f){
   });
 }
 
+/* ============ PARTNERS & FUNDERS (logo wall) ============ */
+
+// Core partners, in display order. logo = file in images/logos/ (leave "" to show the name as text).
+const PARTNERS = [
+  {name:"Pravah", logo:"pravah", role:"Conceptualised Changelooms in 2005"},
+  {name:"ComMutiny – The Youth Collective", logo:"commutiny", role:"Long-standing partner in building and scaling Changelooms"},
+  {name:"vartaLeap", logo:"vartaleap", role:"Cross-sectoral coalition of youth engaging organisations"},
+  {name:"Jhini Learning", logo:"jhini", role:"Programme implementation"},
+  {name:"Dhriiti – The Courage Within", logo:"dhriiti", role:"Entrepreneurship and enterprise building"},
+  {name:"Bindi International", logo:"bindi", role:"Renewables"},
+  {name:"Wild Tales", logo:"wildtales", role:"Ecological restoration"}
+];
+// funder logos, when we have them: lowercase funder name -> file in images/logos/
+const FUNDER_LOGOS = {};
+
+function renderPartnerLogos(){
+  const pWrap = document.getElementById("partnerLogos");
+  const fWrap = document.getElementById("funderLogos");
+  const tile = (name, logo, role)=> `<div class="lg"><div class="lb">${logo
+      ? `<img src="images/logos/${logo}.png" alt="${rtEsc(name)}" loading="lazy">`
+      : `<span class="tx">${rtEsc(name)}</span>`}</div>${role ? `<span>${rtEsc(role)}</span>` : ""}</div>`;
+  const norm = s => String(s||"").toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+  if(pWrap){
+    // hubs from the Cohort tab are added after the core partners
+    const hubs = {};
+    Object.entries(COHORTS).forEach(([cohort, info])=>{
+      if(!info.hub) return;
+      (hubs[info.hub] = hubs[info.hub] || []).push(cohort);
+    });
+    const known = new Set(PARTNERS.map(p => norm(p.name)).concat(PARTNERS.map(p => norm(p.name.split(" – ")[0]))));
+    const hubTiles = Object.entries(hubs)
+      .filter(([hub]) => !known.has(norm(hub)))
+      .map(([hub, cohorts]) => tile(hub, "", "Hub · " + cohorts.sort().join(", ")));
+    pWrap.innerHTML = PARTNERS.map(p => tile(p.name, p.logo, p.role)).join("") + hubTiles.join("");
+  }
+
+  if(fWrap){
+    // every funder: Cohort tab "Funder" column + the Funders tab (year-based), earliest first
+    const map = {};
+    Object.values(COHORTS).forEach(info=>{
+      if(!info.funder || !info.year) return;
+      info.funder.split(",").map(f => f.trim()).filter(Boolean).forEach(name=>{
+        (map[name] = map[name] || new Set()).add(info.year);
+      });
+    });
+    YEAR_FUNDERS.forEach(f=> f.years.forEach(y => (map[f.name] = map[f.name] || new Set()).add(y)));
+    const list = Object.entries(map)
+      .filter(([name]) => !RT_FUNDER_EXCLUDE.includes(name.trim().toLowerCase()))
+      .map(([name, ys]) => ({ name, years: Array.from(ys).sort() }))
+      .sort((a,b)=> a.years[0].localeCompare(b.years[0]) || a.name.localeCompare(b.name));
+    // years as runs: "2008, 2023–2026" rather than one misleading "2008–2026"
+    const span = ys => {
+      const starts = Array.from(new Set(ys.map(y => parseInt(String(y).slice(0,4), 10)).filter(n => !isNaN(n)))).sort((a,b)=> a - b);
+      const runs = [];
+      starts.forEach(y => { const last = runs[runs.length-1]; if(last && y === last[1] + 1) last[1] = y; else runs.push([y, y]); });
+      return runs.map(([a,b]) => a === b ? String(a) : a + "–" + b).join(", ");
+    };
+    fWrap.innerHTML = list.map(f => tile(f.name, FUNDER_LOGOS[f.name.toLowerCase()] || "", span(f.years))).join("");
+  }
+}
+
 /* ============ DATA HYGIENE (live fill-rate per column) ============ */
 
 function renderDataHygiene(){
@@ -2054,14 +2124,9 @@ function renderDataHygiene(){
     {key:"org",                 label:"Organisation names"},
     {key:"contactNumber",       label:"Phone numbers"},
     {key:"emailId",             label:"Email IDs"},
-    {key:"location",            label:"Location / Address"},
     {key:"state",               label:"State"},
     {key:"photoUrl",            label:"Photo URLs"},
-    {key:"profileText",         label:"Profiles"},
-    {key:"mentor",              label:"Mentors"},
-    {key:"linkedin",            label:"LinkedIn IDs"},
-    {key:"socialActionProject", label:"Social Action Project"},
-    {key:"filmLabel",           label:"Film links"}
+    {key:"profileText",         label:"Profiles"}
   ];
 
   fields.forEach(f=>{
@@ -2372,7 +2437,9 @@ function rtBuildFunders(){
     }
   });
 
-  return Object.values(map).sort((a,b)=> b.count - a.count || a.name.localeCompare(b.name));
+  return Object.values(map)
+    .filter(f => !RT_FUNDER_EXCLUDE.includes(f.name.trim().toLowerCase()))
+    .sort((a,b)=> b.count - a.count || a.name.localeCompare(b.name));
 }
 
 function renderRosterTrend(){
@@ -2380,7 +2447,18 @@ function renderRosterTrend(){
   const legendEl = document.getElementById("rosterTrendLegend");
   if(!svg) return;
   svg.innerHTML = "";
-  if(legendEl) legendEl.innerHTML = "";
+  if(legendEl){
+    legendEl.innerHTML = "";
+    const tl = document.createElement("span");
+    tl.className = "rt-theme-label";
+    tl.textContent = "Type";
+    legendEl.appendChild(tl);
+    const allChip = document.createElement("div");
+    allChip.className = "legend-chip rt-theme-chip rt-all-types" + (rtActiveType ? "" : " active");
+    allChip.textContent = "All types";
+    allChip.addEventListener("click", ()=> rtToggleType(null, true));
+    legendEl.appendChild(allChip);
+  }
   rtActiveType = null; rtActiveFunder = null;
 
   if(!ROSTER.length){
@@ -2746,6 +2824,8 @@ function rtToggleType(type, forceOff){
 
   const root = document.getElementById("rosterTrend");
   root.querySelectorAll(".rt-chip").forEach(el=> el.classList.toggle("dim", !!rtActiveType && el.dataset.type !== rtActiveType));
+  const allTypesChip = root.querySelector(".rt-all-types");
+  if(allTypesChip) allTypesChip.classList.toggle("active", !rtActiveType);
   root.querySelectorAll(".rt-type-bubble").forEach(el=>{
     el.classList.toggle("dim", !!rtActiveType && el.dataset.type !== rtActiveType);
     el.classList.toggle("active-ring", !!rtActiveType && el.dataset.type === rtActiveType);
@@ -3144,7 +3224,8 @@ function renderMentors(){
   const byMentor = {};
   ROSTER.forEach(r=>{
     if(!r.mentor) return;
-    const names = r.mentor.split("&").map(n=> n.trim()).filter(Boolean);
+    // a joint entry like "Ritikaa Khunnah and Malavika Pavamani" counts for each mentor
+    const names = r.mentor.split(/\s+and\s+|\s*&\s*|\s*,\s*|\s*\/\s*|\s*\+\s*/i).map(n=> n.trim()).filter(Boolean);
     names.forEach(name=>{
       if(!byMentor[name]) byMentor[name] = [];
       byMentor[name].push(r);
@@ -3156,7 +3237,7 @@ function renderMentors(){
   const statsEl = document.getElementById("mentorStats");
   if(statsEl){
     const totalMentors = mentorNames.length;
-    const totalMentees = ROSTER.filter(r=> r.mentor).length;
+    const totalMentees = ROSTER.filter(r=> r.mentor && r.mentor.trim()).length;
     const pending = ROSTER.length - totalMentees;
     statsEl.innerHTML = `
       <div class="d-row"><span>Total Mentors</span><span style="font-weight:600;">${totalMentors}</span></div>
@@ -3436,7 +3517,7 @@ function openFilmModal(film){
 }
 
 async function render(){
-  const steps = [renderFunders, renderNomCards, renderDataHygiene, renderRosterStats, renderRosterTrend, renderIndiaMap, renderMentors, renderFilms];
+  const steps = [renderPartnerLogos, renderNomCards, renderDataHygiene, renderRosterStats, renderRosterTrend, renderIndiaMap, renderMentors, renderFilms];
   steps.forEach(step=>{
     try{ step(); }
     catch(err){ console.error(`${step.name}() failed — skipping so the rest of the page still renders:`, err); }
