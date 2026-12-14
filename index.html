@@ -737,15 +737,57 @@
   /* map stats: label on the left, number on the right */
   #indiaMapStats .d-row, #mentorStats .d-row{display:flex; justify-content:space-between; gap:28px; padding:3px 0;}
 
+  /* ---------- mentors ---------- */
+  .mt-head{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:16px;}
+  .mt-tools{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+  .mt-search{width:300px; max-width:100%; padding:9px 14px; border:1px solid var(--hairline); border-radius:10px; background:var(--paper); font:inherit; font-size:14px; color:var(--ink);}
+  .mt-tabs{display:flex; gap:4px; background:var(--khadi-deep); border:1px solid var(--hairline); border-radius:10px; padding:3px;}
+  .mt-tab, .mt-year{border:0; background:transparent; font:inherit; font-size:13px; color:var(--ink-soft); padding:6px 12px; border-radius:7px; cursor:pointer;}
+  .mt-tab.active{background:var(--paper); color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,0.06);}
+  .mt-layout{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr); gap:20px; align-items:start;}
+  .mt-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; max-height:780px; overflow:auto; padding:2px;}
+  .mt-card{display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px 10px 14px; background:var(--paper); border:1px solid var(--hairline); border-radius:12px; cursor:pointer; font:inherit; color:var(--ink); text-align:center; transition:border-color .15s, box-shadow .15s;}
+  .mt-card:hover{border-color:var(--gold-deep);}
+  .mt-card.sel{border:2px solid var(--gold); box-shadow:0 0 0 3px rgba(245,194,66,0.25); padding:15px 9px 13px;}
+  .mt-av{display:inline-grid; place-items:center; border-radius:50%; overflow:hidden; color:#FFFDF6; font-weight:700; flex:none; border:2px solid var(--khadi-deep);}
+  .mt-av img{width:100%; height:100%; object-fit:cover;}
+  .mt-name{font-weight:600; font-size:14.5px; line-height:1.25; overflow-wrap:anywhere; max-width:100%;}
+  .mt-org{font-size:12px; color:var(--ink-soft); line-height:1.3;}
+  .mt-pill{font-family:'IBM Plex Mono', monospace; font-size:11px; background:var(--khadi-deep); color:var(--brown); border-radius:999px; padding:3px 10px; margin-top:2px;}
+  .mt-panel{background:var(--khadi); border:1px solid var(--hairline); border-radius:14px; padding:16px; position:sticky; top:16px;}
+  .mt-stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:16px;}
+  .mt-stat{background:var(--paper); border:1px solid var(--hairline); border-radius:10px; padding:10px 12px;}
+  .mt-stat span{display:block; font-size:11.5px; color:var(--ink-soft);}
+  .mt-stat b{display:block; font-family:'Fraunces', serif; font-size:26px; color:var(--teal-deep); line-height:1.2;}
+  .mt-stat small{display:block; font-size:10.5px; color:var(--ink-soft); margin-top:4px;}
+  .mt-bar{height:5px; border-radius:3px; background:var(--khadi-deep); margin-top:4px; overflow:hidden;}
+  .mt-bar i{display:block; height:100%; background:var(--gold-deep);}
+  .mt-who{display:flex; gap:14px; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--hairline);}
+  .mt-who h4{margin:0; font-family:'Fraunces', serif; font-size:22px; color:var(--ink);}
+  .mt-count{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .mt-sub{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:14px 0 6px;}
+  .mt-table-wrap{max-height:420px; overflow:auto;}
+  .mt-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .mt-table th{text-align:left; font-weight:600; color:var(--ink-soft); background:var(--khadi-deep); padding:7px 8px; position:sticky; top:0;}
+  .mt-table td{padding:7px 8px; border-bottom:1px solid var(--hairline); vertical-align:top;}
+  .mt-table td:first-child{font-weight:600;}
+  @media (max-width: 900px){
+    .mt-layout{grid-template-columns:1fr;}
+    .mt-tools{align-items:stretch; width:100%;}
+    .mt-search{width:100%;}
+    .mt-panel{position:static;}
+    .mt-grid{max-height:none;}
+  }
+
   /* partners & funders logo wall (same look as the Climate Action page) */
   #partners .lgroup{margin-top:22px;}
   #partners .lgroup h3{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; margin:0;}
-  #partners .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px; margin-top:12px;}
+  #partners .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:12px;}
   #partners .lg{display:flex; flex-direction:column; gap:6px;}
-  #partners .lg .lb{background:#fff; border:1px solid var(--hairline); border-radius:12px; height:100px; display:grid; place-items:center; padding:12px; box-sizing:border-box;}
-  #partners .lg img{max-height:70px; max-width:100%; object-fit:contain;}
-  #partners .lg .tx{font-family:'Fraunces', serif; font-size:17px; line-height:1.2; color:var(--teal-deep); text-align:center;}
-  #partners .lg > span{font-size:12.5px; color:var(--ink-soft); line-height:1.35; text-align:center;}
+  #partners .lg .lb{background:#fff; border:1px solid var(--hairline); border-radius:10px; height:76px; display:grid; place-items:center; padding:10px; box-sizing:border-box;}
+  #partners .lg img{max-height:46px; max-width:82%; object-fit:contain;}
+  #partners .lg .tx{font-family:'Fraunces', serif; font-size:15px; line-height:1.2; color:var(--teal-deep); text-align:center;}
+  #partners .lg > span{font-size:12px; color:var(--ink-soft); line-height:1.35; text-align:center;}
   .legend-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
   .legend-chip .lc-pending{
     font-size:9.5px;
@@ -1181,14 +1223,27 @@
       </div>
 
       <div class="internal-subsection" id="mentors">
-        <h3>Changeloomers mentors</h3>
-        <p class="section-sub" style="max-width:none;">Click a mentor to see who they've mentored — organisation, type, cohort and year.</p>
-        <div class="chart-shell">
-          <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
-            <div class="funder-grid" id="mentorGrid" style="flex:1 1 480px;"></div>
-            <div id="mentorStats" style="flex:0 0 220px; min-width:200px; background:var(--khadi-deep); border:1px solid var(--hairline); border-radius:12px; padding:14px 16px;"></div>
+        <div class="mt-head">
+          <div>
+            <h3>Changeloomers mentors</h3>
+            <p class="section-sub" style="max-width:none; margin-bottom:0;">Click a mentor to see who they've mentored — organisation, type, cohort and year.</p>
           </div>
-      </div>
+          <div class="mt-tools">
+            <input type="search" id="mentorSearch" class="mt-search" placeholder="Search mentors, mentees, organisations…" aria-label="Search mentors">
+            <div class="mt-tabs" role="tablist">
+              <button type="button" class="mt-tab active" data-sort="az">All mentors</button>
+              <button type="button" class="mt-tab" data-sort="top">Most mentees</button>
+              <select id="mentorYear" class="mt-year" aria-label="Cohort year"><option value="">Cohort year</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="mt-layout">
+          <div class="mt-grid" id="mentorGrid"></div>
+          <aside class="mt-panel">
+            <div class="mt-stats" id="mentorStats"></div>
+            <div id="mentorDetail"></div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -1760,6 +1815,18 @@ function applySheetData(data){
     });
   }
 
+  // "Mentors" tab (optional): Name | Organisation | Photo URL
+  if(data.mentors && data.mentors.length){
+    data.mentors.forEach(r=>{
+      const name = String(r["Name"]||"").trim();
+      if(!name) return;
+      MENTOR_INFO[name] = {
+        org: String(r["Organisation"] || r["Organization"] || "").trim() || (MENTOR_INFO[name]||{}).org || "",
+        photo: String(r["Photo URL"] || "").trim() || (MENTOR_INFO[name]||{}).photo || ""
+      };
+    });
+  }
+
   // "Funders" tab: Name + Years (e.g. "2007-08,2008-09") — funders tied to years, not cohorts
   if(data.funders && data.funders.length){
     const list = data.funders
@@ -2059,6 +2126,9 @@ const PARTNERS = [
   {name:"GVNML", logo:"gvnml", role:"Community-led climate action"},
   {name:"Swacardz", logo:"swacardz", role:"Gaming pedagogies"}
 ];
+// display names for hubs / funders whose sheet spelling should read differently on the page
+const ORG_NAME_FIX = { "yes foundation": "Yeh Ek Soch Foundation" };
+const fixOrgName = n => ORG_NAME_FIX[String(n||"").trim().toLowerCase()] || n;
 // funder logos, when we have them: lowercase funder name -> file in images/logos/
 const FUNDER_LOGOS = {};
 
@@ -2080,7 +2150,7 @@ function renderPartnerLogos(){
     const known = new Set(PARTNERS.map(p => norm(p.name)).concat(PARTNERS.map(p => norm(p.name.split(" – ")[0]))));
     const hubTiles = Object.entries(hubs)
       .filter(([hub]) => !known.has(norm(hub)))
-      .map(([hub, cohorts]) => tile(hub, "", "Hub · " + cohorts.sort().join(", ")));
+      .map(([hub, cohorts]) => tile(fixOrgName(hub), "", "Hub · " + cohorts.sort().join(", ")));
     pWrap.innerHTML = PARTNERS.map(p => tile(p.name, p.logo, p.role)).join("") + hubTiles.join("");
   }
 
@@ -3220,64 +3290,148 @@ function openStateModal(state, entries){
 
 /* ============ MENTORS ============ */
 
+// Mentor details shown on the cards. Fill in as the team collects them:
+//   "Mentor name as in the sheet": { org: "Organisation", photo: "https://…image link…" }
+// A "Mentors" tab in the sheet (Name | Organisation | Photo URL) is used instead, when the sheet sends it.
+var MENTOR_INFO = {}; // var (not let) so the sheet loader can fill it whenever it runs
+
+const MT = { sort: "az", query: "", year: "", selected: null, byMentor: {} };
+
+// joint entries like "Ritikaa Khunnah and Malavika Pavamani" count for each mentor
+function splitMentorNames(s){
+  return String(s||"").split(/\s+and\s+|\s*&\s*|\s*,\s*|\s*\/\s*|\s*\+\s*/i).map(n=> n.trim()).filter(Boolean);
+}
+function mentorInitials(name){
+  const parts = name.replace(/[^A-Za-z\s.]/g, "").split(/\s+/).filter(Boolean);
+  return ((parts[0]||"?")[0] + (parts.length > 1 ? parts[parts.length-1][0] : "")).toUpperCase();
+}
+function mentorAvatar(name, size){
+  const info = MENTOR_INFO[name] || {};
+  const hue = Array.from(name).reduce((a,c)=> a + c.charCodeAt(0), 0) % 6;
+  const tones = ["#D9971D","#4C7E93","#8FAF3E","#B4708C","#8B5E3C","#2F5C4E"];
+  return info.photo
+    ? `<span class="mt-av" style="width:${size}px;height:${size}px;"><img src="${rtEsc(info.photo)}" alt="${rtEsc(name)}" loading="lazy" onerror="this.parentNode.textContent='${mentorInitials(name)}'"></span>`
+    : `<span class="mt-av" style="width:${size}px;height:${size}px;background:${tones[hue]};font-size:${Math.round(size*0.36)}px;">${mentorInitials(name)}</span>`;
+}
+
 function renderMentors(){
   const grid = document.getElementById("mentorGrid");
   if(!grid) return;
-  grid.innerHTML = "";
 
+  // group mentees by mentor
   const byMentor = {};
   ROSTER.forEach(r=>{
-    if(!r.mentor) return;
-    // a joint entry like "Ritikaa Khunnah and Malavika Pavamani" counts for each mentor
-    const names = r.mentor.split(/\s+and\s+|\s*&\s*|\s*,\s*|\s*\/\s*|\s*\+\s*/i).map(n=> n.trim()).filter(Boolean);
-    names.forEach(name=>{
-      if(!byMentor[name]) byMentor[name] = [];
-      byMentor[name].push(r);
-    });
+    splitMentorNames(r.mentor).forEach(name=>{ (byMentor[name] = byMentor[name] || []).push(r); });
   });
+  MT.byMentor = byMentor;
 
-  const mentorNames = Object.keys(byMentor).sort((a,b)=> a.localeCompare(b));
-
+  // stats: whole roster, not affected by search/filters
   const statsEl = document.getElementById("mentorStats");
   if(statsEl){
-    const totalMentors = mentorNames.length;
-    const totalMentees = ROSTER.filter(r=> r.mentor && r.mentor.trim()).length;
-    const pending = ROSTER.length - totalMentees;
+    const total = ROSTER.length;
+    const onRecord = ROSTER.filter(r=> splitMentorNames(r.mentor).length).length;
+    const pct = total ? (onRecord / total * 100) : 0;
     statsEl.innerHTML = `
-      <div class="d-row"><span>Total Mentors</span><span style="font-weight:600;">${totalMentors}</span></div>
-      <div class="d-row"><span>Mentees on Record</span><span style="font-weight:600;">${totalMentees}</span></div>
-      <div class="d-row"><span>Yet to be Filled</span><span style="font-weight:600;">${pending}</span></div>
-    `;
+      <div class="mt-stat"><span>Total mentors</span><b>${Object.keys(byMentor).length}</b></div>
+      <div class="mt-stat"><span>Mentees on record</span><b>${onRecord}</b></div>
+      <div class="mt-stat"><span>Pending data</span><b>${total - onRecord}</b>
+        <div class="mt-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+        <small>${onRecord} / ${total} tracked (${pct.toFixed(1)}%)</small></div>`;
   }
 
-  if(!mentorNames.length){
-    grid.innerHTML = `<div class="pending-pill">No mentors recorded yet — check the "Mentors" column in "CL DATA CHESHTA".</div>`;
-    return;
+  // cohort-year filter options
+  const yearSel = document.getElementById("mentorYear");
+  if(yearSel && !yearSel.dataset.ready){
+    const years = Array.from(new Set(ROSTER.filter(r=> splitMentorNames(r.mentor).length && r.batch).map(r=> String(r.batch)))).sort();
+    yearSel.innerHTML = `<option value="">Cohort year</option>` + years.map(y=> `<option value="${rtEsc(y)}">${rtEsc(y)}</option>`).join("");
+    yearSel.addEventListener("change", ()=>{ MT.year = yearSel.value; drawMentorCards(); });
+    document.querySelectorAll("#mentors .mt-tab").forEach(btn=> btn.addEventListener("click", ()=>{
+      MT.sort = btn.dataset.sort;
+      document.querySelectorAll("#mentors .mt-tab").forEach(b=> b.classList.toggle("active", b === btn));
+      drawMentorCards();
+    }));
+    const search = document.getElementById("mentorSearch");
+    if(search) search.addEventListener("input", ()=>{ MT.query = search.value.trim().toLowerCase(); drawMentorCards(); });
+    yearSel.dataset.ready = "1";
   }
 
-  mentorNames.forEach(name=>{
-    const group = byMentor[name];
-    const chip = document.createElement("div");
-    chip.className = "funder-chip";
-    chip.innerHTML = `${name}<span class="n">${group.length} mentee${group.length===1?"":"s"}</span>`;
-    chip.addEventListener("click", ()=> openMentorModal(name, group));
-    grid.appendChild(chip);
-  });
+  drawMentorCards();
 }
 
-function openMentorModal(name, group){
-  const rows = group.map(e=>{
-    const info = e.cohort ? COHORTS[e.cohort] : null;
-    const year = info && info.year ? info.year : e.batch;
-    const cohortPart = e.cohort ? ` <span style="color:var(--ink-soft); font-size:11.5px;">(${e.cohort}${year ? " · " + year : ""})</span>` : "";
-    const typePart = e.type ? ` <span style="color:var(--brown); font-size:11px; font-family:'IBM Plex Mono', monospace;">${e.type}</span>` : "";
-    return `<div class="roster-row"><span class="r-name">${e.anchor}</span><span class="r-org">${e.org || "N/A"}${typePart}${cohortPart}</span></div>`;
-  }).join("");
-  openModal({
-    eyebrow: "Mentor",
-    title: name + " · " + group.length + " mentee" + (group.length===1?"":"s"),
-    body: `<div class="roster-list">${rows}</div>`
+function drawMentorCards(){
+  const grid = document.getElementById("mentorGrid");
+  const detail = document.getElementById("mentorDetail");
+  const q = MT.query;
+  const list = Object.entries(MT.byMentor).map(([name, group])=>{
+    const mentees = MT.year ? group.filter(r=> String(r.batch) === MT.year) : group;
+    return { name, mentees };
+  }).filter(m=>{
+    if(!m.mentees.length) return false;
+    if(!q) return true;
+    const info = MENTOR_INFO[m.name] || {};
+    const hay = [m.name, info.org, ...m.mentees.map(r=> [r.anchor, r.org, r.cohort, r.type].join(" "))].join(" ").toLowerCase();
+    return hay.includes(q);
   });
+  list.sort(MT.sort === "top"
+    ? (a,b)=> b.mentees.length - a.mentees.length || a.name.localeCompare(b.name)
+    : (a,b)=> a.name.localeCompare(b.name));
+
+  if(!Object.keys(MT.byMentor).length){
+    grid.innerHTML = `<div class="pending-pill">No mentors recorded yet — check the "Mentors" column in "CL DATA CHESHTA".</div>`;
+    if(detail) detail.innerHTML = "";
+    return;
+  }
+  if(!list.length){
+    grid.innerHTML = `<div class="pending-pill">No mentor matches this search.</div>`;
+    return;
+  }
+  if(!MT.selected || !list.some(m=> m.name === MT.selected)){
+    MT.selected = list.slice().sort((a,b)=> b.mentees.length - a.mentees.length)[0].name;
+  }
+
+  grid.innerHTML = list.map(m=>{
+    const info = MENTOR_INFO[m.name] || {};
+    const n = m.mentees.length;
+    return `<button type="button" class="mt-card${m.name === MT.selected ? " sel" : ""}" data-name="${rtEsc(m.name)}">
+      ${mentorAvatar(m.name, 58)}
+      <span class="mt-name">${rtEsc(m.name)}</span>
+      ${info.org ? `<span class="mt-org">${rtEsc(info.org)}</span>` : ""}
+      <span class="mt-pill">${n} mentee${n === 1 ? "" : "s"}</span>
+    </button>`;
+  }).join("");
+  grid.querySelectorAll(".mt-card").forEach(card=> card.addEventListener("click", ()=>{
+    MT.selected = card.dataset.name;
+    grid.querySelectorAll(".mt-card").forEach(c=> c.classList.toggle("sel", c === card));
+    drawMentorDetail(list.find(m=> m.name === MT.selected));
+    if(window.innerWidth < 900) document.getElementById("mentorDetail").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+  drawMentorDetail(list.find(m=> m.name === MT.selected));
+}
+
+function drawMentorDetail(m){
+  const el = document.getElementById("mentorDetail");
+  if(!el || !m) return;
+  const info = MENTOR_INFO[m.name] || {};
+  const rows = m.mentees.slice().sort((a,b)=> String(a.batch).localeCompare(String(b.batch)) || String(a.anchor).localeCompare(String(b.anchor)));
+  el.innerHTML = `
+    <div class="mt-who">
+      ${mentorAvatar(m.name, 72)}
+      <div>
+        <h4>${rtEsc(m.name)}</h4>
+        ${info.org ? `<div class="mt-org">${rtEsc(info.org)}</div>` : ""}
+        <div class="mt-count">${m.mentees.length} mentee${m.mentees.length === 1 ? "" : "s"} recorded${MT.year ? " in " + rtEsc(MT.year) : ""}</div>
+      </div>
+    </div>
+    <div class="mt-sub">Mentees</div>
+    <div class="mt-table-wrap"><table class="mt-table">
+      <thead><tr><th>Mentee</th><th>Organisation</th><th>Type</th><th>Cohort &amp; year</th></tr></thead>
+      <tbody>${rows.map(r=> `<tr>
+        <td>${rtEsc(r.anchor || "—")}</td>
+        <td>${rtEsc(r.org || "—")}</td>
+        <td>${rtEsc(r.type || "—")}</td>
+        <td>${rtEsc([r.cohort, r.batch].filter(Boolean).join(" · ") || "—")}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
 }
 
 /* ============ FILMS ============ */
