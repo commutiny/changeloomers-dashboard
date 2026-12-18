@@ -1475,6 +1475,9 @@ function assignJourneysAndTypes(){
     }
     if(!type && /commutineer|gender|wellbeing/i.test(r.typeRaw + " " + r.journey)) type = "Changemakers";
     r.type = r.typeRaw || r.batch ? (type || "Type not recorded") : "";
+    // CL Theme comes from the journey (Journey tab); the person's own Theme column is the fallback
+    const jt = JOURNEYS.find(x => x.name === r.journey);
+    r.theme = (jt && jt.theme) || r.themeCol || "";
   });
 }
 
@@ -1899,7 +1902,7 @@ function applySheetData(data){
         mentor: String(r["Mentors"]||"").trim(),
         profileText: String(r["Profiles"]||"").trim(),
         filmLabel: String(r["Youtube Changelooms Film link"]||"").trim(),
-        theme: String(r["Theme"]||"").replace(/\s+/g," ").trim(),
+        themeCol: String(r["Theme"]||"").replace(/\s+/g," ").trim(),
         journeyCol: String(r["Journey"]||"").replace(/\s+/g," ").trim(),
         filmUrl: String(r["Youtube Changelooms Film link_URL"]||"").trim(),
         pictureLink: String(r["Drive Picture Link"]||"").trim(),
@@ -3510,8 +3513,12 @@ var MENTOR_INFO = {}; // var (not let) so the sheet loader can fill it whenever 
 const MT = { sort: "az", query: "", year: "", selected: null, byMentor: {} };
 
 // joint entries like "Ritikaa Khunnah and Malavika Pavamani" count for each mentor
+// short names in the sheet that mean the same mentor (lowercase short name -> full name)
+const MENTOR_ALIASES = { "anirban": "Anirban Gupta", "ashraf": "Ashraf Patel", "kanika": "Kanika Sinha" };
 function splitMentorNames(s){
-  return String(s||"").split(/\s+and\s+|\s*&\s*|\s*,\s*|\s*\/\s*|\s*\+\s*/i).map(n=> n.trim()).filter(Boolean);
+  return String(s||"").split(/\s+and\s+|\s*&\s*|\s*,\s*|\s*\/\s*|\s*\+\s*/i)
+    .map(n=> n.trim()).filter(Boolean)
+    .map(n=> MENTOR_ALIASES[n.toLowerCase()] || n);
 }
 function mentorInitials(name){
   const parts = name.replace(/[^A-Za-z\s.]/g, "").split(/\s+/).filter(Boolean);
@@ -3689,7 +3696,8 @@ const BYTE_VIDEO_IDS = {
   "LmZ6VGttxZ0": "Changelooms With.in",
   "voa1KGskUW0": "Pushing Limits",
   "T9l5bIhG5uc": "Changeloomer Onkar",
-  "5hsmv95oKdw": "Changelooms Selection Film"
+  "5hsmv95oKdw": "Changelooms Selection Film",
+  "yZ3yYQP1iok": "Bas Stop! Discrimination Right now - Changelooms With.in"
 };
 function classifyFilm(film){
   const id = extractYouTubeId(film.url) || extractYouTubeId(film.label);
