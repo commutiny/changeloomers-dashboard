@@ -718,6 +718,8 @@
   .legend-chip.dim{opacity:0.5;}
   .rt-theme-row{align-items:center; margin-bottom:10px;}
   #rosterTrendLegend{align-items:center;}
+  .rt-line-swatch{margin-right:6px; vertical-align:middle;}
+  .rt-type-end{font-family:'IBM Plex Mono', monospace; font-size:10px; font-weight:600; fill:#514740;}
   .rt-theme-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-right:4px;}
   .rt-theme-chip{font-weight:600;}
   .rt-theme-chip.active{background:var(--teal-deep); color:#FFFDF6; border-color:var(--teal-deep);}
@@ -1185,6 +1187,7 @@
       <div class="stat-strip" id="rosterStatStrip" style="margin-top:0; margin-bottom:26px; grid-template-columns:repeat(3,1fr);"></div>
       <div class="chart-shell">
         <div class="legend-row rt-theme-row" id="rosterThemeTabs"></div>
+        <div class="legend-row rt-theme-row" id="rosterJourneyTabs"></div>
         <div class="legend-row" id="rosterTrendLegend"></div>
         <div class="chart-scroll">
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -1401,6 +1404,79 @@ let COLLABORATORS = [
   ["Had Anhad","Hubs","Previous","TBD",""],
   ["Ford Foundation","Funders","Current","No",""]
 ].map(([name,type,status,permission,years]) => ({name,type,status,permission,years,logoDrive:"",logoGithub:""}));
+
+// Journeys, from the sheet's "Journey" tab (Name of Journey | Description | Type | CL Theme).
+// Read live from the sheet (see loadSheetTab); this list is the fallback and also sets the colour order.
+let JOURNEYS = [
+  {name:"Classic Changelooms", types:"", theme:""},
+  {name:"Changelooms: Learning and Leadership Journey", types:"", theme:""},
+  {name:"Changelooms: With.in", types:"", theme:""},
+  {name:"Changelooms: Youth Leaders in Climate Action", types:"Start ups, Changemakers, Intraprenuers", theme:"Climate Actions"},
+  {name:"COMMUTINEERS: Learning and Leadership Journey", types:"", theme:""},
+  {name:"Changelooms: Youth Leaders Shifting Gender Norms", types:"", theme:""},
+  {name:"Wellbeing", types:"", theme:""}
+];
+const JOURNEY_COLORS = ["#D9971D","#4C7E93","#B4708C","#6E9A2E","#8B5E3C","#C4553B","#3E8E8A","#7A5BA6","#C9A227"];
+const JOURNEY_UNKNOWN = "Journey not recorded";
+// the three types; anything else in the sheet's Type column is a journey, not a type
+const TYPE_ORDER = ["CL Startup", "Changemakers", "Intrapreneurs", "Type not recorded"];
+const TYPE_STYLE = {
+  "CL Startup":        {color:"#514740", dash:""},
+  "Changemakers":      {color:"#514740", dash:"8 5"},
+  "Intrapreneurs":     {color:"#514740", dash:"2 4"},
+  "Type not recorded": {color:"#A89F90", dash:"1 5"}
+};
+
+const letters = s => String(s||"").toLowerCase().replace(/[^a-z]+/g, "");
+function editDistance(a, b){
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for(let j = 1; j <= b.length; j++) d[0][j] = j;
+  for(let i = 1; i <= a.length; i++) for(let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// match a journey name written anywhere in the sheet to the Journey tab's spelling (small typos allowed)
+function canonicalJourney(name){
+  const k = letters(name);
+  if(!k) return "";
+  const exact = JOURNEYS.find(j => letters(j.name) === k);
+  if(exact) return exact.name;
+  const near = JOURNEYS.find(j => editDistance(letters(j.name), k) <= 3);
+  return near ? near.name : String(name).trim();
+}
+function journeyColor(name){
+  if(!name || name === JOURNEY_UNKNOWN) return "#C9C1B0";
+  const i = JOURNEYS.findIndex(j => j.name === name);
+  return JOURNEY_COLORS[(i < 0 ? JOURNEYS.length : i) % JOURNEY_COLORS.length];
+}
+const shortJourney = n => String(n||"").replace(/^changelooms?\s*:\s*/i, "");
+
+function typeFromText(t){
+  if(/intra\s*-?\s*pren/i.test(t)) return "Intrapreneurs";
+  if(/start\s*-?\s*ups?/i.test(t)) return "CL Startup";
+  if(/change\s*-?\s*makers?/i.test(t)) return "Changemakers";
+  return "";
+}
+
+// Journey: from the person's cohort (Cohort tab "Journey"), else the CL DATA CHESHTA "Journey" column.
+// Type: the Type column when it names one of the three types; otherwise the journey's type from the
+// Journey tab when it lists just one; Commutineers, gender and wellbeing journeys sit under Changemakers
+// (as in the team's Journey/Theme/Type chart); else "Type not recorded".
+function assignJourneysAndTypes(){
+  ROSTER.forEach(r=>{
+    if(r.typeRaw === undefined) r.typeRaw = r.type;
+    const fromCohort = r.cohort && COHORTS[r.cohort] ? COHORTS[r.cohort].journey : "";
+    r.journey = canonicalJourney(fromCohort || r.journeyCol) || (r.batch ? JOURNEY_UNKNOWN : "");
+    let type = typeFromText(r.typeRaw);
+    if(!type){
+      const j = JOURNEYS.find(x => x.name === r.journey);
+      const listed = j ? Array.from(new Set(String(j.types||"").split(",").map(typeFromText).filter(Boolean))) : [];
+      if(listed.length === 1) type = listed[0];
+    }
+    if(!type && /commutineer|gender|wellbeing/i.test(r.typeRaw + " " + r.journey)) type = "Changemakers";
+    r.type = r.typeRaw || r.batch ? (type || "Type not recorded") : "";
+  });
+}
 
 // left out of the graph's funder tabs (shown in the Collaborators section only)
 const RT_FUNDER_EXCLUDE = ["individual donors"];
@@ -1824,6 +1900,7 @@ function applySheetData(data){
         profileText: String(r["Profiles"]||"").trim(),
         filmLabel: String(r["Youtube Changelooms Film link"]||"").trim(),
         theme: String(r["Theme"]||"").replace(/\s+/g," ").trim(),
+        journeyCol: String(r["Journey"]||"").replace(/\s+/g," ").trim(),
         filmUrl: String(r["Youtube Changelooms Film link_URL"]||"").trim(),
         pictureLink: String(r["Drive Picture Link"]||"").trim(),
         photoUrl: String(r["Photo URL"]||"").trim(),
@@ -1878,7 +1955,7 @@ function applySheetData(data){
   // ("YLCA C1 - 2023" vs "CL:YLCA C1"), so match them on a simplified form
   if(ROSTER.length && Object.keys(COHORTS).length){
     const simplify = s => String(s||"").toLowerCase()
-      .replace(/^cl\s*:\s*/, "").replace(/\b(19|20)\d\d(\s*-\s*\d{2,4})?\b/g, "")
+      .replace(/^cl\b[\s:–-]*/, "").replace(/\bchangelooms?\b/g, "").replace(/\b(19|20)\d\d(\s*-\s*\d{2,4})?\b/g, "")
       .replace(/\bclers?\b/g, "").replace(/[^a-z0-9]+/g, "");
     const lookup = {};
     Object.keys(COHORTS).forEach(name => { const k = simplify(name); if(k && !lookup[k]) lookup[k] = name; });
@@ -1888,6 +1965,8 @@ function applySheetData(data){
       if(match) r.cohort = match;
     });
   }
+
+  assignJourneysAndTypes();
 
   if(data.films){
     FILMS = data.films
@@ -1951,31 +2030,44 @@ function loadFromSheets(){
 
 
 
-// Reads the "Collaborators" tab straight from the Google Sheet (it is shared "anyone with the link
-// can view"), so edits in the sheet show up here without touching the code.
-function loadCollaborators(){
+// Reads one tab straight from the Google Sheet (shared "anyone with the link can view"), so edits in
+// the sheet show up here without touching the code. Resolves to an array of {header: value} rows, or null.
+function loadSheetTab(tabName){
   return new Promise(resolve=>{
-    const cb = "__collabCB_" + Date.now();
+    const cb = "__tabCB_" + Math.random().toString(36).slice(2);
     const script = document.createElement("script");
     let done = false;
-    const finish = ok => { if(done) return; done = true; clearTimeout(t); delete window[cb]; script.remove(); resolve(ok); };
-    const t = setTimeout(()=> finish(false), 20000);
+    const finish = v => { if(done) return; done = true; clearTimeout(t); delete window[cb]; script.remove(); resolve(v); };
+    const t = setTimeout(()=> finish(null), 20000);
     window[cb] = resp=>{
       try{
         const tbl = resp && resp.table;
-        if(!tbl) return finish(false);
+        if(!tbl) return finish(null);
         let labels = tbl.cols.map(c => (c.label || "").trim());
         let rows = tbl.rows.map(r => (r.c || []).map(c => c && c.v != null ? (c.f != null && typeof c.v === "number" ? c.f : c.v) : ""));
-        if(!labels.some(Boolean) && rows.length){ labels = rows.shift().map(String); } // header row not detected
-        const list = rows.map(cells => { const o = {}; labels.forEach((l,i)=> o[l] = cells[i]); return collabFromRow(o); }).filter(c => c.name);
-        if(list.length){ COLLABORATORS = list; renderPartnerLogos(); if(ROSTER.length) renderRosterTrend(); }
-        finish(true);
-      }catch(err){ console.warn("Collaborators tab couldn't be read:", err); finish(false); }
+        if(!labels.some(Boolean) && rows.length) labels = rows.shift().map(x => String(x).trim()); // header row not detected
+        finish(rows.map(cells => { const o = {}; labels.forEach((l,i)=> { if(l) o[l] = cells[i]; }); return o; }));
+      }catch(err){ console.warn(`"${tabName}" tab couldn't be read:`, err); finish(null); }
     };
-    script.onerror = ()=> finish(false);
-    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent("Collaborators")}&_cb=${Date.now()}`;
+    script.onerror = ()=> finish(null);
+    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent(tabName)}&_cb=${Date.now()}`;
     document.head.appendChild(script);
   });
+}
+
+async function loadCollaborators(){
+  const [collab, journeys] = await Promise.all([loadSheetTab("Collaborators"), loadSheetTab("Journey")]);
+  if(collab){
+    const list = collab.map(collabFromRow).filter(c => c.name);
+    if(list.length) COLLABORATORS = list;
+  }
+  if(journeys){
+    const get = (r, key)=>{ const k = Object.keys(r).find(x => x.trim().toLowerCase().startsWith(key)); return k ? String(r[k]||"").trim() : ""; };
+    const list = journeys.map(r => ({ name: get(r, "name of journey"), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
+    if(list.length){ JOURNEYS = list; if(ROSTER.length) assignJourneysAndTypes(); }
+  }
+  if(ROSTER.length){ renderPartnerLogos(); renderRosterTrend(); }
+  return !!collab;
 }
 
 /* ============ INLINE LEGEND ============ */
@@ -2520,7 +2612,8 @@ let rtTheme = null; // null = all themes; otherwise a value from the sheet's "Th
 // preferred order for the theme tabs; any other value in the sheet is added after these
 const RT_THEME_ORDER = ["Theme Agnostic", "Climate", "Gender", "Wellbeing"];
 // the graph, funders and name lists all read from this, so a theme filter applies everywhere
-function rtRoster(){ return rtTheme ? ROSTER.filter(r => r.theme === rtTheme) : ROSTER; }
+let rtJourney = null; // null = all journeys
+function rtRoster(){ return ROSTER.filter(r => (!rtTheme || r.theme === rtTheme) && (!rtJourney || r.journey === rtJourney)); }
 
 function rtEsc(s){
   return String(s == null ? "" : s)
@@ -2595,12 +2688,11 @@ function renderRosterTrend(){
 
   renderThemeTabs();
 
-  // colours stay tied to each type whatever theme is picked
-  const allTypes = [];
-  ROSTER.forEach(r=>{ if(r.batch && r.type && !allTypes.includes(r.type)) allTypes.push(r.type); });
+  renderJourneyTabs();
 
   const byTypeYear = {};
   const byTypeYearCohort = {}; // type -> year -> {cohortName: count}; "" = cohort not recorded
+  const dotJourneys = {};      // "type|year|cohort" -> {journey: count}
   const types = [];
   const yearSet = new Set();
   rtRoster().forEach(r=>{
@@ -2611,7 +2703,16 @@ function renderRosterTrend(){
     const cy = byTypeYearCohort[r.type][r.batch] || (byTypeYearCohort[r.type][r.batch] = {});
     const ck = r.cohort || "";
     cy[ck] = (cy[ck] || 0) + 1;
+    // which journey each cohort dot belongs to (most common journey among its people)
+    const jk = r.type + "|" + r.batch + "|" + ck;
+    const jc = dotJourneys[jk] || (dotJourneys[jk] = {});
+    jc[r.journey || JOURNEY_UNKNOWN] = (jc[r.journey || JOURNEY_UNKNOWN] || 0) + 1;
   });
+  types.sort((a,b)=> TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+  const dotJourney = (type, year, cohort)=>{
+    const jc = dotJourneys[type + "|" + year + "|" + cohort] || {};
+    return Object.entries(jc).sort((a,b)=> b[1] - a[1])[0]?.[0] || JOURNEY_UNKNOWN;
+  };
   // biggest single cohort, so dot sizes are comparable across the whole graph
   const maxCohortSize = Math.max(1, ...types.flatMap(t =>
     Object.values(byTypeYearCohort[t]).flatMap(cy => Object.values(cy))));
@@ -2626,7 +2727,7 @@ function renderRosterTrend(){
   RT.byTypeYear = byTypeYear;
   RT.years = rosterYears;
   RT.colors = {};
-  types.forEach(t=> RT.colors[t] = ROSTER_PALETTE[allTypes.indexOf(t) % ROSTER_PALETTE.length]);
+  types.forEach(t=> RT.colors[t] = (TYPE_STYLE[t] || TYPE_STYLE["Type not recorded"]).color);
 
   const rMaxVal = Math.max(1, ...types.flatMap(t => Object.values(byTypeYear[t])));
   const rYMax = Math.ceil((rMaxVal + 2) / 10) * 10;
@@ -2765,8 +2866,24 @@ function renderRosterTrend(){
       path.setAttribute("class","thread rt-thread");
       path.setAttribute("d", d);
       path.setAttribute("stroke", color);
+      const st = TYPE_STYLE[type] || TYPE_STYLE["Type not recorded"];
+      if(st.dash) path.setAttribute("stroke-dasharray", st.dash);
+      path.style.strokeWidth = "2px";
       path.dataset.type = type;
       svg.appendChild(path);
+      // type name at the end of its line
+      const lastYr = rosterYears.filter(y => clusters[type][y]).pop();
+      if(lastYr){
+        const end = clusters[type][lastYr];
+        const tl = document.createElementNS(svgNS, "text");
+        tl.setAttribute("class", "rt-label rt-type-end");
+        tl.setAttribute("x", Math.min(end.x + end.halfW + 6, VB_W - 4));
+        tl.setAttribute("y", end.y + 3.5);
+        tl.setAttribute("text-anchor", end.x + end.halfW + 80 > VB_W ? "end" : "start");
+        tl.dataset.type = type;
+        tl.textContent = type;
+        labelLayer.appendChild(tl);
+      }
     }
 
     Object.values(clusters[type]).forEach(cl=>{
@@ -2779,8 +2896,10 @@ function renderRosterTrend(){
         c.setAttribute("class","node rt-node" + (cohortName ? "" : " rt-node-nocohort"));
         c.setAttribute("cx", cx); c.setAttribute("cy", cl.y);
         c.style.r = r + "px"; // inline so the generic hover-grow rule doesn't shrink big dots
-        c.setAttribute("fill", cohortName ? color : "#F7F3E4");
-        c.setAttribute("stroke", cohortName ? "#F7F3E4" : color);
+        const jName = dotJourney(type, cl.year, cohortName);
+        const jColor = journeyColor(jName);
+        c.setAttribute("fill", cohortName ? jColor : "#F7F3E4");
+        c.setAttribute("stroke", cohortName ? "#FFFDF6" : jColor);
         c.setAttribute("stroke-width", cohortName ? "1.3" : "1.8");
         c.dataset.type = type;
         c.dataset.year = cl.year;
@@ -2788,7 +2907,7 @@ function renderRosterTrend(){
         const info = cohortName ? COHORTS[cohortName] : null;
         const tip = document.createElementNS(svgNS,"title");
         tip.textContent = (cohortName ? `Cohort: ${cohortName}` : "Cohort not recorded") +
-          ` · ${type} · ${cl.year} · ${n} Changeloomer${n === 1 ? "" : "s"}` +
+          ` · Journey: ${jName} · ${type} · ${cl.year} · ${n} Changeloomer${n === 1 ? "" : "s"}` +
           (info && info.funder ? ` · Funder: ${info.funder}` : "") + " — click for names";
         c.appendChild(tip);
         c.addEventListener("click", ()=> openRosterPointModal(type, cl.year, n, cohortName));
@@ -2812,7 +2931,8 @@ function renderRosterTrend(){
       const chip = document.createElement("div");
       chip.className = "legend-chip rt-chip";
       chip.dataset.type = type;
-      chip.innerHTML = `<span class="legend-dot" style="background:${color}"></span>${rtEsc(type)}`;
+      const st = TYPE_STYLE[type] || TYPE_STYLE["Type not recorded"];
+      chip.innerHTML = `<svg class="rt-line-swatch" width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="${st.color}" stroke-width="2.2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/></svg>${rtEsc(type)}`;
       chip.addEventListener("click", ()=> rtToggleType(type));
       legendEl.appendChild(chip);
     }
@@ -2826,10 +2946,10 @@ function renderRosterTrend(){
     reset.id = "rtLegendReset";
     reset.textContent = "↺ show all";
     reset.addEventListener("click", ()=>{
-      if(rtTheme){ rtTheme = null; renderRosterTrend(); return; }
+      if(rtTheme || rtJourney){ rtTheme = null; rtJourney = null; renderRosterTrend(); return; }
       rtToggleType(null, true); rtToggleFunder(null, true);
     });
-    if(rtTheme) reset.classList.add("show");
+    if(rtTheme || rtJourney) reset.classList.add("show");
     legendEl.appendChild(reset);
   }
 
@@ -2861,6 +2981,36 @@ function renderThemeTabs(){
     chip.textContent = th === null ? "All themes" : `${th} · ${counts[th]}`;
     chip.addEventListener("click", ()=>{
       rtTheme = (th === null || rtTheme === th) ? null : th;
+      renderRosterTrend();
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+// journey tabs: the colour key for the dots, and a filter
+function renderJourneyTabs(){
+  const wrap = document.getElementById("rosterJourneyTabs");
+  if(!wrap) return;
+  const counts = {};
+  ROSTER.forEach(r=>{ if(r.batch && r.type && (!rtTheme || r.theme === rtTheme)) counts[r.journey] = (counts[r.journey] || 0) + 1; });
+  const names = JOURNEYS.map(j => j.name).filter(n => counts[n])
+    .concat(Object.keys(counts).filter(n => n !== JOURNEY_UNKNOWN && !JOURNEYS.some(j => j.name === n)))
+    .concat(counts[JOURNEY_UNKNOWN] ? [JOURNEY_UNKNOWN] : []);
+  wrap.innerHTML = "";
+  wrap.style.display = names.length ? "" : "none";
+  if(!names.length) return;
+  const label = document.createElement("span");
+  label.className = "rt-theme-label";
+  label.textContent = "Journey";
+  wrap.appendChild(label);
+  [null, ...names].forEach(j=>{
+    const chip = document.createElement("div");
+    chip.className = "legend-chip rt-theme-chip" + (rtJourney === j ? " active" : "");
+    chip.title = j || "All journeys";
+    chip.innerHTML = j === null ? "All journeys"
+      : `<span class="legend-dot" style="background:${journeyColor(j)}"></span>${rtEsc(shortJourney(j))} · ${counts[j]}`;
+    chip.addEventListener("click", ()=>{
+      rtJourney = (j === null || rtJourney === j) ? null : j;
       renderRosterTrend();
     });
     wrap.appendChild(chip);
@@ -3023,6 +3173,9 @@ function rtShowTypeDetail(type){
     <div class="d-row"><span>Changeloomers</span><span>${total}</span></div>
     <div class="d-row"><span>Years</span><span>${yrs.length ? rtEsc(yrs[0]) + (yrs.length > 1 ? " – " + rtEsc(yrs[yrs.length-1]) : "") : "—"}</span></div>
     ${funders.length ? `<div class="d-row"><span>Funders</span><span style="text-align:right;">${funders.map(rtEsc).join(", ")}</span></div>` : ""}
+    ${(()=>{ const jc = {}; rtRoster().forEach(r => { if(r.type === type && r.batch) jc[r.journey] = (jc[r.journey] || 0) + 1; });
+      const list = Object.entries(jc).sort((a,b)=> b[1] - a[1]);
+      return list.length ? `<div class="d-sub">Journeys in this type</div>` + list.map(([j, n]) => `<div class="d-row"><span><span class="legend-dot" style="background:${journeyColor(j)};display:inline-block;margin-right:6px;"></span>${rtEsc(shortJourney(j))}</span><span>${n}</span></div>`).join("") : ""; })()}
     <div class="d-sub">By year · click a year for names</div>
     ${rtYearRows(type)}
   `;
@@ -3043,6 +3196,8 @@ function rtShowFunderDetail(f){
     <div class="d-eyebrow">Partner / Funder <span class="d-clear" id="rtClear">✕ clear filter</span></div>
     <h4>${rtEsc(f.name)}</h4>
     <div class="d-row"><span>Changeloomers supported</span><span>${f.count}</span></div>
+    ${(()=>{ const js = Array.from(new Set(Array.from(f.rows).map(r => r.journey).filter(j => j && j !== JOURNEY_UNKNOWN)));
+      return js.length ? `<div class="d-row"><span>Journeys</span><span style="text-align:right;">${js.map(j => `<span class="legend-dot" style="background:${journeyColor(j)};display:inline-block;margin:0 4px 0 8px;"></span>${rtEsc(shortJourney(j))}`).join("")}</span></div>` : ""; })()}
     ${Array.from(f.cohorts).filter(Boolean).length ? `<div class="d-row"><span>Cohorts</span><span style="text-align:right;">${Array.from(f.cohorts).filter(Boolean).sort().map(rtEsc).join(", ")}</span></div>` : ""}
     <div class="d-sub">Years · click for names</div>
     ${rows}
