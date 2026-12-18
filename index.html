@@ -1186,9 +1186,9 @@
       <h2>Changeloomers through the years</h2>
       <div class="stat-strip" id="rosterStatStrip" style="margin-top:0; margin-bottom:26px; grid-template-columns:repeat(3,1fr);"></div>
       <div class="chart-shell">
-        <div class="legend-row rt-theme-row" id="rosterThemeTabs"></div>
         <div class="legend-row rt-theme-row" id="rosterJourneyTabs"></div>
-        <div class="legend-row" id="rosterTrendLegend"></div>
+        <div class="legend-row rt-theme-row" id="rosterTrendLegend"></div>
+        <div class="legend-row rt-theme-row" id="rosterThemeTabs"></div>
         <div class="chart-scroll">
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
@@ -2063,8 +2063,8 @@ async function loadCollaborators(){
   }
   if(journeys){
     const get = (r, key)=>{ const k = Object.keys(r).find(x => x.trim().toLowerCase().startsWith(key)); return k ? String(r[k]||"").trim() : ""; };
-    const list = journeys.map(r => ({ name: get(r, "name of journey"), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
-    if(list.length){ JOURNEYS = list; if(ROSTER.length) assignJourneysAndTypes(); }
+    const list = journeys.map(r => ({ name: get(r, "name of journey"), desc: get(r, "description"), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
+    if(list.length){ JOURNEYS = list; if(ROSTER.length) assignJourneysAndTypes(); renderNomCards(); }
   }
   if(ROSTER.length){ renderPartnerLogos(); renderRosterTrend(); }
   return !!collab;
@@ -2378,39 +2378,43 @@ function cohortYearsForNom(nomName){
   return Array.from(years).sort();
 }
 
+// Nomenclature cards: one per journey in the sheet's "Journey" tab — name, description, type and
+// CL theme from that tab; years and numbers from the Changeloomers on that journey.
 function renderNomCards(){
   const nomGrid = document.getElementById("nomGrid");
+  if(!nomGrid) return;
   nomGrid.innerHTML = "";
-  NOMS.forEach(h=>{
-    const yrs = Object.keys(h.data);
-    let range;
-    if(yrs.length){
-      range = `${yrs[0]} \u2013 ${yrs[yrs.length-1]}`;
-    } else {
-      const cohortYrs = cohortYearsForNom(h.name);
-      range = cohortYrs.length ? `${cohortYrs[0]} \u2013 ${cohortYrs[cohortYrs.length-1]}` : "cohort years pending";
+  JOURNEYS.forEach(j=>{
+    const people = ROSTER.filter(r => r.journey === j.name && r.batch);
+    let yrs = Array.from(new Set(people.map(r => String(r.batch).trim().slice(0,4)).filter(y => /^\d{4}$/.test(y)))).sort();
+    if(!yrs.length){
+      yrs = Array.from(new Set(Object.values(COHORTS).filter(c => canonicalJourney(c.journey) === j.name)
+        .map(c => String(c.year).slice(0,4)).filter(y => /^\d{4}$/.test(y)))).sort();
     }
+    const range = yrs.length ? (yrs[0] === yrs[yrs.length-1] ? yrs[0] : `${yrs[0]} \u2013 ${yrs[yrs.length-1]}`) : "years · to be added";
+    const facts = [j.types && `Type: ${j.types}`, j.theme && `CL Theme: ${j.theme}`, people.length && `${people.length} Changeloomers`].filter(Boolean);
     const card = document.createElement("div");
     card.className = "nom-card";
     card.innerHTML = `
-      <div class="nom-top"><span class="noma-dot" style="background:${h.color}"></span><h4>${h.name}</h4></div>
+      <div class="nom-top"><span class="noma-dot" style="background:${journeyColor(j.name)}"></span><h4>${rtEsc(j.name)}</h4></div>
       <div class="years">${range}</div>
-      <p>${h.desc}</p>
+      ${facts.length ? `<div class="years" style="margin-top:2px;">${facts.map(rtEsc).join(" · ")}</div>` : ""}
+      ${j.desc ? `<p>${rtEsc(j.desc)}</p>` : `<p style="opacity:0.6;">Description · to be added in the Journey tab</p>`}
     `;
-    card.addEventListener("click", ()=> openNomModal(h));
+    card.addEventListener("click", ()=> openNomModal(j, people));
     nomGrid.appendChild(card);
   });
 }
 
-function openNomModal(h){
-  const yrs = Object.entries(h.data);
-  const rows = yrs.length
-    ? yrs.map(([y,v])=>`<div class="modal-row"><span>${y}</span><span>${v}</span></div>`).join("")
-    : `<div class="pending-pill">Cohort figures \u00b7 to be added</div>`;
+function openNomModal(j, people){
+  const byCohort = {};
+  people.forEach(r => { const k = r.cohort || "Cohort not recorded"; byCohort[k] = (byCohort[k] || 0) + 1; });
+  const rows = Object.entries(byCohort).sort((a,b)=> a[0].localeCompare(b[0]))
+    .map(([c, n]) => `<div class="modal-row"><span>${rtEsc(c)}</span><span>${n}</span></div>`).join("");
   openModal({
-    eyebrow:"Nomenclature",
-    title:h.name + (h.sub ? " \u00b7 " + h.sub : ""),
-    body:`<p style="margin:0 0 12px;">${h.desc}</p>${rows}`
+    eyebrow: "Journey",
+    title: j.name,
+    body: `${j.desc ? `<p style="margin:0 0 12px;">${rtEsc(j.desc)}</p>` : ""}${rows || `<div class="pending-pill">No Changeloomers linked to this journey yet</div>`}`
   });
 }
 
@@ -2973,7 +2977,7 @@ function renderThemeTabs(){
   if(!themes.length) return;
   const label = document.createElement("span");
   label.className = "rt-theme-label";
-  label.textContent = "Theme";
+  label.textContent = "CL Theme";
   wrap.appendChild(label);
   [null, ...themes].forEach(th=>{
     const chip = document.createElement("div");
