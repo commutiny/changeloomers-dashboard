@@ -780,7 +780,16 @@
   }
 
   /* partners & funders logo wall (same look as the Climate Action page) */
-  #partners .lgroup{margin-top:22px;}
+  #partners .lgroup{margin-top:26px;}
+  #partners .lg-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  #partners .lg.no-perm .lb{background:#ECEAE4;}
+  #partners .lg.no-perm img{filter:grayscale(1); opacity:0.45;}
+  #partners .lg.no-perm .tx{color:#9A938A;}
+  .bubble.funder-bubble.prev{background:#D8CFB8 !important; color:#5E564C;}
+  .rt-fkey{margin-left:14px; text-transform:none; letter-spacing:0;}
+  .rt-fkey i{display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 4px 0 10px; vertical-align:-1px;}
+  .rt-fkey i.cur{background:var(--gold);}
+  .rt-fkey i.prev{background:#D8CFB8;}
   #partners .lgroup h3{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; margin:0;}
   #partners .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:12px;}
   #partners .lg{display:flex; flex-direction:column; gap:6px;}
@@ -1184,7 +1193,8 @@
         <div class="bubble-cluster">
           <div class="bubble-col">
             <div class="bubble-block" id="rosterFunderBlock">
-              <div class="bubble-label">Funders · click to highlight their years + see the story</div>
+              <div class="bubble-label">Funders · click to highlight their years + see the story
+                <span class="rt-fkey"><i class="cur"></i>Current <i class="prev"></i>Previous</span></div>
               <div class="bubble-row" id="rosterFunderBubbles"></div>
             </div>
           </div>
@@ -1248,10 +1258,10 @@
     </section>
 
     <section id="partners">
-      <h2>Partners &amp; funders</h2>
-      <p class="section-sub">The organisations that have built, hosted and funded Changelooms over the years.</p>
-      <div class="lgroup"><h3>Partners</h3><div class="lgrid" id="partnerLogos"></div></div>
-      <div class="lgroup"><h3>Funders &amp; donors</h3><div class="lgrid" id="funderLogos"></div></div>
+      <h2>Collaborators</h2>
+      <div class="lgroup" data-group="Hubs"><div class="lg-head"><h3>Hubs</h3><div class="mt-tabs lg-toggle"></div></div><div class="lgrid"></div></div>
+      <div class="lgroup" data-group="Partners"><div class="lg-head"><h3>Partners</h3><div class="mt-tabs lg-toggle"></div></div><div class="lgrid"></div></div>
+      <div class="lgroup" data-group="Funders"><div class="lg-head"><h3>Funders &amp; donors</h3><div class="mt-tabs lg-toggle"></div></div><div class="lgrid"></div></div>
     </section>
 
     <section id="hygiene">
@@ -1366,24 +1376,49 @@ let FUNDERS = [
   {name:"RNP", years:["2025"]}
 ];
 
-// Year-based funders and donors (from the sheet's "Funders" tab — Pravah's records).
-// Replaced by the live tab when the Apps Script sends it as `funders`.
-let YEAR_FUNDERS = [
-  {name:"Ashoka India", years:["2005-06"]},
-  {name:"Global Fund for Children", years:["2005-06"]},
-  {name:"SRTT", years:["2007-08","2008-09"]},
-  {name:"IDS", years:["2008-09"]},
-  {name:"DKA", years:["2008-09"]},
-  {name:"UNFPA", years:["2010-11"]},
-  {name:"PACS", years:["2014-15"]},
-  {name:"Oracle", years:["2016-17","2017-18","2018-19","2019-20"]},
-  {name:"GKS", years:["2016-17"]},
-  {name:"Fossil", years:["2017-18"]},
-  {name:"C3-Unniti", years:["2017-18"]},
-  {name:"US Government", years:["2019-20"]}
-];
-// names left out of the graph's funder tabs (e.g. individual donors), even if the sheet lists them
+// Collaborators: hubs, partners and funders, from the sheet's "Collaborators" tab
+// (Name | Type | Engagement Status | Logo Drive link | Logo Github link | Permission to share Logo | Years).
+// The page reads that tab live from the Google Sheet (see loadCollaborators); this copy is only
+// the fallback shown if the sheet can't be reached.
+const SHEET_ID = "1P6Dve5DrIL-QoJPvM_o9bANXMVgEQdCjCzlVoyroe6s";
+let COLLABORATORS = [
+  ["Ashoka India","Funders","Previous","TBD","2005-06"],
+  ["Global Fund for Children","Funders","Previous","TBD","2005-06"],
+  ["SRTT","Funders","Previous","TBD","2007-08,2008-09"],
+  ["IDS","Funders","Previous","TBD","2008-09"],
+  ["DKA","Funders","Current","TBD","2008-09"],
+  ["UNFPA","Funders","Previous","TBD","2010-11"],
+  ["PACS","Funders","Previous","TBD","2014-15"],
+  ["Oracle","Funders","Previous","TBD","2016-17,2017-18,2018-19,2019-20"],
+  ["GKS","Funders","Previous","TBD","2016-17"],
+  ["Fossil","Funders","Previous","TBD","2017-18"],
+  ["C3-Unniti","Funders","Previous","TBD","2017-18"],
+  ["US Government","Funders","Previous","No","2019-20"],
+  ["Rainmatter Foundation","Funders","Current","TBD",""],
+  ["Individual Donors","Funders","Previous","TBD","2019-20"],
+  ["Wild Tales Foundation","Partners","Current","Yes",""],
+  ["Yeh Ek Soch Foundation","Hubs","Current","Yes",""],
+  ["Had Anhad","Hubs","Previous","TBD",""],
+  ["Ford Foundation","Funders","Current","No",""]
+].map(([name,type,status,permission,years]) => ({name,type,status,permission,years,logoDrive:"",logoGithub:""}));
+
+// left out of the graph's funder tabs (shown in the Collaborators section only)
 const RT_FUNDER_EXCLUDE = ["individual donors"];
+
+// turn one sheet row (header -> value) into a collaborator
+function collabFromRow(r){
+  const get = (...keys)=>{ for(const k of keys){ const hit = Object.keys(r).find(x => x.trim().toLowerCase() === k); if(hit && r[hit] != null && String(r[hit]).trim() !== "") return String(r[hit]).trim(); } return ""; };
+  const type = get("type");
+  return {
+    name: get("name"),
+    type: /hub/i.test(type) ? "Hubs" : /partner/i.test(type) ? "Partners" : /fund|donor/i.test(type) ? "Funders" : type,
+    status: /^prev/i.test(get("engagement status")) ? "Previous" : "Current",
+    permission: get("permission to share logo"),
+    years: get("years"),
+    logoDrive: get("logo drive link"),
+    logoGithub: get("logo github link")
+  };
+}
 
 let MILESTONES = [
   {year:"2012", label:"CL + LLJ merge into CL-LLJ"},
@@ -1827,12 +1862,11 @@ function applySheetData(data){
     });
   }
 
-  // "Funders" tab: Name + Years (e.g. "2007-08,2008-09") — funders tied to years, not cohorts
-  if(data.funders && data.funders.length){
-    const list = data.funders
-      .map(r => ({ name: String(r["Name"]||"").trim(), years: String(r["Years"]||"").split(",").map(y => y.trim()).filter(Boolean) }))
-      .filter(f => f.name && f.years.length);
-    if(list.length) YEAR_FUNDERS = list;
+  // "Collaborators" tab, if the Apps Script sends it (the page also reads it directly — see loadCollaborators)
+  const collabRows = data.collaborators || data.Collaborators;
+  if(collabRows && collabRows.length){
+    const list = collabRows.map(collabFromRow).filter(c => c.name);
+    if(list.length) COLLABORATORS = list;
   }
 
   // roster cohort names are written a little differently from the Cohort tab
@@ -1911,6 +1945,33 @@ function loadFromSheets(){
 }
 
 
+
+// Reads the "Collaborators" tab straight from the Google Sheet (it is shared "anyone with the link
+// can view"), so edits in the sheet show up here without touching the code.
+function loadCollaborators(){
+  return new Promise(resolve=>{
+    const cb = "__collabCB_" + Date.now();
+    const script = document.createElement("script");
+    let done = false;
+    const finish = ok => { if(done) return; done = true; clearTimeout(t); delete window[cb]; script.remove(); resolve(ok); };
+    const t = setTimeout(()=> finish(false), 20000);
+    window[cb] = resp=>{
+      try{
+        const tbl = resp && resp.table;
+        if(!tbl) return finish(false);
+        let labels = tbl.cols.map(c => (c.label || "").trim());
+        let rows = tbl.rows.map(r => (r.c || []).map(c => c && c.v != null ? (c.f != null && typeof c.v === "number" ? c.f : c.v) : ""));
+        if(!labels.some(Boolean) && rows.length){ labels = rows.shift().map(String); } // header row not detected
+        const list = rows.map(cells => { const o = {}; labels.forEach((l,i)=> o[l] = cells[i]); return collabFromRow(o); }).filter(c => c.name);
+        if(list.length){ COLLABORATORS = list; renderPartnerLogos(); if(ROSTER.length) renderRosterTrend(); }
+        finish(true);
+      }catch(err){ console.warn("Collaborators tab couldn't be read:", err); finish(false); }
+    };
+    script.onerror = ()=> finish(false);
+    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent("Collaborators")}&_cb=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
 
 /* ============ INLINE LEGEND ============ */
 
@@ -2110,73 +2171,65 @@ function openFunderModal(f){
   });
 }
 
-/* ============ PARTNERS & FUNDERS (logo wall) ============ */
+/* ============ COLLABORATORS (hubs, partners, funders — logo wall) ============ */
 
-// Core partners, in display order. logo = file in images/logos/ (leave "" to show the name as text).
-const PARTNERS = [
-  {name:"Pravah", logo:"pravah", role:"Conceptualised Changelooms in 2005"},
-  {name:"ComMutiny – The Youth Collective", logo:"commutiny", role:"Long-standing partner in building and scaling Changelooms"},
-  {name:"vartaLeap", logo:"vartaleap", role:"Cross-sectoral coalition of youth engaging organisations"},
-  {name:"Jhini Learning", logo:"jhini", role:"Programme implementation"},
-  {name:"Dhriiti – The Courage Within", logo:"dhriiti", role:"Entrepreneurship and enterprise building"},
-  {name:"Bindi International", logo:"bindi", role:"Renewables"},
-  {name:"Wild Tales", logo:"wildtales", role:"Ecological restoration"},
-  {name:"ERA India", logo:"era", role:"Rewilding and restoration"},
-  {name:"Vyaktitva", logo:"vyaktitva", role:"Organisation development"},
-  {name:"GVNML", logo:"gvnml", role:"Community-led climate action"},
-  {name:"Swacardz", logo:"swacardz", role:"Gaming pedagogies"}
-];
-// display names for hubs / funders whose sheet spelling should read differently on the page
+// display names for organisations whose spelling elsewhere in the sheet should read differently
 const ORG_NAME_FIX = { "yes foundation": "Yeh Ek Soch Foundation" };
 const fixOrgName = n => ORG_NAME_FIX[String(n||"").trim().toLowerCase()] || n;
-// funder logos, when we have them: lowercase funder name -> file in images/logos/
-const FUNDER_LOGOS = {};
+// logos already in this repo (images/logos/), used when the sheet has no logo link yet
+const LOCAL_LOGOS = { pravah:"pravah", commutiny:"commutiny", thecommutiny:"commutiny", vartaleap:"vartaleap", jhinilearning:"jhini", jhini:"jhini",
+  dhriiti:"dhriiti", dhriitithecouragewithin:"dhriiti", bindiinternational:"bindi", bindi:"bindi", wildtales:"wildtales", wildtalesfoundation:"wildtales",
+  eraindia:"era", era:"era", vyaktitva:"vyaktitva", gvnml:"gvnml", swacardz:"swacardz" };
+const COLLAB_VIEW = { Hubs:"Current", Partners:"Current", Funders:"Current" };
+
+// a Drive "share" link can't be shown as an image directly; use Drive's thumbnail address instead
+function logoSrc(c){
+  if(c.logoGithub){
+    const m = c.logoGithub.match(/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
+    return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}` : c.logoGithub;
+  }
+  if(c.logoDrive){
+    const m = c.logoDrive.match(/\/d\/([A-Za-z0-9_-]{10,})/) || c.logoDrive.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
+    return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : c.logoDrive;
+  }
+  const local = LOCAL_LOGOS[String(c.name).toLowerCase().replace(/[^a-z]+/g, "")];
+  return local ? `images/logos/${local}.png` : "";
+}
+
+// "2007-08,2008-09" -> "2007–2008"; "2008-09, 2023-24, 2024-25" -> "2008, 2023–2024"
+function yearRuns(text){
+  const starts = Array.from(new Set(String(text||"").split(",").map(y => parseInt(y.trim().slice(0,4), 10)).filter(n => !isNaN(n)))).sort((a,b)=> a - b);
+  const runs = [];
+  starts.forEach(y => { const last = runs[runs.length-1]; if(last && y === last[1] + 1) last[1] = y; else runs.push([y, y]); });
+  return runs.map(([a,b]) => a === b ? String(a) : a + "–" + b).join(", ");
+}
 
 function renderPartnerLogos(){
-  const pWrap = document.getElementById("partnerLogos");
-  const fWrap = document.getElementById("funderLogos");
-  const tile = (name, logo, role)=> `<div class="lg"><div class="lb">${logo
-      ? `<img src="images/logos/${logo}.png" alt="${rtEsc(name)}" loading="lazy">`
-      : `<span class="tx">${rtEsc(name)}</span>`}</div>${role ? `<span>${rtEsc(role)}</span>` : ""}</div>`;
-  const norm = s => String(s||"").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  document.querySelectorAll("#partners .lgroup").forEach(groupEl=>{
+    const group = groupEl.dataset.group;
+    const all = COLLABORATORS.filter(c => c.type === group);
+    const counts = { Current: all.filter(c => c.status === "Current").length, Previous: all.filter(c => c.status === "Previous").length };
+    if(!counts[COLLAB_VIEW[group]] && counts.Current + counts.Previous) COLLAB_VIEW[group] = counts.Current ? "Current" : "Previous";
+    groupEl.style.display = all.length ? "" : "none";
 
-  if(pWrap){
-    // hubs from the Cohort tab are added after the core partners
-    const hubs = {};
-    Object.entries(COHORTS).forEach(([cohort, info])=>{
-      if(!info.hub) return;
-      (hubs[info.hub] = hubs[info.hub] || []).push(cohort);
-    });
-    const known = new Set(PARTNERS.map(p => norm(p.name)).concat(PARTNERS.map(p => norm(p.name.split(" – ")[0]))));
-    const hubTiles = Object.entries(hubs)
-      .filter(([hub]) => !known.has(norm(hub)))
-      .map(([hub, cohorts]) => tile(fixOrgName(hub), "", "Hub · " + cohorts.sort().join(", ")));
-    pWrap.innerHTML = PARTNERS.map(p => tile(p.name, p.logo, p.role)).join("") + hubTiles.join("");
-  }
+    const toggle = groupEl.querySelector(".lg-toggle");
+    toggle.innerHTML = ["Current","Previous"].map(s =>
+      `<button type="button" class="mt-tab${COLLAB_VIEW[group] === s ? " active" : ""}" data-status="${s}">${s} · ${counts[s]}</button>`).join("");
+    toggle.querySelectorAll("button").forEach(btn => btn.addEventListener("click", ()=>{ COLLAB_VIEW[group] = btn.dataset.status; renderPartnerLogos(); }));
 
-  if(fWrap){
-    // every funder: Cohort tab "Funder" column + the Funders tab (year-based), earliest first
-    const map = {};
-    Object.values(COHORTS).forEach(info=>{
-      if(!info.funder || !info.year) return;
-      info.funder.split(",").map(f => f.trim()).filter(Boolean).forEach(name=>{
-        (map[name] = map[name] || new Set()).add(info.year);
-      });
-    });
-    YEAR_FUNDERS.forEach(f=> f.years.forEach(y => (map[f.name] = map[f.name] || new Set()).add(y)));
-    const list = Object.entries(map)
-      .filter(([name]) => !RT_FUNDER_EXCLUDE.includes(name.trim().toLowerCase()))
-      .map(([name, ys]) => ({ name, years: Array.from(ys).sort() }))
-      .sort((a,b)=> a.years[0].localeCompare(b.years[0]) || a.name.localeCompare(b.name));
-    // years as runs: "2008, 2023–2026" rather than one misleading "2008–2026"
-    const span = ys => {
-      const starts = Array.from(new Set(ys.map(y => parseInt(String(y).slice(0,4), 10)).filter(n => !isNaN(n)))).sort((a,b)=> a - b);
-      const runs = [];
-      starts.forEach(y => { const last = runs[runs.length-1]; if(last && y === last[1] + 1) last[1] = y; else runs.push([y, y]); });
-      return runs.map(([a,b]) => a === b ? String(a) : a + "–" + b).join(", ");
-    };
-    fWrap.innerHTML = list.map(f => tile(f.name, FUNDER_LOGOS[f.name.toLowerCase()] || "", span(f.years))).join("");
-  }
+    const shown = all.filter(c => c.status === COLLAB_VIEW[group]);
+    groupEl.querySelector(".lgrid").innerHTML = shown.length ? shown.map(c=>{
+      const src = logoSrc(c);
+      const noPermission = /^no\b/i.test(String(c.permission).trim());
+      const yrs = yearRuns(c.years);
+      return `<div class="lg${noPermission ? " no-perm" : ""}" title="${rtEsc(c.name)}${noPermission ? " — logo not cleared for sharing" : ""}">
+        <div class="lb">${src
+          ? `<img src="${rtEsc(src)}" alt="${rtEsc(c.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tx',textContent:this.alt}))">`
+          : `<span class="tx">${rtEsc(c.name)}</span>`}</div>
+        ${yrs ? `<span>${rtEsc(yrs)}</span>` : ""}
+      </div>`;
+    }).join("") : `<div class="pending-pill">None listed yet.</div>`;
+  });
 }
 
 /* ============ DATA HYGIENE (live fill-rate per column) ============ */
@@ -2477,43 +2530,38 @@ function rtNomForType(type){
 }
 
 // funders come from the Cohorts tab, joined to each Changeloomer via their cohort
+// same organisation, different spelling ("Yes Foundation" in the Cohort tab = "Yeh Ek Soch Foundation")
+const orgKey = s => String(fixOrgName(s)||"").toLowerCase().replace(/foundation|trust|the\b/g, "").replace(/[^a-z0-9]+/g, "");
+
+// Graph funders = the "Funders" rows of the Collaborators tab. Each one is linked to Changeloomers
+// through the Cohort tab (its "Funder" column) and through the years written in the Collaborators tab.
 function rtBuildFunders(){
-  const map = {};
-  const add = (name, r)=>{
-    if(!map[name]) map[name] = { name, keys:new Set(), pairCounts:{}, years:new Set(), types:new Set(), cohorts:new Set(), rows:new Set(), count:0 };
-    const f = map[name];
-    if(f.rows.has(r)) return;
-    f.rows.add(r);
-    const key = r.type + "|" + r.batch;
-    f.keys.add(key);
-    f.pairCounts[key] = (f.pairCounts[key] || 0) + 1;
-    f.years.add(r.batch);
-    f.types.add(r.type);
-    f.cohorts.add(r.cohort || "");
-    f.count++;
-  };
   const rows = rtRoster().filter(r => r.batch && r.type);
-
-  // 1) cohort funders: Cohort tab "Funder" column, joined to each Changeloomer via their cohort
-  rows.forEach(r=>{
-    const info = r.cohort ? COHORTS[r.cohort] : null;
-    if(!info || !info.funder) return;
-    info.funder.split(",").map(f=> f.trim()).filter(Boolean).forEach(name => add(name, r));
-  });
-
-  // 2) year funders: "Funders" tab — everyone in a batch year the funder supported
-  YEAR_FUNDERS.forEach(yf=>{
-    const starts = new Set(yf.years.map(y => String(y).trim().slice(0,4)));
-    rows.forEach(r=>{ if(starts.has(String(r.batch).trim().slice(0,4))) add(yf.name, r); });
-    // keep every funder on the list (unfiltered view) even if no Changeloomer is recorded for those years yet
-    if(!rtTheme && !map[yf.name]){
-      map[yf.name] = { name: yf.name, keys:new Set(), pairCounts:{}, years:new Set(yf.years), types:new Set(), cohorts:new Set(), rows:new Set(), count:0 };
-    }
-  });
-
-  return Object.values(map)
-    .filter(f => !RT_FUNDER_EXCLUDE.includes(f.name.trim().toLowerCase()))
-    .sort((a,b)=> b.count - a.count || a.name.localeCompare(b.name));
+  const funders = COLLABORATORS.filter(c => c.type === "Funders" && !RT_FUNDER_EXCLUDE.includes(c.name.trim().toLowerCase()));
+  const list = funders.map(c=>{
+    const f = { name: c.name, status: c.status, keys:new Set(), pairCounts:{}, years:new Set(), types:new Set(), cohorts:new Set(), rows:new Set(), count:0 };
+    const add = r=>{
+      if(f.rows.has(r)) return;
+      f.rows.add(r);
+      const key = r.type + "|" + r.batch;
+      f.keys.add(key);
+      f.pairCounts[key] = (f.pairCounts[key] || 0) + 1;
+      f.years.add(r.batch); f.types.add(r.type); f.cohorts.add(r.cohort || "");
+      f.count++;
+    };
+    const k = orgKey(c.name);
+    // cohorts this funder supported (Cohort tab)
+    const cohortNames = new Set(Object.entries(COHORTS)
+      .filter(([, info]) => String(info.funder||"").split(",").some(x => orgKey(x) === k))
+      .map(([name]) => name));
+    rows.forEach(r=>{ if(r.cohort && cohortNames.has(r.cohort)) add(r); });
+    // batch years written against it (Collaborators tab)
+    const starts = new Set(String(c.years||"").split(",").map(y => y.trim().slice(0,4)).filter(Boolean));
+    rows.forEach(r=>{ if(starts.has(String(r.batch).trim().slice(0,4))) add(r); });
+    return f;
+  }).filter(f => f.count || !rtTheme);
+  // current funders first, then previous; bigger first within each
+  return list.sort((a,b)=> (a.status === b.status ? 0 : a.status === "Current" ? -1 : 1) || b.count - a.count || a.name.localeCompare(b.name));
 }
 
 function renderRosterTrend(){
@@ -2867,13 +2915,13 @@ function renderRosterBubbles(){
     RT.funders.forEach(f=>{
       const size = Math.round(46 + Math.sqrt(f.count / maxCount) * 30); // 46–76px, so names stay readable
       const b = document.createElement("div");
-      b.className = "bubble funder-bubble rt-funder-bubble";
+      b.className = "bubble funder-bubble rt-funder-bubble" + (f.status === "Previous" ? " prev" : "");
       b.dataset.funder = f.name;
       b.style.width = size + "px";
       b.style.height = size + "px";
       b.style.fontSize = Math.max(7.5, Math.round(size / 8)) + "px";
       b.textContent = f.name;
-      b.title = `${f.name} — ${Array.from(f.years).sort().join(", ")}`;
+      b.title = `${f.name} · ${f.status} funder — ${f.count} Changeloomers${f.years.size ? " · " + Array.from(f.years).sort().join(", ") : ""}`;
       b.addEventListener("click", ()=> rtToggleFunder(f.name));
       funderWrap.appendChild(b);
     });
@@ -3696,7 +3744,8 @@ async function boot(){
   document.body.prepend(banner);
   document.body.style.paddingTop = "38px";
 
-  const loadedFromSheets = await loadFromSheets();
+  // main data (Apps Script) and the Collaborators tab load side by side
+  const [loadedFromSheets] = await Promise.all([loadFromSheets(), loadCollaborators()]);
   render();
 
   const footerNote = document.querySelector("footer");
