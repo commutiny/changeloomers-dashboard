@@ -1838,14 +1838,19 @@ function applySheetData(data){
   if(data.cohorts){
     COHORTS = {};
     data.cohorts.forEach(r=>{
-      const name = String(r["Cohort Name"]||"").trim();
+      // read a column by its header, ignoring stray spaces in the header text
+      const col = (...names)=>{ for(const n of names){ const k = Object.keys(r).find(x => x.trim().toLowerCase() === n.toLowerCase()); if(k && String(r[k]).trim()) return String(r[k]).trim(); } return ""; };
+      const name = col("Cohort Name");
       if(!name) return;
       COHORTS[name] = {
-        year: String(r["Year"]||"").trim(),
-        funder: String(r["Funder"]||"").trim(),
-        type: String(r["Type"]||"").trim(),
-        hub: String(r["Hub"]||"").trim(),
-        driveLink: String(r["Drive Link"]||"").trim()
+        year: col("Year", "Start Year"),
+        // the Cohort tab's "Collaborators" column (earlier "Funder") lists funders and partners;
+        // the graph keeps only the names marked as Funders in the Collaborators tab
+        funder: col("Collaborators", "Funder"),
+        type: col("Type"),
+        hub: col("Hub"),
+        journey: col("Journey"),
+        driveLink: col("Drive Link", "Profile Links")
       };
     });
   }
