@@ -1898,12 +1898,12 @@ function applySheetData(data){
         batch: String(r["Changelooms Batch"]||"").trim(),
         location: String(r["Location / Address"]||"").trim(),
         state: String(r["State"]||"").trim(),
-        cohort: String(r["Cohort"] || r["Cohort Name/ Issue"] || r["Cohort Name"] || "").replace(/\s+/g," ").trim(),
+        cohort: String(r["Cohort Name"] || r["Cohort"] || r["Cohort Name/ Issue"] || "").replace(/\s+/g," ").trim(),
         mentor: String(r["Mentors"]||"").trim(),
         profileText: String(r["Profiles"]||"").trim(),
         filmLabel: String(r["Youtube Changelooms Film link"]||"").trim(),
         themeCol: String(r["Theme"]||"").replace(/\s+/g," ").trim(),
-        journeyCol: String(r["Journey"]||"").replace(/\s+/g," ").trim(),
+        journeyCol: String(r["Journey (Automated)"] || r["Journey"] || "").replace(/\s+/g," ").trim(),
         filmUrl: String(r["Youtube Changelooms Film link_URL"]||"").trim(),
         pictureLink: String(r["Drive Picture Link"]||"").trim(),
         photoUrl: String(r["Photo URL"]||"").trim(),
@@ -2066,7 +2066,7 @@ async function loadCollaborators(){
   }
   if(journeys){
     const get = (r, key)=>{ const k = Object.keys(r).find(x => x.trim().toLowerCase().startsWith(key)); return k ? String(r[k]||"").trim() : ""; };
-    const list = journeys.map(r => ({ name: get(r, "name of journey"), desc: get(r, "description"), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
+    const list = journeys.map(r => ({ name: get(r, "name of journey"), desc: get(r, "description").replace(/^tbd$/i, ""), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
     if(list.length){ JOURNEYS = list; if(ROSTER.length) assignJourneysAndTypes(); renderNomCards(); }
   }
   if(ROSTER.length){ renderPartnerLogos(); renderRosterTrend(); }
@@ -3449,8 +3449,12 @@ async function renderIndiaMap(){
 
         try{
           const box = path.getBBox();
-          const cx = box.x + box.width/2;
-          const cy = box.y + box.height/2;
+          // Andaman & Nicobar / Lakshadweep are only scattered islands: put the badge beside them
+          // (in the sea), name the territory under it, and let the badge itself be clicked
+          const island = /andaman|nicobar|lakshadweep/i.test(stateName);
+          const east = /andaman|nicobar/i.test(stateName);
+          const cx = island ? (east ? box.x - 20 : box.x + box.width + 20) : box.x + box.width/2;
+          const cy = island ? box.y + box.height * 0.3 : box.y + box.height/2;
           const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
           circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", 13);
           circle.setAttribute("fill", "#2B241F");
@@ -3468,6 +3472,23 @@ async function renderIndiaMap(){
           label.textContent = count;
           labelsGroup.appendChild(circle);
           labelsGroup.appendChild(label);
+          if(island){
+            circle.style.pointerEvents = "auto";
+            circle.style.cursor = "pointer";
+            circle.addEventListener("click", ()=> openStateModal(stateName, entries));
+            const ct = document.createElementNS("http://www.w3.org/2000/svg","title");
+            ct.textContent = `${stateName} — ${count}`;
+            circle.appendChild(ct);
+            const name = document.createElementNS("http://www.w3.org/2000/svg","text");
+            name.setAttribute("x", cx); name.setAttribute("y", cy + 27);
+            name.setAttribute("text-anchor", "middle");
+            name.setAttribute("font-family", "IBM Plex Mono, monospace");
+            name.setAttribute("font-size", "9.5");
+            name.setAttribute("fill", "#5E564C");
+            name.style.pointerEvents = "none";
+            name.textContent = east ? "A&N Islands" : "Lakshadweep";
+            labelsGroup.appendChild(name);
+          }
         }catch(e){ /* getBBox can fail on disconnected nodes — skip label if so */ }
       }
     });
