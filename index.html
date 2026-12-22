@@ -718,6 +718,32 @@
   .legend-chip.dim{opacity:0.5;}
   .rt-theme-row{align-items:center; margin-bottom:10px;}
   #rosterTrendLegend{align-items:center;}
+  /* graph filters */
+  .rt-frow{display:grid; grid-template-columns:86px 1fr; align-items:start; gap:10px; margin-bottom:8px;}
+  .rt-flabel{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); padding-top:9px;}
+  .rt-fchips{display:flex; flex-wrap:wrap; gap:6px;}
+  button.rt-fchip{font:inherit; font-size:13px; font-weight:600; padding:6px 11px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s, opacity .15s; color:var(--ink);}
+  button.rt-fchip .rt-fcount{font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:500; opacity:0.7;}
+  button.rt-fchip:hover:not([disabled]){border-color:var(--teal-deep);}
+  button.rt-fchip:focus-visible{outline:2px solid var(--teal-deep); outline-offset:2px;}
+  button.rt-fchip.active{background:var(--teal-deep); color:#FFFDF6; border-color:var(--teal-deep);}
+  button.rt-fchip.active .rt-fcount{opacity:0.85;}
+  button.rt-fchip.disabled{opacity:0.38; cursor:not-allowed;}
+  button.rt-fchip .legend-dot{margin:0;}
+  .rt-line-swatch{margin-right:0 !important;}
+  .rt-summary{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 4px 96px; font-size:13px; color:var(--ink-soft);}
+  .rt-summary b{color:var(--ink);}
+  .rt-pill{font:inherit; font-size:12px; border:1px solid var(--teal-deep); background:rgba(47,92,78,0.08); color:var(--teal-deep); border-radius:999px; padding:3px 10px; cursor:pointer;}
+  .rt-pill b{color:inherit; margin-left:4px;}
+  .rt-clearall{font:inherit; font-size:12px; border:0; background:none; color:var(--teal-deep); text-decoration:underline; cursor:pointer; padding:3px 4px;}
+  #rosterTrendSvg .rt-thread, #rosterTrendSvg .rt-node, #rosterTrendSvg .rt-label{animation:rtFade .35s ease both;}
+  @keyframes rtFade{from{opacity:0;} to{opacity:1;}}
+  @media (max-width: 700px){
+    .rt-frow{grid-template-columns:1fr; gap:4px;}
+    .rt-flabel{padding-top:0;}
+    .rt-summary{margin-left:0;}
+  }
   .rt-line-swatch{margin-right:6px; vertical-align:middle;}
   .rt-type-end{font-family:'IBM Plex Mono', monospace; font-size:10px; font-weight:600; fill:#514740;}
   .rt-theme-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-right:4px;}
@@ -1189,6 +1215,7 @@
         <div class="legend-row rt-theme-row" id="rosterTrendLegend"></div>
         <div class="legend-row rt-theme-row" id="rosterJourneyTabs"></div>
         <div class="legend-row rt-theme-row" id="rosterThemeTabs"></div>
+        <div class="rt-summary" id="rtFilterSummary" aria-live="polite"></div>
         <div class="chart-scroll">
           <svg id="rosterTrendSvg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
@@ -2620,7 +2647,15 @@ let rtTheme = null; // null = all themes; otherwise a value from the sheet's "Th
 const RT_THEME_ORDER = ["Theme Agnostic", "Climate", "Gender", "Wellbeing"];
 // the graph, funders and name lists all read from this, so a theme filter applies everywhere
 let rtJourney = null; // null = all journeys
-function rtRoster(){ return ROSTER.filter(r => (!rtTheme || r.theme === rtTheme) && (!rtJourney || r.journey === rtJourney)); }
+let rtType = null;    // null = all types
+let rtUrlRead = false;
+function rtMatches(r, skip){
+  return r.batch && r.type &&
+    (skip === "type"    || !rtType    || r.type === rtType) &&
+    (skip === "journey" || !rtJourney || r.journey === rtJourney) &&
+    (skip === "theme"   || !rtTheme   || r.theme === rtTheme);
+}
+function rtRoster(){ return ROSTER.filter(r => rtMatches(r)); }
 
 function rtEsc(s){
   return String(s == null ? "" : s)
@@ -2674,18 +2709,6 @@ function renderRosterTrend(){
   const legendEl = document.getElementById("rosterTrendLegend");
   if(!svg) return;
   svg.innerHTML = "";
-  if(legendEl){
-    legendEl.innerHTML = "";
-    const tl = document.createElement("span");
-    tl.className = "rt-theme-label";
-    tl.textContent = "Type";
-    legendEl.appendChild(tl);
-    const allChip = document.createElement("div");
-    allChip.className = "legend-chip rt-theme-chip rt-all-types" + (rtActiveType ? "" : " active");
-    allChip.textContent = "All types";
-    allChip.addEventListener("click", ()=> rtToggleType(null, true));
-    legendEl.appendChild(allChip);
-  }
   rtActiveType = null; rtActiveFunder = null;
 
   if(!ROSTER.length){
@@ -2693,9 +2716,7 @@ function renderRosterTrend(){
     return;
   }
 
-  renderThemeTabs();
-
-  renderJourneyTabs();
+  renderFilterBar();
 
   const byTypeYear = {};
   const byTypeYearCohort = {}; // type -> year -> {cohortName: count}; "" = cohort not recorded
@@ -2726,6 +2747,11 @@ function renderRosterTrend(){
 
   const rosterYears = Array.from(yearSet).sort((a,b)=> a.localeCompare(b));
   if(!rosterYears.length){
+    if(rtType || rtJourney || rtTheme){
+      // the filters leave nobody (e.g. an old shared link) — clear them rather than show an empty graph
+      rtTheme = null; rtJourney = null; rtType = null;
+      return renderRosterTrend();
+    }
     svg.outerHTML = `<div class="pending-pill">No batch years found in the data.</div>`;
     return;
   }
@@ -2933,116 +2959,150 @@ function renderRosterTrend(){
       lab.addEventListener("click", ()=> openRosterPointModal(type, cl.year, cl.v));
       labelLayer.appendChild(lab);
     });
-
-    if(legendEl){
-      const chip = document.createElement("div");
-      chip.className = "legend-chip rt-chip";
-      chip.dataset.type = type;
-      const st = TYPE_STYLE[type] || TYPE_STYLE["Type not recorded"];
-      chip.innerHTML = `<svg class="rt-line-swatch" width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="${st.color}" stroke-width="2.2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/></svg>${rtEsc(type)}`;
-      chip.addEventListener("click", ()=> rtToggleType(type));
-      legendEl.appendChild(chip);
-    }
   });
   svg.appendChild(dotLayer);
   svg.appendChild(labelLayer);
 
-  if(legendEl){
-    const reset = document.createElement("div");
-    reset.className = "legend-reset";
-    reset.id = "rtLegendReset";
-    reset.textContent = "↺ show all";
-    reset.addEventListener("click", ()=>{
-      if(rtTheme || rtJourney){ rtTheme = null; rtJourney = null; renderRosterTrend(); return; }
-      rtToggleType(null, true); rtToggleFunder(null, true);
-    });
-    if(rtTheme || rtJourney) reset.classList.add("show");
-    legendEl.appendChild(reset);
-  }
-
   RT.funders = rtBuildFunders();
   renderRosterBubbles();
-  if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail();
+  if(rtType || rtJourney || rtTheme) rtShowSelectionDetail(); else rtClearDetail();
+  rtUpdateSummary();
+  rtWriteUrl();
 }
 
-// theme tabs (from the "Theme" column) — picking one redraws the graph for that theme only
-function renderThemeTabs(){
-  const wrap = document.getElementById("rosterThemeTabs");
-  if(!wrap) return;
-  const counts = {};
-  ROSTER.forEach(r=>{ if(r.theme && r.batch && r.type) counts[r.theme] = (counts[r.theme] || 0) + 1; });
-  const themes = Object.keys(counts).sort((a,b)=>{
+// ---------- graph filters: Type, Journey, CL Theme ----------
+// All three work the same way: picking one narrows the graph, funders and name lists. Each chip's
+// number is what you'd get if you picked it with the other filters as they are, so options that would
+// leave nobody are greyed out. The choice is kept in the page address, so a filtered view can be shared.
+const chipJourney = n => String(n||"").replace(/^changelooms?\s*:\s*/i, "CL: ").replace(/learning and leadership journey/i, "LLJ");
+
+function rtSetFilter(dim, value){
+  if(dim === "type")    rtType    = (value === null || rtType === value) ? null : value;
+  if(dim === "journey") rtJourney = (value === null || rtJourney === value) ? null : value;
+  if(dim === "theme")   rtTheme   = (value === null || rtTheme === value) ? null : value;
+  rtActiveFunder = null;
+  renderRosterTrend();
+}
+function rtClearAll(){ rtType = rtJourney = rtTheme = null; rtActiveFunder = null; renderRosterTrend(); }
+
+function rtReadUrl(){
+  if(rtUrlRead) return;
+  rtUrlRead = true;
+  try{
+    const q = new URLSearchParams(location.search);
+    const has = (dim, v)=> v && ROSTER.some(r => r[dim] === v);
+    if(has("type", q.get("type"))) rtType = q.get("type");
+    if(has("journey", q.get("journey"))) rtJourney = q.get("journey");
+    if(has("theme", q.get("theme"))) rtTheme = q.get("theme");
+  }catch(e){}
+}
+function rtWriteUrl(){
+  try{
+    const q = new URLSearchParams(location.search);
+    [["type", rtType], ["journey", rtJourney], ["theme", rtTheme]].forEach(([k, v]) => v ? q.set(k, v) : q.delete(k));
+    const s = q.toString();
+    history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+  }catch(e){}
+}
+
+function renderFilterBar(){
+  rtReadUrl();
+  const count = (dim, value)=> ROSTER.filter(r => rtMatches(r, dim) && (value === null || r[dim] === value)).length;
+  const present = dim => Array.from(new Set(ROSTER.filter(r => r.batch && r.type && r[dim]).map(r => r[dim])));
+
+  const types = TYPE_ORDER.filter(t => present("type").includes(t)).concat(present("type").filter(t => !TYPE_ORDER.includes(t)));
+  const journeys = JOURNEYS.map(j => j.name).filter(n => present("journey").includes(n))
+    .concat(present("journey").filter(n => n !== JOURNEY_UNKNOWN && !JOURNEYS.some(j => j.name === n)))
+    .concat(present("journey").includes(JOURNEY_UNKNOWN) ? [JOURNEY_UNKNOWN] : []);
+  const themes = present("theme").sort((a,b)=>{
     const ia = RT_THEME_ORDER.indexOf(a), ib = RT_THEME_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
   });
-  wrap.innerHTML = "";
-  wrap.style.display = themes.length ? "" : "none";
-  if(!themes.length) return;
-  const label = document.createElement("span");
-  label.className = "rt-theme-label";
-  label.textContent = "CL Theme";
-  wrap.appendChild(label);
-  [null, ...themes].forEach(th=>{
-    const chip = document.createElement("div");
-    chip.className = "legend-chip rt-theme-chip" + (rtTheme === th ? " active" : "");
-    chip.textContent = th === null ? "All themes" : `${th} · ${counts[th]}`;
-    chip.addEventListener("click", ()=>{
-      rtTheme = (th === null || rtTheme === th) ? null : th;
-      renderRosterTrend();
-    });
-    wrap.appendChild(chip);
+
+  const rows = [
+    { id:"rosterTrendLegend", dim:"type",    label:"Type",     all:"All types",    values:types,    current:rtType,
+      mark: t => { const st = TYPE_STYLE[t] || TYPE_STYLE["Type not recorded"];
+        return `<svg class="rt-line-swatch" width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="${st.color}" stroke-width="2.2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""}/></svg>`; },
+      name: t => t },
+    { id:"rosterJourneyTabs", dim:"journey", label:"Journey",  all:"All journeys", values:journeys, current:rtJourney,
+      mark: j => `<span class="legend-dot" style="background:${journeyColor(j)}"></span>`, name: chipJourney },
+    { id:"rosterThemeTabs",   dim:"theme",   label:"CL Theme", all:"All themes",   values:themes,   current:rtTheme,
+      mark: () => "", name: t => t }
+  ];
+
+  rows.forEach(row=>{
+    const wrap = document.getElementById(row.id);
+    if(!wrap) return;
+    wrap.className = "rt-frow";
+    wrap.style.display = row.values.length ? "" : "none";
+    const chips = [null, ...row.values].map(v=>{
+      const n = count(row.dim, v);
+      const active = row.current === v;
+      const disabled = !active && v !== null && n === 0;
+      return `<button type="button" class="legend-chip rt-fchip${active ? " active" : ""}${disabled ? " disabled" : ""}" data-dim="${row.dim}" data-value="${v === null ? "" : rtEsc(v)}" aria-pressed="${active}" ${disabled ? "disabled" : ""} title="${rtEsc(v === null ? row.all : v)}${disabled ? " — none with the other filters" : ""}">${v === null ? "" : row.mark(v)}<span>${rtEsc(v === null ? row.all : row.name(v))}</span><span class="rt-fcount">${n}</span></button>`;
+    }).join("");
+    wrap.innerHTML = `<span class="rt-flabel">${row.label}</span><div class="rt-fchips">${chips}</div>`;
+    wrap.querySelectorAll(".rt-fchip:not([disabled])").forEach(btn => btn.addEventListener("click", ()=>{
+      const v = btn.dataset.value;
+      rtSetFilter(btn.dataset.dim, v === "" ? null : v);
+    }));
   });
 }
 
-// journey tabs: the colour key for the dots, and a filter
-function renderJourneyTabs(){
-  const wrap = document.getElementById("rosterJourneyTabs");
-  if(!wrap) return;
-  const counts = {};
-  ROSTER.forEach(r=>{ if(r.batch && r.type && (!rtTheme || r.theme === rtTheme)) counts[r.journey] = (counts[r.journey] || 0) + 1; });
-  const names = JOURNEYS.map(j => j.name).filter(n => counts[n])
-    .concat(Object.keys(counts).filter(n => n !== JOURNEY_UNKNOWN && !JOURNEYS.some(j => j.name === n)))
-    .concat(counts[JOURNEY_UNKNOWN] ? [JOURNEY_UNKNOWN] : []);
-  wrap.innerHTML = "";
-  wrap.style.display = names.length ? "" : "none";
-  if(!names.length) return;
-  const label = document.createElement("span");
-  label.className = "rt-theme-label";
-  label.textContent = "Journey";
-  wrap.appendChild(label);
-  [null, ...names].forEach(j=>{
-    const chip = document.createElement("div");
-    chip.className = "legend-chip rt-theme-chip" + (rtJourney === j ? " active" : "");
-    chip.title = j || "All journeys";
-    chip.innerHTML = j === null ? "All journeys"
-      : `<span class="legend-dot" style="background:${journeyColor(j)}"></span>${rtEsc(shortJourney(j))} · ${counts[j]}`;
-    chip.addEventListener("click", ()=>{
-      rtJourney = (j === null || rtJourney === j) ? null : j;
-      renderRosterTrend();
-    });
-    wrap.appendChild(chip);
-  });
+// one line under the filters: how many are shown, what's picked (each removable), and "Clear all"
+function rtUpdateSummary(){
+  const el = document.getElementById("rtFilterSummary");
+  if(!el) return;
+  const n = rtRoster().length;
+  const pills = [
+    rtType    && ["type", "Type", rtType],
+    rtJourney && ["journey", "Journey", chipJourney(rtJourney)],
+    rtTheme   && ["theme", "CL Theme", rtTheme],
+    rtActiveFunder && ["funder", "Funder", rtActiveFunder]
+  ].filter(Boolean);
+  el.innerHTML = `<span>Showing <b>${n}</b> Changeloomer${n === 1 ? "" : "s"}${pills.length ? "" : " · pick a type, journey or theme to narrow down"}</span>` +
+    pills.map(([dim, label, val]) => `<button type="button" class="rt-pill" data-dim="${dim}" title="Remove this filter">${label}: ${rtEsc(val)} <b aria-hidden="true">✕</b></button>`).join("") +
+    (pills.length ? `<button type="button" class="rt-clearall">Clear all</button>` : "");
+  el.querySelectorAll(".rt-pill").forEach(b => b.addEventListener("click", ()=>{
+    if(b.dataset.dim === "funder") rtToggleFunder(null, true); else rtSetFilter(b.dataset.dim, null);
+  }));
+  const ca = el.querySelector(".rt-clearall");
+  if(ca) ca.addEventListener("click", rtClearAll);
 }
 
-function rtShowThemeDetail(theme){
+// story panel for the current selection (any mix of type / journey / theme)
+function rtShowSelectionDetail(){
   const panel = document.getElementById("rosterDetailPanel");
   if(!panel) return;
-  const rows = rtRoster().filter(r => r.batch && r.type);
+  const rows = rtRoster();
   const yrs = RT.years;
-  const byType = RT.types
-    .map(t => ({ t, n: Object.values(RT.byTypeYear[t] || {}).reduce((a,b)=> a + b, 0) }))
-    .sort((a,b)=> b.n - a.n);
+  const title = [rtType, rtJourney && chipJourney(rtJourney), rtTheme].filter(Boolean).join(" · ");
+  const j = rtJourney ? JOURNEYS.find(x => x.name === rtJourney) : null;
+  const breakdown = (dim, label, nameFn, markFn)=>{
+    const c = {}; rows.forEach(r => { c[r[dim]] = (c[r[dim]] || 0) + 1; });
+    const list = Object.entries(c).sort((a,b)=> b[1] - a[1]);
+    if(list.length < 2) return "";
+    return `<div class="d-sub">${label} · click to narrow down</div>` + list.map(([v, n]) =>
+      `<div class="d-row d-pick" data-dim="${dim}" data-value="${rtEsc(v)}" style="cursor:pointer;"><span>${markFn(v)}${rtEsc(nameFn(v))}</span><span>${n} →</span></div>`).join("");
+  };
+  const byYear = {}; rows.forEach(r => { byYear[r.batch] = (byYear[r.batch] || 0) + 1; });
+  const funders = RT.funders.filter(f => f.count).map(f => f.name);
   panel.innerHTML = `
-    <div class="d-eyebrow">Theme <span class="d-clear" id="rtClear">✕ clear filter</span></div>
-    <h4>${rtEsc(theme)}</h4>
+    <div class="d-eyebrow">Your selection <span class="d-clear" id="rtClear">✕ clear all</span></div>
+    <h4>${rtEsc(title)}</h4>
+    ${j && j.desc ? `<p>${rtEsc(j.desc)}</p>` : ""}
     <div class="d-row"><span>Changeloomers</span><span>${rows.length}</span></div>
     <div class="d-row"><span>Years</span><span>${yrs.length ? rtEsc(yrs[0]) + (yrs.length > 1 ? " – " + rtEsc(yrs[yrs.length-1]) : "") : "—"}</span></div>
-    ${RT.funders.length ? `<div class="d-row"><span>Funders</span><span style="text-align:right;">${RT.funders.map(f => rtEsc(f.name)).join(", ")}</span></div>` : ""}
-    <div class="d-sub">By type · click a type to focus the graph on it</div>
-    ${byType.map(x => `<div class="d-row d-type" data-type="${rtEsc(x.t)}" style="cursor:pointer;"><span><span class="legend-dot" style="background:${RT.colors[x.t]}; display:inline-block; margin-right:6px;"></span>${rtEsc(x.t)}</span><span>${x.n} →</span></div>`).join("")}
+    ${funders.length ? `<div class="d-row"><span>Funders</span><span style="text-align:right;">${funders.map(rtEsc).join(", ")}</span></div>` : ""}
+    ${!rtType ? breakdown("type", "By type", t => t, () => "") : ""}
+    ${!rtJourney ? breakdown("journey", "By journey", chipJourney, v => `<span class="legend-dot" style="background:${journeyColor(v)};display:inline-block;margin-right:6px;"></span>`) : ""}
+    ${!rtTheme ? breakdown("theme", "By CL theme", t => t, () => "") : ""}
+    <div class="d-sub">By year · click a year for names</div>
+    ${RT.years.filter(y => byYear[y]).map(y => `<div class="d-row d-year" data-year="${rtEsc(y)}" style="cursor:pointer;"><span>${rtEsc(y)}</span><span>${byYear[y]} →</span></div>`).join("")}
   `;
-  document.getElementById("rtClear").addEventListener("click", ()=>{ rtTheme = null; renderRosterTrend(); });
-  panel.querySelectorAll(".d-type").forEach(row => row.addEventListener("click", ()=> rtToggleType(row.dataset.type)));
+  document.getElementById("rtClear").addEventListener("click", rtClearAll);
+  panel.querySelectorAll(".d-pick").forEach(row => row.addEventListener("click", ()=> rtSetFilter(row.dataset.dim, row.dataset.value)));
+  panel.querySelectorAll(".d-year").forEach(row => row.addEventListener("click", ()=> openRosterPointModal(null, row.dataset.year, byYear[row.dataset.year])));
 }
 
 function renderRosterBubbles(){
@@ -3102,31 +3162,13 @@ function rtApplyDim(keep){
   });
 }
 
+// kept for older callers: picking a type now filters the graph like the other filters
 function rtToggleType(type, forceOff){
-  rtActiveType = forceOff ? null : (rtActiveType === type ? null : type);
-  if(rtActiveType){ rtActiveFunder = null; }
-
-  const root = document.getElementById("rosterTrend");
-  root.querySelectorAll(".rt-chip").forEach(el=> el.classList.toggle("dim", !!rtActiveType && el.dataset.type !== rtActiveType));
-  const allTypesChip = root.querySelector(".rt-all-types");
-  if(allTypesChip) allTypesChip.classList.toggle("active", !rtActiveType);
-  root.querySelectorAll(".rt-type-bubble").forEach(el=>{
-    el.classList.toggle("dim", !!rtActiveType && el.dataset.type !== rtActiveType);
-    el.classList.toggle("active-ring", !!rtActiveType && el.dataset.type === rtActiveType);
-  });
-  root.querySelectorAll(".rt-funder-bubble").forEach(el=> el.classList.remove("dim","active-ring"));
-
-  rtApplyDim(rtActiveType ? (t)=> t === rtActiveType : null);
-  const reset = document.getElementById("rtLegendReset");
-  if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder || rtTheme));
-
-  if(rtActiveType) rtShowTypeDetail(rtActiveType);
-  else if(!forceOff || !rtActiveFunder){ if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail(); }
+  rtSetFilter("type", forceOff ? null : type);
 }
 
 function rtToggleFunder(name, forceOff){
   rtActiveFunder = forceOff ? null : (rtActiveFunder === name ? null : name);
-  if(rtActiveFunder) rtToggleType(null, true);
 
   const f = RT.funders.find(x=> x.name === rtActiveFunder);
   const root = document.getElementById("rosterTrend");
@@ -3139,7 +3181,8 @@ function rtToggleFunder(name, forceOff){
   const reset = document.getElementById("rtLegendReset");
   if(reset) reset.classList.toggle("show", !!(rtActiveType || rtActiveFunder || rtTheme));
 
-  if(f) rtShowFunderDetail(f); else if(rtTheme) rtShowThemeDetail(rtTheme); else rtClearDetail();
+  if(f) rtShowFunderDetail(f); else if(rtType || rtJourney || rtTheme) rtShowSelectionDetail(); else rtClearDetail();
+  rtUpdateSummary();
 }
 
 function rtClearDetail(){
@@ -4033,7 +4076,7 @@ function openPointModal(h, year, val){
 const modalOverlay = document.getElementById("modalOverlay");
 function openRosterPointModal(type, year, count, cohort){
   // cohort given (a dot was clicked) -> only that cohort; otherwise the whole type + year
-  const entries = rtRoster().filter(r => r.type === type && r.batch === year &&
+  const entries = rtRoster().filter(r => (type === null || r.type === type) && r.batch === year &&
     (cohort === undefined || (r.cohort || "") === cohort));
 
   const byCohort = {};
@@ -4072,7 +4115,7 @@ function openRosterPointModal(type, year, count, cohort){
   }).join("");
 
   openModal({
-    eyebrow: type + " · " + year + (cohort ? " · " + cohort : (cohort === "" ? " · cohort not recorded" : "")),
+    eyebrow: (type || "Your selection") + " · " + year + (cohort ? " · " + cohort : (cohort === "" ? " · cohort not recorded" : "")),
     title: count + " Changeloomers",
     body: sections || `<div class="pending-pill">No matching records found</div>`
   });
