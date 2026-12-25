@@ -813,10 +813,13 @@
   /* faces collage (placeholder) */
   .wip-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--brown); background:var(--khadi-deep); border-radius:999px; padding:3px 10px; vertical-align:middle; margin-left:8px;}
   .fc-tabs{display:inline-flex; flex-wrap:wrap; margin:6px 0 16px;}
-  .fc-grid{display:flex; flex-wrap:wrap; gap:6px;}
-  .fc-face{width:52px; height:52px; border-radius:50%; overflow:hidden; border:2px solid var(--khadi-deep); background:var(--khadi); padding:0; cursor:pointer;
-    display:grid; place-items:center; font:600 14px 'IBM Plex Mono', monospace; color:var(--ink-soft); transition:transform .15s;}
-  .fc-face:hover{transform:scale(1.12); z-index:1;}
+  /* passport-style tiles, edge to edge with a thin gap (like an A4 thumbnail sheet) */
+  .fc-title{max-width:900px; line-height:1.25;}
+  .fc-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(68px, 1fr)); gap:4px;}
+  .fc-face{width:100%; aspect-ratio:5 / 7; border-radius:3px; overflow:hidden; border:0; background:var(--khadi-deep); padding:0; cursor:pointer;
+    display:grid; place-items:center; font:600 14px 'IBM Plex Mono', monospace; color:var(--ink-soft); transition:transform .15s, box-shadow .15s; position:relative;}
+  .fc-face:hover{transform:scale(1.08); z-index:1; box-shadow:0 4px 14px rgba(0,0,0,0.18);}
+  @media (max-width: 700px){ .fc-grid{grid-template-columns:repeat(auto-fill, minmax(52px, 1fr)); gap:3px;} }
   .fc-face img{width:100%; height:100%; object-fit:cover;}
   .fc-face.logo{background:#fff;}
   .fc-face.logo img{object-fit:contain; padding:6px; box-sizing:border-box;}
@@ -1303,7 +1306,7 @@
     </section>
 
     <section id="faces">
-      <h2>Faces of Changelooms <span class="wip-tag">work in progress</span></h2>
+      <h2 class="fc-title">It takes beautiful village…. Thank you for the music friends - you made this Changelooms Journey Count ❤️ <span class="wip-tag">work in progress</span></h2>
       <div class="mt-tabs fc-tabs" id="facesTabs"></div>
       <div class="fc-grid" id="facesGrid"></div>
     </section>
