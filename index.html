@@ -722,7 +722,7 @@
   .rt-frow{display:grid; grid-template-columns:86px 1fr; align-items:start; gap:10px; margin-bottom:8px;}
   .rt-flabel{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); padding-top:9px;}
   .rt-fchips{display:flex; flex-wrap:wrap; gap:6px;}
-  button.rt-fchip{font:inherit; font-size:13px; font-weight:600; padding:6px 11px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+  button.rt-fchip{font:inherit; font-size:13px; font-weight:600; padding:6px 11px; display:inline-flex; align-items:center; justify-content:flex-start; text-align:left; gap:6px; cursor:pointer;
     transition:background .15s, color .15s, border-color .15s, opacity .15s; color:var(--ink);}
   button.rt-fchip .rt-fcount{font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:500; opacity:0.7;}
   button.rt-fchip:hover:not([disabled]){border-color:var(--teal-deep);}
@@ -740,7 +740,9 @@
   #rosterTrendSvg .rt-thread, #rosterTrendSvg .rt-node, #rosterTrendSvg .rt-label{animation:rtFade .35s ease both;}
   @keyframes rtFade{from{opacity:0;} to{opacity:1;}}
   @media (max-width: 700px){
-    .rt-frow{grid-template-columns:1fr; gap:4px;}
+    .rt-frow{grid-template-columns:1fr; gap:4px; justify-items:start;}
+    .rt-fchips{justify-content:flex-start;}
+    button.rt-fchip{max-width:100%;}
     .rt-flabel{padding-top:0;}
     .rt-summary{margin-left:0;}
   }
@@ -768,6 +770,7 @@
   /* ---------- mentors ---------- */
   .mt-head{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:16px;}
   .mt-tools{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+  #mentorStatusTabs .mt-tab{font-weight:600;}
   .mt-search{width:300px; max-width:100%; padding:9px 14px; border:1px solid var(--hairline); border-radius:10px; background:var(--paper); font:inherit; font-size:14px; color:var(--ink);}
   .mt-tabs{display:flex; gap:4px; background:var(--khadi-deep); border:1px solid var(--hairline); border-radius:10px; padding:3px;}
   .mt-tab, .mt-year{border:0; background:transparent; font:inherit; font-size:13px; color:var(--ink-soft); padding:6px 12px; border-radius:7px; cursor:pointer;}
@@ -807,10 +810,21 @@
     .mt-grid{max-height:none;}
   }
 
+  /* faces collage (placeholder) */
+  .wip-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--brown); background:var(--khadi-deep); border-radius:999px; padding:3px 10px; vertical-align:middle; margin-left:8px;}
+  .fc-tabs{display:inline-flex; flex-wrap:wrap; margin:6px 0 16px;}
+  .fc-grid{display:flex; flex-wrap:wrap; gap:6px;}
+  .fc-face{width:52px; height:52px; border-radius:50%; overflow:hidden; border:2px solid var(--khadi-deep); background:var(--khadi); padding:0; cursor:pointer;
+    display:grid; place-items:center; font:600 14px 'IBM Plex Mono', monospace; color:var(--ink-soft); transition:transform .15s;}
+  .fc-face:hover{transform:scale(1.12); z-index:1;}
+  .fc-face img{width:100%; height:100%; object-fit:cover;}
+  .fc-face.logo{background:#fff;}
+  .fc-face.logo img{object-fit:contain; padding:6px; box-sizing:border-box;}
+
   /* partners & funders logo wall (same look as the Climate Action page) */
   #partners .lgroup{margin-top:26px;}
   #partners .lg-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-  #partners .lg.no-perm .lb{background:#ECEAE4;}
+  #partners .lg.no-perm .lb{background:none;}
   #partners .lg.no-perm img{filter:grayscale(1); opacity:0.45;}
   #partners .lg.no-perm .tx{color:#9A938A;}
   .bubble.funder-bubble.prev{background:#D8CFB8 !important; color:#5E564C;}
@@ -821,9 +835,9 @@
   #partners .lgroup h3{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; margin:0;}
   #partners .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:12px;}
   #partners .lg{display:flex; flex-direction:column; gap:6px;}
-  #partners .lg .lb{background:#fff; border:1px solid var(--hairline); border-radius:10px; height:76px; display:grid; place-items:center; padding:10px; box-sizing:border-box;}
+  #partners .lg .lb{background:none; border:0; height:64px; display:grid; place-items:center; padding:4px 6px; box-sizing:border-box;}
   #partners .lg img{max-height:46px; max-width:82%; object-fit:contain;}
-  #partners .lg .tx{font-family:'Fraunces', serif; font-size:15px; line-height:1.2; color:var(--teal-deep); text-align:center;}
+  #partners .lg .tx{font-family:'Fraunces', serif; font-size:16px; line-height:1.2; color:var(--teal-deep); text-align:center;}
   #partners .lg > span{font-size:12px; color:var(--ink-soft); line-height:1.35; text-align:center;}
   .legend-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
   .legend-chip .lc-pending{
@@ -1270,8 +1284,9 @@
           </div>
           <div class="mt-tools">
             <input type="search" id="mentorSearch" class="mt-search" placeholder="Search mentors, mentees, organisations…" aria-label="Search mentors">
+            <div class="mt-tabs" role="tablist" id="mentorStatusTabs"></div>
             <div class="mt-tabs" role="tablist">
-              <button type="button" class="mt-tab active" data-sort="az">All mentors</button>
+              <button type="button" class="mt-tab active" data-sort="az">A–Z</button>
               <button type="button" class="mt-tab" data-sort="top">Most mentees</button>
               <select id="mentorYear" class="mt-year" aria-label="Cohort year"><option value="">Cohort year</option></select>
             </div>
@@ -1285,6 +1300,12 @@
           </aside>
         </div>
       </div>
+    </section>
+
+    <section id="faces">
+      <h2>Faces of Changelooms <span class="wip-tag">work in progress</span></h2>
+      <div class="mt-tabs fc-tabs" id="facesTabs"></div>
+      <div class="fc-grid" id="facesGrid"></div>
     </section>
 
     <section id="partners">
@@ -1969,7 +1990,8 @@ function applySheetData(data){
       if(!name) return;
       MENTOR_INFO[name] = {
         org: String(r["Organisation"] || r["Organization"] || "").trim() || (MENTOR_INFO[name]||{}).org || "",
-        photo: String(r["Photo URL"] || "").trim() || (MENTOR_INFO[name]||{}).photo || ""
+        photo: String(r["Photo URL"] || "").trim() || (MENTOR_INFO[name]||{}).photo || "",
+        status: String(r["Status"] || r["Engagement Status"] || "").trim()
       };
     });
   }
@@ -2096,7 +2118,7 @@ async function loadCollaborators(){
     const list = journeys.map(r => ({ name: get(r, "name of journey"), desc: get(r, "description").replace(/^tbd$/i, ""), types: get(r, "type"), theme: get(r, "cl theme") })).filter(j => j.name);
     if(list.length){ JOURNEYS = list; if(ROSTER.length) assignJourneysAndTypes(); renderNomCards(); }
   }
-  if(ROSTER.length){ renderPartnerLogos(); renderRosterTrend(); }
+  if(ROSTER.length){ renderPartnerLogos(); renderFaces(); renderRosterTrend(); }
   return !!collab;
 }
 
@@ -2357,6 +2379,40 @@ function renderPartnerLogos(){
       </div>`;
     }).join("") : `<div class="pending-pill">None listed yet.</div>`;
   });
+}
+
+/* ============ FACES OF CHANGELOOMS (photo collage — placeholder) ============ */
+// One round thumbnail per person or organisation, in groups. Changeloomers use the "Photo URL" column;
+// mentors use the Mentors tab photos (initials until then); hubs and funders use their Collaborators logos.
+// "CL team" waits for a team list in the sheet.
+const FACES = { group: "Changeloomers" };
+function faceImg(url){
+  const m = String(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([A-Za-z0-9_-]{10,})/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w200` : url;
+}
+function renderFaces(){
+  const tabs = document.getElementById("facesTabs");
+  const grid = document.getElementById("facesGrid");
+  if(!tabs || !grid) return;
+  const initials = n => mentorInitials(String(n||"?"));
+  const people = ROSTER.filter(r => r.photoUrl && /^https?:/i.test(r.photoUrl));
+  const mentors = Array.from(new Set(ROSTER.flatMap(r => splitMentorNames(r.mentor)))).sort();
+  const groups = {
+    "Changeloomers":        people.map(r => ({ name: r.anchor, img: faceImg(r.photoUrl), onClick: () => openProfileModal(r.anchor) })),
+    "Mentors & champions":  mentors.map(n => ({ name: n, img: (MENTOR_INFO[n] || {}).photo || "" })),
+    "CL team":              [],
+    "Hubs":                 COLLABORATORS.filter(c => c.type === "Hubs").map(c => ({ name: c.name, img: logoSrc(c), logo: true })),
+    "Funders":              COLLABORATORS.filter(c => c.type === "Funders").map(c => ({ name: c.name, img: logoSrc(c), logo: true }))
+  };
+  tabs.innerHTML = Object.keys(groups).map(g =>
+    `<button type="button" class="mt-tab${FACES.group === g ? " active" : ""}" data-group="${g}">${g}${groups[g].length ? " · " + groups[g].length : ""}</button>`).join("");
+  tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", ()=>{ FACES.group = b.dataset.group; renderFaces(); }));
+  const list = groups[FACES.group] || [];
+  grid.innerHTML = list.length ? list.map((f, i) => `<button type="button" class="fc-face${f.logo ? " logo" : ""}" data-i="${i}" title="${rtEsc(f.name)}">${f.img
+      ? `<img src="${rtEsc(f.img)}" alt="${rtEsc(f.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials(f.name)}'))">`
+      : initials(f.name)}</button>`).join("")
+    : `<div class="pending-pill">Photos coming soon${FACES.group === "CL team" ? " — add the CL team list (name + photo link) to the sheet" : ""}.</div>`;
+  grid.querySelectorAll(".fc-face").forEach(b => b.addEventListener("click", ()=>{ const f = list[+b.dataset.i]; if(f && f.onClick) f.onClick(); }));
 }
 
 /* ============ DATA HYGIENE (live fill-rate per column) ============ */
@@ -3574,7 +3630,18 @@ function openStateModal(state, entries){
 // A "Mentors" tab in the sheet (Name | Organisation | Photo URL) is used instead, when the sheet sends it.
 var MENTOR_INFO = {}; // var (not let) so the sheet loader can fill it whenever it runs
 
-const MT = { sort: "az", query: "", year: "", selected: null, byMentor: {} };
+const MT = { sort: "az", query: "", year: "", selected: null, byMentor: {}, status: "Current" };
+
+// Current vs previous mentors: a "Status" in the sheet's Mentors tab wins (when that tab exists);
+// otherwise a mentor counts as current if they mentored anyone in the latest three batch years.
+function mentorStatus(name, group){
+  const s = String((MENTOR_INFO[name] || {}).status || "").trim().toLowerCase();
+  if(s.startsWith("cur")) return "Current";
+  if(s.startsWith("prev") || s.startsWith("past")) return "Previous";
+  const years = ROSTER.map(r => parseInt(String(r.batch).slice(0,4), 10)).filter(n => !isNaN(n) && n <= new Date().getFullYear() + 1);
+  const latest = years.length ? Math.max(...years) : new Date().getFullYear();
+  return group.some(r => parseInt(String(r.batch).slice(0,4), 10) >= latest - 2) ? "Current" : "Previous";
+}
 
 // joint entries like "Ritikaa Khunnah and Malavika Pavamani" count for each mentor
 // short names in the sheet that mean the same mentor (lowercase short name -> full name)
@@ -3628,9 +3695,9 @@ function renderMentors(){
     const years = Array.from(new Set(ROSTER.filter(r=> splitMentorNames(r.mentor).length && r.batch).map(r=> String(r.batch)))).sort();
     yearSel.innerHTML = `<option value="">Cohort year</option>` + years.map(y=> `<option value="${rtEsc(y)}">${rtEsc(y)}</option>`).join("");
     yearSel.addEventListener("change", ()=>{ MT.year = yearSel.value; drawMentorCards(); });
-    document.querySelectorAll("#mentors .mt-tab").forEach(btn=> btn.addEventListener("click", ()=>{
+    document.querySelectorAll("#mentors .mt-tab[data-sort]").forEach(btn=> btn.addEventListener("click", ()=>{
       MT.sort = btn.dataset.sort;
-      document.querySelectorAll("#mentors .mt-tab").forEach(b=> b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#mentors .mt-tab[data-sort]").forEach(b=> b.classList.toggle("active", b === btn));
       drawMentorCards();
     }));
     const search = document.getElementById("mentorSearch");
@@ -3645,7 +3712,20 @@ function drawMentorCards(){
   const grid = document.getElementById("mentorGrid");
   const detail = document.getElementById("mentorDetail");
   const q = MT.query;
-  const list = Object.entries(MT.byMentor).map(([name, group])=>{
+
+  const statusOf = {};
+  Object.entries(MT.byMentor).forEach(([name, group]) => statusOf[name] = mentorStatus(name, group));
+  const sCount = { Current: 0, Previous: 0 };
+  Object.values(statusOf).forEach(s => sCount[s]++);
+  if(!sCount[MT.status] && sCount.Current + sCount.Previous) MT.status = sCount.Current ? "Current" : "Previous";
+  const stTabs = document.getElementById("mentorStatusTabs");
+  if(stTabs){
+    stTabs.innerHTML = ["Current","Previous"].map(s =>
+      `<button type="button" class="mt-tab${MT.status === s ? " active" : ""}" data-status="${s}">${s} mentors · ${sCount[s]}</button>`).join("");
+    stTabs.querySelectorAll("button").forEach(b => b.addEventListener("click", ()=>{ MT.status = b.dataset.status; MT.selected = null; drawMentorCards(); }));
+  }
+
+  const list = Object.entries(MT.byMentor).filter(([name]) => statusOf[name] === MT.status).map(([name, group])=>{
     const mentees = MT.year ? group.filter(r=> String(r.batch) === MT.year) : group;
     return { name, mentees };
   }).filter(m=>{
@@ -3959,7 +4039,7 @@ function openFilmModal(film){
 }
 
 async function render(){
-  const steps = [renderPartnerLogos, renderNomCards, renderDataHygiene, renderRosterStats, renderRosterTrend, renderIndiaMap, renderMentors, renderFilms];
+  const steps = [renderPartnerLogos, renderFaces, renderNomCards, renderDataHygiene, renderRosterStats, renderRosterTrend, renderIndiaMap, renderMentors, renderFilms];
   steps.forEach(step=>{
     try{ step(); }
     catch(err){ console.error(`${step.name}() failed — skipping so the rest of the page still renders:`, err); }
