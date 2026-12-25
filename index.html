@@ -2329,10 +2329,19 @@ function openFunderModal(f){
 const ORG_NAME_FIX = { "yes foundation": "Yeh Ek Soch Foundation" };
 const fixOrgName = n => ORG_NAME_FIX[String(n||"").trim().toLowerCase()] || n;
 // logos already in this repo (images/logos/), used when the sheet has no logo link yet
-const LOCAL_LOGOS = { pravah:"pravah", commutiny:"commutiny", thecommutiny:"commutiny", vartaleap:"vartaleap", jhinilearning:"jhini", jhini:"jhini",
+const LOCAL_LOGOS = { pravah:"pravah", commutiny:"commutiny", thecommutiny:"commutiny", commutinytheyouthcollective:"commutiny", commutinyyouthcollective:"commutiny", vartaleap:"vartaleap", jhinilearning:"jhini", jhini:"jhini",
   dhriiti:"dhriiti", dhriitithecouragewithin:"dhriiti", bindiinternational:"bindi", bindi:"bindi", wildtales:"wildtales", wildtalesfoundation:"wildtales",
   eraindia:"era", era:"era", vyaktitva:"vyaktitva", gvnml:"gvnml", swacardz:"swacardz" };
 const COLLAB_VIEW = { Hubs:"Current", Partners:"Current", Funders:"Current" };
+// Partners whose logos are already in this repo. They always show under Partners (as current),
+// unless the Collaborators tab lists them itself — then the sheet's row is used instead.
+const BUILTIN_PARTNERS = ["Pravah", "ComMutiny – The Youth Collective", "vartaLeap", "Jhini Learning", "Dhriiti – The Courage Within",
+  "Bindi International", "Wild Tales", "ERA India", "Vyaktitva", "GVNML", "Swacardz"]
+  .map(name => ({ name, type:"Partners", status:"Current", permission:"Yes", years:"", logoDrive:"", logoGithub:"" }));
+function allCollaborators(){
+  const inSheet = new Set(COLLABORATORS.map(c => orgKey(c.name)));
+  return COLLABORATORS.concat(BUILTIN_PARTNERS.filter(p => !inSheet.has(orgKey(p.name)) && !inSheet.has(orgKey(p.name.split(" – ")[0]))));
+}
 
 // a Drive "share" link can't be shown as an image directly; use Drive's thumbnail address instead
 function logoSrc(c){
@@ -2359,7 +2368,7 @@ function yearRuns(text){
 function renderPartnerLogos(){
   document.querySelectorAll("#partners .lgroup").forEach(groupEl=>{
     const group = groupEl.dataset.group;
-    const all = COLLABORATORS.filter(c => c.type === group);
+    const all = allCollaborators().filter(c => c.type === group);
     const counts = { Current: all.filter(c => c.status === "Current").length, Previous: all.filter(c => c.status === "Previous").length };
     if(!counts[COLLAB_VIEW[group]] && counts.Current + counts.Previous) COLLAB_VIEW[group] = counts.Current ? "Current" : "Previous";
     groupEl.style.display = all.length ? "" : "none";
@@ -2376,7 +2385,7 @@ function renderPartnerLogos(){
       const yrs = yearRuns(c.years);
       return `<div class="lg${noPermission ? " no-perm" : ""}" title="${rtEsc(c.name)}${noPermission ? " — logo not cleared for sharing" : ""}">
         <div class="lb">${src
-          ? `<img src="${rtEsc(src)}" alt="${rtEsc(c.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tx',textContent:this.alt}))">`
+          ? `<img src="${rtEsc(src)}" alt="${rtEsc(c.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tx',textContent:this.alt}))">`
           : `<span class="tx">${rtEsc(c.name)}</span>`}</div>
         ${yrs ? `<span>${rtEsc(yrs)}</span>` : ""}
       </div>`;
